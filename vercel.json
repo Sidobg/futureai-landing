@@ -25,10 +25,6 @@
     {
       "source": "/r/:slug",
       "destination": "https://staisereno-ten.vercel.app/api/report-pagina?s=:slug"
-    },
-    {
-      "source": "/api/visita",
-      "destination": "https://staisereno-ten.vercel.app/api/sito-visita"
     }
   ]
 }
