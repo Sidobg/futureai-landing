@@ -4,7 +4,7 @@
 (function(){
   var f=document.getElementById('rgForm');if(!f)return;
   var $=function(id){return document.getElementById(id);};
-  var t0=Date.now(),q=new URLSearchParams(location.search),da=(q.get('da')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,30)||'sito';
+  var t0=Date.now(),q=new URLSearchParams(location.search),da=(q.get('da')||(function(){try{return sessionStorage.getItem('futureai-da')||''}catch(e){return ''}})()).toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,30)||'sito';
   if(da==='volantino'){var o=document.querySelector('.rgp-eroe .rgp-occhiello');if(o)o.textContent='— Report gratuito · benvenuto dal volantino';}
   /* la copertina */
   $('copData').textContent=new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});

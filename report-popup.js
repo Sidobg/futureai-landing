@@ -112,7 +112,7 @@
       e.preventDefault();
       var v = function (id) { return box.querySelector('#' + id).value.trim(); };
       var d = { sito: senza.checked ? '' : v('rppSito'), senza_sito: senza.checked, attivita: v('rppAtt'), citta: v('rppCitta'), obiettivo: '', nome: v('rppNome'), whatsapp: '', email: v('rppEmail'),
-        privacy: box.querySelector('#rppOk').checked, da: 'popup', ms: Date.now() - t0 + 10000 };
+        privacy: box.querySelector('#rppOk').checked, da: (function () { try { return sessionStorage.getItem('futureai-da') === 'gioco' ? 'gioco' : 'popup'; } catch (e) { return 'popup'; } })(), ms: Date.now() - t0 + 10000 };
       if (!d.senza_sito && !/\./.test(d.sito)) { es.textContent = "Scrivi l'indirizzo del sito, oppure spunta «Non ho un sito»."; return; }
       if (d.senza_sito && !d.attivita) { es.textContent = "Senza sito scrivi il nome della tua azienda: il report lo facciamo su quello."; box.querySelector('#rppAtt').focus(); return; }
       if (d.senza_sito && !d.citta) { es.textContent = "Scrivi anche il paese o la città, per trovarti su Google."; box.querySelector('#rppCitta').focus(); return; }

@@ -4,7 +4,7 @@
    (oppure resta 20 secondi con la pagina davanti). I programmi che aprono la pagina e basta non contano.
    Manda a /api/visita (funzione del sito, api/visita.js) solo: pagina, sito di provenienza, «da» del QR/volantino,
    se arriva da un'altra pagina del sito, quanti secondi resta e fin dove scende nella pagina.
-   Niente cookie, niente identificativi salvati sul dispositivo.
+   Niente cookie, niente identificativi salvati sul dispositivo (solo la provenienza, per la scheda aperta).
    Sui dispositivi di Manuel non parte: basta aprire una volta futureai.it/?sono-io=1 (?sono-io=0 per riattivarlo).
    ============================================================ */
 (function () {
@@ -19,7 +19,10 @@
   var ref = '', interna = false;
   try { if (document.referrer) { var h = new URL(document.referrer).hostname.replace(/^www\./, ''); interna = h === location.hostname.replace(/^www\./, ''); ref = interna ? '' : h; } } catch (e) {}
   var q = new URLSearchParams(location.search);
-  var base = { p: location.pathname.slice(0, 80), r: ref.slice(0, 80), da: (q.get('da') || q.get('utm_source') || '').slice(0, 30), interna: interna };
+  /* «da» (QR, volantino, gioco…) si ricorda finché la scheda resta aperta, così anche le pagine dopo e il modulo del report sanno da dove è arrivata */
+  var da = (q.get('da') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+  try { if (da) sessionStorage.setItem('futureai-da', da); else da = sessionStorage.getItem('futureai-da') || ''; } catch (e) {}
+  var base = { p: location.pathname.slice(0, 80), r: ref.slice(0, 80), da: da, interna: interna };
 
   var inizio = Date.now(), persona = false, finito = false;
   var visibile = 0, dal = document.hidden ? 0 : Date.now(), scesa = 0, soglie = [60, 120, 300];

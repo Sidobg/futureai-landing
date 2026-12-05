@@ -46,3 +46,4 @@ Questo progetto è di **FUTURE AI di Sidoni Manuel** (Rovetta, BG — info@futur
 - Sezioni a scorrimento con fotogrammi su canvas (`#ingresso`, `#siti-web`): per cambiare video si rifanno le serie di fotogrammi con lo stesso numero.
 - Il gioco sta in `/gioco/`. Esiste anche `/llms.txt`: aggiornalo se cambiano servizi o contatti.
 - Visite: `visita.js` (in tutte le pagine) conta solo le persone (gesto vero o 20 s) e manda a `api/visita.js`, che aggiunge città/paese di Vercel e passa tutto al gestionale stAIsereno. Niente cookie: se cambia cosa si raccoglie, aggiorna la riga «Guardi le pagine» in /privacy/.
+- Provenienza «da» (es. `?da=gioco` dai link del gioco di Clusone, `?da=volantino`): `visita.js` la ricorda in sessionStorage (`futureai-da`) per la scheda aperta; la usano le pagine dopo e i moduli del report (report-modulo.js, report-popup.js), così la richiesta risulta «gioco» in stAIsereno.
