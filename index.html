@@ -92,6 +92,10 @@ h1{font-size:clamp(32px,9.2vw,46px);font-weight:850;font-stretch:80%;line-height
   .casella p{font-size:17px;padding-top:10px}
 }
 /* lettere che atterrano */
+/* ---- la lente: dentro Manuel e' un robot, fuori resta lui ---- */
+.io>img{display:block;width:100%;height:100%}
+.io>canvas{position:absolute;left:8%;top:-10%;width:75%;height:74%;pointer-events:none}
+.lente-su #elica{cursor:none}
 .pronto .io{animation:appare .8s var(--esce) .15s both}
 .pronto .testo>*{animation:scrive .6s var(--esce) .3s both}
 @keyframes appare{from{opacity:0}}
@@ -463,34 +467,41 @@ body .fai-ck{bottom:calc(var(--lq) + 6px)!important}}
 .inv-t h2{margin:0;padding:0;color:#fff;font-size:clamp(40px,4.3vw,58px);font-weight:850;font-stretch:76%;line-height:.96;letter-spacing:-.025em;text-wrap:balance}
 .inv-t h2 span{display:inline-block}.inv-t h2 .ar{color:#FF6A13}
 .inv-t p:not(.inv-e){margin:16px 0 0;max-width:27em;color:#E2E2E6;font-size:18px;line-height:1.42;text-wrap:pretty}
-.inv-t form{display:flex;gap:8px;margin:22px 0 0}
+.inv-t form{display:grid;gap:8px;margin:22px 0 0}.inv-c{display:flex;flex-wrap:wrap;gap:8px}.inv-c[hidden]{display:none}.inv-c [name=lavoro]{flex:1 0 100%}
 .inv-t input{flex:1;min-width:0;height:56px;padding:0 16px;border:1px solid #74747E;border-radius:12px;background:#0A0A0B;color:#fff;font:500 17px/1 'Archivo',system-ui,sans-serif}
+.inv-t input[aria-invalid]{border-color:#FF8A3D}
+.inv-t .inv-si:disabled{opacity:.7;cursor:default}
+.inv-ok{outline:0}.inv-ok .inv-si{margin-top:22px}.inv-ok p{overflow-wrap:anywhere}
 .inv-t input::placeholder{color:#A6A6AF;opacity:1}
-.inv-t button.inv-si{flex:none;height:56px;padding:0 20px;border:0;border-radius:12px;background:#FF6A13;color:#170800;font:750 17px/1 'Archivo',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .25s,transform .16s}
+.inv-t button.inv-si{flex:none;height:56px;padding:0 26px;border:0;border-radius:12px;background:#FF6A13;color:#170800;font:750 17px/1 'Archivo',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .25s,transform .16s}
 .inv-t .inv-si:active{transform:scale(.97)}
 .inv-t .inv-e{margin:8px 0 0;font-size:16px;font-weight:650;color:#FFB27A}.inv-t .inv-e:empty{display:none}
-.inv-t .inv-n{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;margin-top:10px;font-size:15px;color:#C6C6CC}
+.inv-t .inv-n{margin-top:8px;font-size:15px;line-height:1.4;color:#C6C6CC}.inv-t .inv-n button{display:block}.inv-n a{color:inherit;text-underline-offset:3px}
 .inv-t .inv-n button{min-height:44px;padding:0;border:0;background:none;color:#FFB27A;font:650 15px/1.2 'Archivo',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .inv :is(a,button,input):focus-visible{outline:3px solid #fff;outline-offset:2px}
 .inv-x{position:absolute;right:14px;top:14px;z-index:5;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:12px;background:#0A0A0B;color:#fff;cursor:pointer}.inv-x svg{width:16px}
 .inv-a{position:relative;min-height:0}
 .inv-a img{position:absolute;left:50%;top:54%;width:62%;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgb(255 255 255/.18),0 30px 60px -16px #000}
-.inv-a i{position:absolute;left:8px;top:22px;z-index:3;padding:7px 13px;border-radius:99px;background:#170800;color:#FFD9BF;font-size:15px;font-style:normal;font-weight:650}
 @media(hover:hover){.inv-t .inv-si:hover{background:#FF8A3D}.inv-x:hover{background:#2A2A30}}
 @media(max-width:759px){
   .inv-f{top:auto;bottom:calc(var(--lq,0px) + 8px);translate:none;width:calc(100% - 20px);grid-template-columns:minmax(0,1fr);grid-template-rows:124px auto;min-height:0;border-radius:20px}
   .inv-fondo{background:radial-gradient(90% 46% at 50% 0,#C24500,#4A1A02 56%,transparent),#141416}
-  .inv-a{order:-1;overflow:hidden}.inv-a img{width:37%;top:96%}.inv-a i{right:auto;left:14px;top:14px;bottom:auto;font-size:14px;padding:6px 11px}
+  .inv-a{order:-1;overflow:hidden}.inv-a img{width:37%;top:96%}
   .inv-t{padding:16px 18px 10px}.inv-t h2{font-size:clamp(33px,9.6vw,44px)}
   .inv-t p:not(.inv-e){margin-top:9px;font-size:16px;line-height:1.36}
-  .inv-t form{margin-top:14px}.inv-t input,.inv-t button.inv-si{height:52px}.inv-t button.inv-si{padding:0 15px;font-size:16px}.inv-t input{padding:0 13px;font-size:16px}
+  .inv-t form{margin-top:14px}.inv-t input,.inv-t button.inv-si{height:52px}.inv-t button.inv-si{padding:0 20px;font-size:16px}.inv-t input{padding:0 13px;font-size:16px}
   .inv-t .inv-n{margin-top:2px}
   .inv-x{right:10px;top:10px;width:44px;height:44px}
 }
 /* il riquadro dei cookie torna appena la finestra si chiude */
 .inv-copre body .fai-ck{visibility:hidden}
-@media(max-width:759px) and (max-height:600px){.inv-f{grid-template-rows:38px auto}.inv-a img,.inv-a i{display:none}}
+@media(max-width:759px) and (max-height:600px){.inv-f{grid-template-rows:38px auto}.inv-a img{display:none}}
 @media(max-height:480px) and (min-width:760px){.inv-f{min-height:0;top:calc(50% - var(--lq,0px)/2)}.inv-t{padding:16px 8px 8px 24px}.inv-t h2{font-size:30px}.inv-t p:not(.inv-e){margin-top:6px;font-size:16px;line-height:1.3}.inv-t form{margin-top:10px}.inv-t .inv-n{margin-top:0}}
+
+/* schermi bassi: prima i campi, la spiegazione lascia il posto */
+@media(max-width:759px){.inv-a{-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}}
+@media(max-width:759px) and (max-height:700px){.inv.senza .inv-t>p:not(.inv-e),.inv-t:has(>.inv-e:not(:empty))>p:not(.inv-e){display:none}}
+@media(max-height:480px) and (min-width:760px){.inv-t>p:not(.inv-e){display:none}.inv-c [name=lavoro]{flex:1 1 0}.inv-t input,.inv-t button.inv-si{height:48px}.inv-t .inv-n{font-size:14px}}
 
 /* ================= le ante: al posto dei riquadri ================= */
 .barra{z-index:8}
@@ -1150,7 +1161,7 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
 <section class="elica" id="elica">
   <div class="fermo" id="fermo">
     
-    <div class="vista" id="vista"><div class="scena3"><div class="gruppo" aria-hidden="true"><div class="vite"></div></div></div><div class="scena3"><svg class="nome uno" viewBox="-8.6 -46 318.5 147" aria-hidden="true"><defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#8E8E97"/></linearGradient></defs><path d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM13.4 0V3H4.43V0Z"/></svg><svg class="nome due" viewBox="321.02 58 60.45 48" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A3D"/><stop offset=".45" stop-color="#FF6A13"/><stop offset="1" stop-color="#C94400"/></linearGradient></defs><path d="M326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09Z"/></svg></div><div class="scena3"><img class="io" src="/img/manuel-2.webp" srcset="/img/m/manuel-2.webp 880w, /img/manuel-2.webp 1056w" sizes="(max-width:759px) 290px, 60vw" fetchpriority="high" width="1056" height="1268" alt="Manuel Sidoni, titolare di FUTURE AI, con la camicia nera e il logo"></div><div class="scena3"><div class="gruppo" aria-hidden="true"><div class="vite"></div></div></div></div>
+    <div class="vista" id="vista"><div class="scena3"><div class="gruppo" aria-hidden="true"><div class="vite"></div></div></div><div class="scena3"><svg class="nome uno" viewBox="-8.6 -46 318.5 147" aria-hidden="true"><defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#8E8E97"/></linearGradient></defs><path d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM13.4 0V3H4.43V0Z"/></svg><svg class="nome due" viewBox="321.02 58 60.45 48" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A3D"/><stop offset=".45" stop-color="#FF6A13"/><stop offset="1" stop-color="#C94400"/></linearGradient></defs><path d="M326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09Z"/></svg></div><div class="scena3"><div class="io"><img src="/img/manuel-2.webp" srcset="/img/m/manuel-2.webp 880w, /img/manuel-2.webp 1056w" sizes="(max-width:759px) 290px, 60vw" fetchpriority="high" width="1056" height="1268" alt="Manuel Sidoni, titolare di FUTURE AI, con la camicia nera e il logo"><canvas aria-hidden="true" data-src="/img/manuel-robot.webp"></canvas></div></div><div class="scena3"><div class="gruppo" aria-hidden="true"><div class="vite"></div></div></div></div>
     <div class="velo" id="velo"></div>
     <div class="testo" id="testo">
       <h1>Sono Manuel, esperto di <span class="fa" data-t="intelligenza artificiale."><span class="fa-t">intelligenza artificiale.</span><i class="fa-l" aria-hidden="true"></i></span></h1>
@@ -1163,7 +1174,7 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
       <div class="anta a-ai"><a class="apri" href="/intelligenza-artificiale/"><span class="foto"><canvas class="mondo" id="mondo"></canvas><span class="mondo-t" id="mondoT"></span></span><span class="vert" aria-hidden="true">Mondo AI</span><span class="fr"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span><span class="sr">Mondo AI</span></a><div class="dentro"><b>Mondo AI</b><p>Un assistente che ha letto i tuoi documenti e risponde ai clienti, anche di notte. <span class="piu">Al telefono prende gli appuntamenti mentre tu lavori. Non serve capirne di tecnologia: a quello penso io.</span></p><div class="fai"><a class="vedi" href="/intelligenza-artificiale/">Entra nel mondo AI<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><a class="scrivi" href="https://wa.me/393272727775?text=Ciao%20Manuel%2C%20vorrei%20capire%20cosa%20pu%C3%B2%20fare%20l%E2%80%99intelligenza%20artificiale%20per%20la%20mia%20azienda." target="_blank" rel="noopener">Scrivimi</a></div></div></div>
       <div class="anta a-gio"><a class="apri" href="/giochi/"><span class="foto"><span class="fnt"><img data-src="/img/clusone-largo.webp" data-m="/img/m/clusone-largo.webp" width="1600" height="857" alt=""></span></span><span class="vert" aria-hidden="true">Giochi aziendali</span><span class="fr"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span><span class="sr">Giochi aziendali</span></a><div class="dentro"><b>Giochi aziendali</b><p>Una pubblicità che la gente apre da sola, e che riapre il giorno dopo. <span class="piu">Con Clusone Snow ho fatto circa 2.400 ingressi in 48 ore. Adesso immagina lo stesso gioco con il tuo marchio.</span></p><div class="fai"><a class="vedi" href="/giochi/">Guarda i giochi<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><a class="scrivi" href="https://wa.me/393272727775?text=Ciao%20Manuel%2C%20vorrei%20parlarti%20di%20un%20gioco%20con%20il%20mio%20marchio." target="_blank" rel="noopener">Scrivimi</a></div></div></div>
       <div class="anta a-lav"><a class="apri" href="/lavori/"><span class="foto"><video class="alto" data-src="/img/siti/v/staisereno-d.mp4" data-m="/img/m/staisereno-s.mp4" data-p="/img/siti/v/staisereno-d.webp" data-pm="/img/m/staisereno-s.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="finto">stAIsereno, dati di esempio</span></span><span class="vert" aria-hidden="true">I nostri lavori</span><span class="fr"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span><span class="sr">I nostri lavori</span></a><div class="dentro"><b>I nostri lavori</b><p>Non fidarti delle parole: aprili, provali, tocca tutto. <span class="piu">Siti, programmi e giochi già online. Quando ne trovi uno che servirebbe anche a te, scrivimi quale.</span></p><div class="fai"><a class="vedi" href="/lavori/">Apri i lavori<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><a class="scrivi" href="https://wa.me/393272727775?text=Ciao%20Manuel%2C%20ho%20visto%20i%20tuoi%20lavori%20e%20vorrei%20qualcosa%20di%20simile." target="_blank" rel="noopener">Scrivimi</a></div></div></div>
-      <div class="anta a-rep" id="aRep"><a class="apri" href="/report-gratuito/"><span class="foto"><span class="fogli" aria-hidden="true"><img class="fg3" data-src="/img/report/foglio-3.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"><img class="fg2" data-src="/img/report/foglio-2.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"><img class="fg1" data-src="/img/report/foglio-1.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"></span><span class="finto">Esempio inventato</span></span><span class="vert" aria-hidden="true">Report gratuito</span><span class="fr"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span><span class="sr">Report gratuito</span></a><div class="dentro"><b>Report gratuito</b><p>Ti faccio vedere come ti vede chi ti cerca: su Google, dal telefono e sulle IA. <span class="piu">Ricevi un voto, cosa ti fa perdere clienti e da dove partire. È gratis e non ti chiamo per vendere.</span></p><div class="fai"><a class="vedi" href="/report-gratuito/">Voglio il report<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><a class="scrivi" href="/report-gratuito/esempio/" data-leggi><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 12S5.6 5 12 5s10.200 7 10.200 7-3.800 7-10.200 7S1.800 12 1.800 12z"/><circle cx="12" cy="12" r="3.100"/></svg>Apri l’esempio</a></div></div></div>
+      <div class="anta a-rep" id="aRep"><a class="apri" href="/report-gratuito/"><span class="foto"><span class="fogli" aria-hidden="true"><img class="fg3" data-src="/img/report/pagina-3.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"><img class="fg2" data-src="/img/report/pagina-2.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"><img class="fg1" data-src="/img/report/pagina-1.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"></span></span><span class="vert" aria-hidden="true">Report gratuito</span><span class="fr"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span><span class="sr">Report gratuito</span></a><div class="dentro"><b>Report gratuito</b><p>Ti faccio vedere come ti vede chi ti cerca: su Google, dal telefono e sulle IA. <span class="piu">Ricevi un voto, cosa ti fa perdere clienti e da dove partire. È gratis e non ti chiamo per vendere.</span></p><div class="fai"><a class="vedi" href="/report-gratuito/">Voglio il report<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><a class="scrivi" href="/report-gratuito/esempio/" data-leggi><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 12S5.6 5 12 5s10.200 7 10.200 7-3.800 7-10.200 7S1.800 12 1.800 12z"/><circle cx="12" cy="12" r="3.100"/></svg>Apri l’esempio</a></div></div></div>
     </div>
   </div>
 </section>
@@ -1298,7 +1309,7 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
     <p>Guardo la tua azienda come la vede chi ti cerca: Google e Maps, concorrenti, cosa dicono di te le intelligenze artificiali. Poi ti scrivo cosa sistemare per primo.</p>
     <a class="vai chiaro" href="/report-gratuito/">Ricevi il report gratuito<span aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a>
   </div>
-  <a class="vet" href="/report-gratuito/esempio/" data-leggi><span class="fogli" aria-hidden="true"><img class="fg3" src="/img/report/foglio-3.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"><img class="fg2" src="/img/report/foglio-2.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"><img class="fg1" src="/img/report/foglio-1.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"></span><span class="vet-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 12S5.6 5 12 5s10.200 7 10.200 7-3.800 7-10.200 7S1.800 12 1.800 12z"/><circle cx="12" cy="12" r="3.100"/></svg>Apri il report d’esempio</span><span class="vet-n">Falegnameria Valmora, ditta inventata. Otto capitoli da sfogliare.</span></a>
+  <a class="vet" href="/report-gratuito/esempio/" data-leggi><span class="fogli" aria-hidden="true"><img class="fg3" src="/img/report/pagina-3.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"><img class="fg2" src="/img/report/pagina-2.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"><img class="fg1" src="/img/report/pagina-1.webp" width="840" height="1120" alt="" loading="lazy" decoding="async"></span><span class="vet-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 12S5.6 5 12 5s10.200 7 10.200 7-3.800 7-10.200 7S1.800 12 1.800 12z"/><circle cx="12" cy="12" r="3.100"/></svg>Apri il report d’esempio</span><span class="vet-n">Otto capitoli da sfogliare.</span></a>
 </section>
 <section class="ct" id="contatti" aria-labelledby="tc">
   <i class="ct-luce l1"></i><i class="ct-luce l2"></i><i class="ct-luce l3"></i>
@@ -1336,7 +1347,7 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
   </div>
   <a class="pd-firma" href="https://www.futureai.it" aria-label="Sito realizzato da FUTURE AI"><span>Sito realizzato da</span><svg class="fai-firma__segno" viewBox="-10.6 -48.0 394.1 156.0" aria-hidden="true" focusable="false"><path fill="currentColor" d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09ZM13.4 0V3H4.43V0Z"/></svg></a>
   <div class="pd-legale"><p>© 2026 FUTURE AI di Sidoni Manuel · P.IVA 04923480166 · Via Piave 5E, Rovetta (BG) · <a href="/privacy/">Privacy</a> · <a href="#cookie" id="apriCookie">Cookie</a></p>
-  <p>Trasparenza IA: sono generati con intelligenza artificiale i video dell’hamburger e della città nella pagina Siti web, le voci della telefonata nella pagina Mondo AI e la grafica del gioco FUTURE AI. FUTURE AI lavora nel rispetto del Regolamento UE 2024/1689 (AI Act).</p></div>
+  <p>Trasparenza IA: sono generati con intelligenza artificiale i video dell’hamburger e della città nella pagina Siti web, le voci della telefonata nella pagina Mondo AI, la versione robot della mia foto nella home e la grafica del gioco FUTURE AI. FUTURE AI lavora nel rispetto del Regolamento UE 2024/1689 (AI Act).</p></div>
   <div class="fg" id="fg" aria-hidden="true"><svg class="fg-f" viewBox="-8.6 -46 318.5 147"><path d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM13.4 0V3H4.43V0Z"/></svg><svg class="fg-a" viewBox="321.02 58 60.45 48"><path d="M326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09Z"/></svg></div>
 </footer>
 <script>
@@ -1824,7 +1835,7 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
   function nasci(a,b){nato=true;hx=tx=a;hy=ty=b;F.forEach(function(f){for(var i=0;i<=L;i++){f.p[i*2]=a;f.p[i*2+1]=b}})}
   /* sui fondi chiari la luce si spegne: i testi scuri devono restare leggibili */
   function fondo(){
-    var e=document.elementFromPoint(Math.max(1,Math.min(W-2,hx)),Math.max(1,Math.min(H-2,hy)));chiaro=false;
+    var e=document.elementFromPoint(Math.max(1,Math.min(W-2,hx)),Math.max(1,Math.min(H-2,hy)));chiaro=document.documentElement.classList.contains('lente-su');if(chiaro)return; /* la scia non copre la lente sulla faccia */
     while(e&&e!==document.documentElement){if(e.classList.contains('acceso')||e.classList.contains('fnt')||e.classList.contains('fg')){chiaro=true;return}if(e.classList.contains('studio'))return;
       var m=/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(getComputedStyle(e).backgroundColor);
       if(m&&(m[4]===undefined||+m[4]>.6)){chiaro=(.21*m[1]+.72*m[2]+.07*m[3])>118;return}e=e.parentElement}
@@ -1886,18 +1897,35 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
     box=document.createElement('div');box.className='inv';box.innerHTML='<div class="inv-velo"></div><canvas aria-hidden="true"></canvas><div class="inv-f" role="dialog" aria-labelledby="invT"><div class="inv-fondo"></div>'+
       '<div class="inv-t"><h2 id="invT"><span data-da="-60,40,-9">Come</span> <span data-da="30,-50,7">ti</span> <span data-da="70,30,-6">vede</span> <span class="ar" data-da="-40,60,8">chi</span> <span class="ar" data-da="20,70,-8">ti</span> <span class="ar" data-da="80,-20,9">cerca?</span></h2>'+
       '<p data-da="0,40,0">Te lo scrivo in un report gratuito: Google, il sito visto dal telefono e le intelligenze artificiali. Con un voto e le prime cose da sistemare.</p>'+
-      '<form data-da="0,50,0" novalidate><input type="text" inputmode="url" autocomplete="url" maxlength="120" placeholder="Il tuo sito internet" aria-label="Il tuo sito internet"><button class="inv-si" type="submit">Voglio il report</button></form><p class="inv-e" role="status"></p>'+
-      '<div class="inv-n" data-da="0,30,0"><button type="button" data-senza>Non ho un sito</button><span>È gratis e non ti chiamo per vendere.</span></div></div>'+
-      '<div class="inv-a" aria-hidden="true"><img data-da="190,-120,34" data-fin="30,2,9" src="/img/report/foglio-3.webp" alt=""><img data-da="60,220,-20" data-fin="4,-5,2" src="/img/report/foglio-2.webp" alt=""><img data-da="-170,160,-38" data-fin="-24,3,-7" src="/img/report/foglio-1.webp" alt=""><i data-da="0,24,0">Esempio inventato</i></div>'+
+      '<form data-da="0,50,0" novalidate><div class="inv-c" data-con><input name="sito" type="text" inputmode="url" autocomplete="url" maxlength="120" placeholder="Il tuo sito internet" aria-label="Il tuo sito internet"></div>'+
+      '<div class="inv-c" data-nosito hidden><input name="lavoro" type="text" autocomplete="organization-title" maxlength="80" placeholder="Che lavoro fai?" aria-label="Che lavoro fai?"><input name="attivita" type="text" autocomplete="organization" maxlength="60" placeholder="Nome attività" aria-label="Nome dell’attività"><input name="citta" type="text" autocomplete="address-level2" maxlength="40" placeholder="Paese" aria-label="Paese"></div>'+
+      '<div class="inv-c"><input name="email" type="email" autocomplete="email" maxlength="160" placeholder="La tua email" aria-label="La tua email"><button class="inv-si" type="submit">Invia</button></div></form><p class="inv-e" role="status"></p>'+
+      '<div class="inv-n" data-da="0,30,0"><button type="button" data-senza>Non ho un sito</button><span>Gratis, e non ti chiamo per vendere. Inviando confermi di aver letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>.</span></div></div>'+
+      '<div class="inv-a" aria-hidden="true"><img data-da="190,-120,34" data-fin="30,2,9" src="/img/report/pagina-3.webp" alt=""><img data-da="60,220,-20" data-fin="4,-5,2" src="/img/report/pagina-2.webp" alt=""><img data-da="-170,160,-38" data-fin="-24,3,-7" src="/img/report/pagina-1.webp" alt=""></div>'+
       '<button class="inv-x" type="button" aria-label="Chiudi l’invito" data-da="20,-20,90"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>';
     document.body.appendChild(box);cv=box.querySelector('canvas');x=cv.getContext('2d');F=box.querySelector('.inv-f');
     pezzi=[].map.call(box.querySelectorAll('[data-da]'),function(e,i,l){var v=e.dataset.da.split(',').map(Number),f=e.dataset.fin?e.dataset.fin.split(',').map(Number):null;return {e:e,v:v,f:f,s:.5+i/l.length*.28}});
-    var senza=false,I=box.querySelector('input'),er=box.querySelector('.inv-e'),cambia=box.querySelector('[data-senza]');
-    /* senza sito il campo chiede il mestiere, ed e' l'unica cosa obbligatoria */
-    cambia.onclick=function(){senza=!senza;var n=senza?'Che lavoro fai?':'Il tuo sito internet';I.value='';I.placeholder=n;I.setAttribute('aria-label',n);I.inputMode=senza?'text':'url';I.autocomplete=senza?'organization-title':'url';I.maxLength=senza?80:120;cambia.textContent=senza?'Ho un sito':'Non ho un sito';er.textContent='';I.focus()};
-    I.oninput=function(){er.textContent=''};
-    function vai(){var s=I.value.trim(),da='';if(senza&&!s){er.textContent='Scrivi che lavoro fai, per esempio: parrucchiere.';I.focus();return}try{da=sessionStorage.getItem('futureai-da')||''}catch(e){}location.href='/report-gratuito/'+(da?'':'?da=finestra')+(s?(senza?'#lavoro=':'#sito=')+encodeURIComponent(s):'#richiedi')}
-    box.querySelector('form').onsubmit=function(e){e.preventDefault();vai()};
+    var senza=false,fo=box.querySelector('form'),C=fo.elements,er=box.querySelector('.inv-e'),cambia=box.querySelector('[data-senza]'),bt=box.querySelector('.inv-si'),nata=Date.now();
+    function v(n){return C[n].value.trim()}
+    function no(n,m){er.textContent=m;C[n].focus();C[n].setAttribute('aria-invalid','true')}
+    /* senza sito servono mestiere, nome e paese: e' da li' che parte la ricerca */
+    cambia.onclick=function(){senza=!senza;fo.querySelector('[data-con]').hidden=senza;fo.querySelector('[data-nosito]').hidden=!senza;box.classList.toggle('senza',senza);cambia.textContent=senza?'Ho un sito':'Non ho un sito';er.textContent='';misura();disegna();C[senza?'lavoro':'sito'].focus()};
+    fo.oninput=function(e){er.textContent='';e.target.removeAttribute('aria-invalid')};
+    /* bastano sito ed email: la richiesta parte da qui, senza passare dal modulo */
+    fo.onsubmit=function(e){e.preventDefault();var da='';
+      if(!senza&&!/^\S+\.\S{2,}$/.test(v('sito')))return no('sito','Scrivi l’indirizzo del sito, per esempio fornorossi.it');
+      if(senza&&!v('lavoro'))return no('lavoro','Scrivi che lavoro fai, per esempio: parrucchiere.');
+      if(senza&&!v('attivita'))return no('attivita','Scrivi il nome dell’attività, così la trovo su Google.');
+      if(senza&&!v('citta'))return no('citta','Scrivi in che paese sei.');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return no('email','Controlla l’email: è lì che ti mando il report.');
+      try{da=sessionStorage.getItem('futureai-da')||''}catch(_){}
+      da=da.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,30)||'finestra';er.textContent='';bt.disabled=true;bt.textContent='Invio…';
+      fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sito:senza?'':v('sito'),senza_sito:senza,attivita:senza?v('attivita'):'',citta:senza?v('citta'):'',obiettivo:senza?'Non ha un sito. Lavoro: '+v('lavoro')+'.':'',nome:'',whatsapp:'',email:v('email'),privacy:true,da:da,ms:ATTESA+Date.now()-nata})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.errore||'')})})
+      .then(function(){var k=document.createElement('div');k.className='inv-ok';k.tabIndex=-1;k.innerHTML='<h2>Arrivata. <span class="ar">Ci penso io.</span></h2><p></p><button class="inv-si" type="button">Torna al sito</button>';
+        k.querySelector('p').textContent='Guardo '+(senza?v('attivita'):v('sito').replace(/^https?:\/\/(www\.)?|^www\./i,'').split('/')[0])+' di persona e ti mando il report a '+v('email')+'.';k.querySelector('button').onclick=chiudi;
+        var a=box.querySelector('.inv-t');a.textContent='';a.appendChild(k);misura();disegna();k.focus()})
+      .catch(function(r){er.textContent=r.message&&!/fetch|network|load/i.test(r.message)?r.message:'Non è partita: riprova, o scrivimi a info@futureai.it';bt.disabled=false;bt.textContent='Invia'})};
     box.querySelector('.inv-x').onclick=chiudi;
     addEventListener('keydown',function(e){if(e.key==='Escape'&&stato===3)chiudi()});
     document.addEventListener('click',function(e){if(stato===3&&!F.contains(e.target)&&!e.target.closest('.fai-ck'))chiudi()});
@@ -1951,7 +1979,7 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
 })();
 </script>
 <dialog class="lg" id="leggi" aria-label="Report d’esempio">
-  <div class="lg-su"><p><b>Report d’esempio</b><span>Falegnameria Valmora, ditta inventata</span></p><button type="button" id="leggiX" aria-label="Chiudi il report"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div class="lg-su"><p><b>Report d’esempio</b><span>Falegnameria Valmora</span></p><button type="button" id="leggiX" aria-label="Chiudi il report"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2"/></svg></button></div>
   <iframe id="leggiF" title="Report d’esempio della Falegnameria Valmora"></iframe>
   <div class="lg-giu"><p>Il tuo parla della tua azienda, con i dati veri.</p><a class="vai" href="/report-gratuito/#richiedi" id="leggiV">Voglio il mio<span aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></div>
 </dialog>
@@ -1963,6 +1991,58 @@ function via(){d.close()}d.addEventListener('close',function(){document.document
 document.getElementById('leggiX').onclick=via;d.addEventListener('click',function(e){if(e.target===d)via()});
 document.getElementById('leggiV').addEventListener('click',function(){da=null;via()});
 f.addEventListener('load',function(){try{[].forEach.call(f.contentDocument.querySelectorAll('.fine a'),function(a){a.onclick=function(e){e.preventDefault();document.getElementById('leggiV').click()}})}catch(x){}})})();
+
+/* ---------- la lente sulla faccia: segue il mouse o il dito, e solo li' dentro si vede il robot ---------- */
+(function(){
+  var c=document.querySelector('.io>canvas');if(!c||!c.getContext)return;
+  var x=c.getContext('2d'),im=new Image(),R=document.documentElement,calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* tutto in misure della foto (1056 x 1268): tela, ritaglio del robot, testa */
+  var TX=1056*.08,TY=-1268*.1,TW=1056*.75,TH=1268*.74,RX=272,RW=416,RH=672,CX=476,CY=270,LR=mouse?138:150;
+  var W=0,H=0,larg=0,resta=0,s=1,raf=0,prima=0,lx=CX,ly=CY,tx=CX,ty=CY,g=0,v=0,su=false,giro=-1,toccato=false,pronta=false;
+  function misura(){var r=c.getBoundingClientRect();if(!r.width||Math.abs(r.width-larg)<1)return;larg=r.width;var d=Math.min(devicePixelRatio||1,2);W=c.width=Math.round(r.width*d);H=c.height=Math.round(r.height*d);s=W/TW}
+  function cerchio(r){x.beginPath();x.arc(lx,ly,r,0,6.2832)}
+  function robot(z){x.drawImage(im,lx+(RX-lx)*z,ly-ly*z,RW*z,RH*z)}
+  function disegna(){
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);if(g<.06)return;x.setTransform(s,0,0,s,-TX*s,-TY*s);
+    var r=LR*g,q;x.globalAlpha=Math.min(1,g*2.2);
+    /* alone caldo attorno al vetro */
+    q=x.createRadialGradient(lx,ly,r*.96,lx,ly,r*1.34);q.addColorStop(0,'rgba(255,122,30,.5)');q.addColorStop(1,'rgba(255,106,19,0)');x.fillStyle=q;x.beginPath();x.arc(lx,ly,r*1.34,0,6.2832);x.arc(lx,ly,r,0,6.2832,true);x.fill();
+    x.save();cerchio(r);x.clip();robot(1);
+    /* verso il bordo il vetro piega appena l'immagine */
+    for(var i=1;i<=5;i++){x.save();x.beginPath();x.rect(lx-r,ly-r,2*r,2*r);x.arc(lx,ly,r*(.8+i*.033),0,6.2832,true);x.clip('evenodd');robot(1+i*.007);x.restore()}
+    q=x.createRadialGradient(lx,ly,r*.7,lx,ly,r);q.addColorStop(0,'rgba(8,4,2,0)');q.addColorStop(1,'rgba(8,4,2,.5)');x.fillStyle=q;x.fillRect(lx-r,ly-r,2*r,2*r);
+    /* riflesso */
+    q=x.createRadialGradient(lx-r*.42,ly-r*.62,0,lx-r*.42,ly-r*.62,r*.62);q.addColorStop(0,'rgba(255,255,255,.24)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(lx-r,ly-r,2*r,2*r);x.restore();
+    /* montatura */
+    q=x.createLinearGradient(lx-r,ly-r,lx+r,ly+r);q.addColorStop(0,'#FFF3E6');q.addColorStop(.38,'#FF9A3D');q.addColorStop(.68,'#B43E00');q.addColorStop(1,'#FFD2A6');x.strokeStyle=q;x.lineWidth=7;cerchio(r);x.stroke();
+    x.strokeStyle='rgba(10,5,2,.55)';x.lineWidth=2;cerchio(r-4.5);x.stroke();x.globalAlpha=1}
+  function ciclo(o){
+    raf=0;var d=prima?Math.min(40,o-prima):16;prima=o;misura();
+    if(giro>=0){giro+=d/4200;if(giro>=1)giro=-1;else{var u=giro*6.2832;tx=CX-Math.sin(u*1.5)*92;ty=165+giro*300+Math.sin(u*2)*18}}
+    var vivo=su||(giro>=0&&giro<.9);
+    if(g<.03&&vivo){lx=tx;ly=ty}
+    var f=calmo?1:1-Math.exp(-d/(giro>=0?110:62));lx+=(tx-lx)*f;ly+=(ty-ly)*f;
+    /* si apre con una molla, si chiude svelta */
+    if(calmo)g=vivo?1:0;else if(vivo){for(var i=0;i<2;i++){v+=((1-g)*260-v*21)*d/2000;g+=v*d/2000}}else{v=0;g=Math.max(0,g-d/190)}
+    disegna();if(vivo||giro>=0||g>0)raf=requestAnimationFrame(ciclo);else prima=0}
+  function via(){if(pronta&&!raf&&!document.hidden)raf=requestAnimationFrame(ciclo)}
+  function segno(){R.classList.toggle('lente-su',su)}
+  function punta(a,b,dito){if(!pronta)return;var r=c.getBoundingClientRect(),X=TX+(a-r.left)/r.width*TW,Y=TY+(b-r.top)/r.height*TH;
+    /* col dito la lente sta un po' sopra, altrimenti la mano la copre */
+    var ex=(X-CX)/250,ey=(Y-285)/(dito?390:330),dentro=ex*ex+ey*ey<1;
+    clearTimeout(resta);if(dentro){tx=X;ty=dito?Math.max(120,Y-LR*.9):Y;toccato=true;giro=-1}if(dentro||su){su=dentro;segno();via()}}
+  function lascia(){su=false;segno()}
+  /* si fa vedere da sola: una volta sul computer, ogni tanto sul telefono */
+  function mostra(){if(!su&&giro<0&&!document.hidden&&scrollY<innerHeight*.35&&!document.querySelector('dialog[open],.inv.su')&&c.getBoundingClientRect().width){giro=0;via()}}
+  function parti(){
+    pronta=true;misura();if(!calmo){setTimeout(function(){if(!toccato)mostra()},1400);if(!mouse)setInterval(mostra,11000)}
+    addEventListener('pointermove',function(e){if(e.pointerType!=='touch')punta(e.clientX,e.clientY)},{passive:true});R.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')lascia()});
+    ['touchstart','touchmove'].forEach(function(t){addEventListener(t,function(e){var a=e.touches[0];punta(a.clientX,a.clientY,true)},{passive:true})});['touchend','touchcancel'].forEach(function(t){addEventListener(t,function(){if(su){clearTimeout(resta);resta=setTimeout(lascia,1400)}},{passive:true})});
+    addEventListener('scroll',function(){if(su&&mouse)lascia()},{passive:true})}
+  im.onload=function(){(im.decode?im.decode().catch(function(){}):Promise.resolve()).then(parti)};
+  function carica(){setTimeout(function(){im.src=c.dataset.src},500)}
+  if(document.readyState==='complete')carica();else addEventListener('load',carica);
+})();
 </script>
 <script>
 /* statistiche di Vercel: partono solo dopo «Accetto» (le avvia AICOOKIE, lo script qui sotto) */
