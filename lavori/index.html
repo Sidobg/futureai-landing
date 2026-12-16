@@ -210,6 +210,50 @@ body .fai-ck{bottom:calc(var(--lq) + 6px)!important}}
 /* le scene a tutto schermo finiscono sopra la barra in basso */
 @media(max-width:1179px){.palco,.fermo,.leggi-st,.muta-st,.lvh-st{height:calc(100svh - var(--lq))!important;min-height:min(560px,calc(100svh - var(--lq)))!important}}
 @media(max-width:1179px){.porta .porta-giu{bottom:calc(30px + var(--lq))}}
+
+/* ---- invito al report: dopo 10 secondi le tessere volano dentro e la finestra si costruisce mentre scorri ---- */
+@property --inva{syntax:'<angle>';inherits:false;initial-value:0deg}
+.inv{position:fixed;inset:0;z-index:70;display:none;pointer-events:none;color:#fff;font-family:'Archivo',system-ui,sans-serif}
+.inv.su{display:block}
+.inv canvas{position:absolute;inset:0;width:100%;height:100%}
+.inv-velo{position:absolute;inset:0;background:rgb(5 5 6/.66);opacity:0}
+.inv-f{position:absolute;left:0;right:0;top:50%;translate:0 -50%;margin:0 auto;width:min(880px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:440px;border-radius:24px;overflow:hidden;isolation:isolate}
+.inv-fondo{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 88% 30%,#B94300,#4A1A02 46%,transparent 78%),#141416;opacity:0}
+.inv.fatta .inv-f{pointer-events:auto;box-shadow:0 40px 120px -20px rgb(255 96 10/.5),0 30px 80px -20px #000}
+.inv-f::after{content:'';position:absolute;inset:0;z-index:4;padding:2px;border-radius:inherit;background:conic-gradient(from var(--inva),rgb(255 255 255/.16) 0 58%,#FF6A13 80%,#FFE2C6 92%,rgb(255 255 255/.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;pointer-events:none;transition:opacity .5s}
+.inv.fatta .inv-f::after{opacity:1;animation:invgira 4.5s linear infinite}@keyframes invgira{to{--inva:360deg}}
+.inv-t{position:relative;z-index:2;align-self:center;padding:40px 8px 38px 40px}
+.inv-t h2{margin:0;padding:0;color:#fff;font-size:clamp(40px,4.3vw,58px);font-weight:850;font-stretch:76%;line-height:.96;letter-spacing:-.025em;text-wrap:balance}
+.inv-t h2 span{display:inline-block}.inv-t h2 .ar{color:#FF6A13}
+.inv-t p:not(.inv-e){margin:16px 0 0;max-width:27em;color:#E2E2E6;font-size:18px;line-height:1.42;text-wrap:pretty}
+.inv-t form{display:flex;gap:8px;margin:22px 0 0}
+.inv-t input{flex:1;min-width:0;height:56px;padding:0 16px;border:1px solid #74747E;border-radius:12px;background:#0A0A0B;color:#fff;font:500 17px/1 'Archivo',system-ui,sans-serif}
+.inv-t input::placeholder{color:#A6A6AF;opacity:1}
+.inv-t button.inv-si{flex:none;height:56px;padding:0 20px;border:0;border-radius:12px;background:#FF6A13;color:#170800;font:750 17px/1 'Archivo',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .25s,transform .16s}
+.inv-t .inv-si:active{transform:scale(.97)}
+.inv-t .inv-e{margin:8px 0 0;font-size:16px;font-weight:650;color:#FFB27A}.inv-t .inv-e:empty{display:none}
+.inv-t .inv-n{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;margin-top:10px;font-size:15px;color:#C6C6CC}
+.inv-t .inv-n button{min-height:44px;padding:0;border:0;background:none;color:#FFB27A;font:650 15px/1.2 'Archivo',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.inv :is(a,button,input):focus-visible{outline:3px solid #fff;outline-offset:2px}
+.inv-x{position:absolute;right:14px;top:14px;z-index:5;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:12px;background:#0A0A0B;color:#fff;cursor:pointer}.inv-x svg{width:16px}
+.inv-a{position:relative;min-height:0}
+.inv-a img{position:absolute;left:50%;top:54%;width:62%;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgb(255 255 255/.18),0 30px 60px -16px #000}
+.inv-a i{position:absolute;left:8px;top:22px;z-index:3;padding:7px 13px;border-radius:99px;background:#170800;color:#FFD9BF;font-size:15px;font-style:normal;font-weight:650}
+@media(hover:hover){.inv-t .inv-si:hover{background:#FF8A3D}.inv-x:hover{background:#2A2A30}}
+@media(max-width:759px){
+  .inv-f{top:auto;bottom:calc(var(--lq,0px) + 8px);translate:none;width:calc(100% - 20px);grid-template-columns:minmax(0,1fr);grid-template-rows:124px auto;min-height:0;border-radius:20px}
+  .inv-fondo{background:radial-gradient(90% 46% at 50% 0,#C24500,#4A1A02 56%,transparent),#141416}
+  .inv-a{order:-1;overflow:hidden}.inv-a img{width:37%;top:96%}.inv-a i{right:auto;left:14px;top:14px;bottom:auto;font-size:14px;padding:6px 11px}
+  .inv-t{padding:16px 18px 10px}.inv-t h2{font-size:clamp(33px,9.6vw,44px)}
+  .inv-t p:not(.inv-e){margin-top:9px;font-size:16px;line-height:1.36}
+  .inv-t form{margin-top:14px}.inv-t input,.inv-t button.inv-si{height:52px}.inv-t button.inv-si{padding:0 15px;font-size:16px}.inv-t input{padding:0 13px;font-size:16px}
+  .inv-t .inv-n{margin-top:2px}
+  .inv-x{right:10px;top:10px;width:44px;height:44px}
+}
+/* il riquadro dei cookie torna appena la finestra si chiude */
+.inv-copre body .fai-ck{visibility:hidden}
+@media(max-width:759px) and (max-height:600px){.inv-f{grid-template-rows:38px auto}.inv-a img,.inv-a i{display:none}}
+@media(max-height:480px) and (min-width:760px){.inv-f{min-height:0;top:calc(50% - var(--lq,0px)/2)}.inv-t{padding:16px 8px 8px 24px}.inv-t h2{font-size:30px}.inv-t p:not(.inv-e){margin-top:6px;font-size:16px;line-height:1.3}.inv-t form{margin-top:10px}.inv-t .inv-n{margin-top:0}}
 .lvh{position:relative;height:200svh}
 .lvh-st{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;padding:calc(var(--bar) + 18px) var(--g) 0;display:flex;flex-direction:column}
 .lvh-t{margin-top:auto;padding-bottom:min(6svh,50px);max-width:43em}
@@ -368,7 +412,7 @@ f.onsubmit=function(x){x.preventDefault();var c=controlla(f),b=f.querySelector('
 if(c!==true)return dici(c.type==='checkbox'?'Manca la spunta sulla privacy.':'Controlla l’indirizzo email.',2600);
 b.disabled=true;dici('Invio…');spedisci({name:'Richiesta dal piè di pagina',azienda:'',email:f.querySelector('[type=email]').value.trim(),servizio:'Ti richiamiamo noi',message:'Richiesta di essere ricontattati dal piè di pagina del sito.'})
 .then(function(){dici('Fatto. Ti scrivo entro 24 ore lavorative.',6000);f.reset()}).catch(function(r){console.error('Invio non riuscito:',r&&r.status);dici('Non è partita: scrivimi a info@futureai.it',8000)}).then(function(){b.disabled=false})}})();
-/* ---------- tubi di luce in tutto il sito: seguono il mouse; sul telefono accompagnano lo scorrimento ---------- */
+/* ---------- tubi di luce in tutto il sito: seguono il mouse; sul telefono seguono il dito e, quando si alza, corrono sui bordi ---------- */
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var c=document.createElement('canvas');c.className='tubi-l';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
@@ -376,7 +420,7 @@ b.disabled=true;dici('Invio…');spedisci({name:'Richiesta dal piè di pagina',a
   var dito=!matchMedia('(hover:hover) and (pointer:fine)').matches;
   /* solo i colori di FUTURE AI: arancio, ambra, rosso caldo, bianco caldo */
   var TINTE=[[[255,106,19],[255,190,96],[226,40,0]],[[255,232,205],[255,120,30],[255,70,10]],[[255,150,40],[255,64,16],[255,214,140]]],ti=0,da=TINTE[0],verso=TINTE[0],passa=1;
-  var N=dito?9:17,L=dito?40:58,F=[],W=0,H=0,D=1,t=0,tx=0,ty=0,hx=0,hy=0,raf=0,prima=0,ult=-99,forza=0,meta=0,chiaro=false,guarda=0,nato=false,sy=scrollY;
+  var N=dito?9:17,L=dito?40:58,F=[],W=0,H=0,D=1,t=0,tx=0,ty=0,hx=0,hy=0,raf=0,prima=0,ult=-99,forza=0,meta=0,chiaro=false,guarda=0,nato=false,sy=scrollY,giu=false,tocco=-99,mano=false;
   for(var i=0;i<N;i++)F.push({p:new Float32Array((L+1)*2),a:i/N*6.283,r:.3+((i*7)%N)/N*.95,v:.5+((i*5)%N)/N*.6,k:(dito?.36:.47)+((i*3)%N)/N*.15,s:1.2+((i*11)%N)/N*2.3});
   function misura(){W=innerWidth;H=innerHeight;D=dito?1:Math.min(devicePixelRatio||1,1.25);c.width=Math.round(W*D);c.height=Math.round(H*D);g1.width=Math.ceil(W/6);g1.height=Math.ceil(H/6);g2.width=Math.ceil(W/24);g2.height=Math.ceil(H/24)}
   function nasci(a,b){nato=true;hx=tx=a;hy=ty=b;F.forEach(function(f){for(var i=0;i<=L;i++){f.p[i*2]=a;f.p[i*2+1]=b}})}
@@ -389,12 +433,13 @@ b.disabled=true;dici('Invio…');spedisci({name:'Richiesta dal piè di pagina',a
   }
   function passo(){
     t+=1/60;var fermo=t-ult;
-    /* sul telefono corre lungo i bordi, dove non ci sono testi */
-    if(dito){var b=t*1.5-1,co=Math.cos(b),si=Math.sin(b);tx=W*(.5+Math.sign(co)*Math.pow(Math.abs(co),.3)*.53);ty=H*(.5+Math.sign(si)*Math.pow(Math.abs(si),.8)*.49)}
-    var qx=tx,qy=ty;if(!dito&&fermo>.35){var z=Math.min(1,(fermo-.35)*1.6);qx+=Math.cos(t*2.1)*74*z;qy+=Math.sin(t*2.7)*52*z}
-    var q=dito?.16:.24;hx+=(qx-hx)*q;hy+=(qy-hy)*q;if(passa<1)passa=Math.min(1,passa+1/50);
-    meta=chiaro?0:fermo>(dito?2.6:3.4)?0:dito?.66:.92;forza+=(meta-forza)*(meta>forza?.07:chiaro?.12:.035);
-    var R=dito?13:30;for(var n=0;n<N;n++){var f=F[n],p=f.p,b2=f.a+t*f.v*2.3;p[0]=hx+Math.cos(b2)*R*f.r;p[1]=hy+Math.sin(b2*1.15)*R*f.r;for(var i=2;i<=L*2;i+=2){p[i]+=(p[i-2]-p[i])*f.k;p[i+1]+=(p[i-1]-p[i+1])*f.k}}
+    /* sul telefono segue il dito; quando si alza corre lungo i bordi, dove non ci sono testi */
+    mano=dito&&(giu||t-tocco<.7);
+    if(dito&&!mano){var b=t*1.5-1,co=Math.cos(b),si=Math.sin(b);tx=W*(.5+Math.sign(co)*Math.pow(Math.abs(co),.3)*.53);ty=H*(.5+Math.sign(si)*Math.pow(Math.abs(si),.8)*.49)}
+    var qx=tx,qy=ty;if((!dito||mano)&&fermo>.35){var z=Math.min(1,(fermo-.35)*1.6);qx+=Math.cos(t*2.1)*74*z;qy+=Math.sin(t*2.7)*52*z}
+    var q=mano?.34:dito?.16:.24;hx+=(qx-hx)*q;hy+=(qy-hy)*q;if(passa<1)passa=Math.min(1,passa+1/50);
+    meta=chiaro?0:fermo>(dito?2.6:3.4)?0:mano?.95:dito?.66:.92;forza+=(meta-forza)*(meta>forza?(mano?.16:.07):chiaro?.12:.035);
+    var R=mano?24:dito?13:30;for(var n=0;n<N;n++){var f=F[n],p=f.p,b2=f.a+t*f.v*2.3;p[0]=hx+Math.cos(b2)*R*f.r;p[1]=hy+Math.sin(b2*1.15)*R*f.r;for(var i=2;i<=L*2;i+=2){p[i]+=(p[i-2]-p[i])*f.k;p[i+1]+=(p[i-1]-p[i+1])*f.k}}
   }
   function tinta(u){u=((u%1)+1)%1*3;var i=Math.floor(u),f=u-i,o=[];for(var k=0;k<3;k++){var a=da[i][k]+(da[(i+1)%3][k]-da[i][k])*f,b=verso[i][k]+(verso[(i+1)%3][k]-verso[i][k])*f;o.push(Math.round(a+(b-a)*passa))}return o.join()}
   function disegna(){
@@ -413,10 +458,97 @@ b.disabled=true;dici('Invio…');spedisci({name:'Richiesta dal piè di pagina',a
     if(forza<.012&&meta===0&&!(chiaro&&t-ult<3)){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);prima=0;forza=0;c.style.display='none';return}
     raf=requestAnimationFrame(ciclo)}
   function sveglia(){ult=t;if(!raf&&!document.hidden){c.style.display='block';guarda=0;raf=requestAnimationFrame(ciclo)}}
-  if(dito){addEventListener('scroll',function(){if(Math.abs(scrollY-sy)<3)return;sy=scrollY;if(!nato)nasci(W*.9,H*.3);sveglia()},{passive:true});setTimeout(function(){if(!nato)nasci(W*.98,H*.2);sveglia()},1200)}
+  if(dito){addEventListener('scroll',function(){if(Math.abs(scrollY-sy)<3)return;sy=scrollY;if(!nato)nasci(W*.9,H*.3);sveglia()},{passive:true});setTimeout(function(){if(!nato)nasci(W*.98,H*.2);sveglia()},1200);
+    /* touch e non pointer: il telefono ferma i pointer appena la pagina scorre, i touch no */
+    var gx=0,gy=0,gt=0,qui=function(e){var o=e.touches[0];if(!o)return;tx=o.clientX;ty=o.clientY;tocco=t;sveglia()};
+    addEventListener('touchstart',function(e){if(e.touches.length>1)return;giu=true;var o=e.touches[0];gx=o.clientX;gy=o.clientY;gt=e.timeStamp;if(!nato||forza<.02)nasci(gx,gy);qui(e)},{passive:true});
+    addEventListener('touchmove',qui,{passive:true});
+    var su=function(e){if(e.touches.length)return;giu=false;tocco=t;var o=e.changedTouches[0];
+      if(e.type==='touchend'&&o&&Math.hypot(o.clientX-gx,o.clientY-gy)<9&&e.timeStamp-gt<320&&!e.target.closest('a,button,input,textarea,select,label')){da=verso;verso=TINTE[ti=(ti+1)%TINTE.length];passa=0}sveglia()};
+    addEventListener('touchend',su,{passive:true});addEventListener('touchcancel',su,{passive:true})}
   else{addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;if(!nato||forza<.02)nasci(e.clientX,e.clientY);tx=e.clientX;ty=e.clientY;sveglia()},{passive:true});
     addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input,textarea,select,label'))return;da=verso;verso=TINTE[ti=(ti+1)%TINTE.length];passa=0},{passive:true})}
   addEventListener('resize',misura);misura();
+})();
+/* ---------- invito al report gratuito: dopo 10 secondi sul sito, al primo scorrimento, la finestra si costruisce a tessere ---------- */
+(function(){
+  var CHIAVE='futureai-invito',ATTESA=10000,GIORNI=7,M={s:0,q:0,v:0},via=/report-gratuito|contatti|privacy/.test(location.pathname)||!!document.getElementById('rgForm');
+  try{M=JSON.parse(localStorage.getItem(CHIAVE))||M}catch(e){}
+  if(Date.now()-M.v>GIORNI*864e5)M.v=0;
+  if(Date.now()-M.q>18e5)M.s=0; /* visita nuova dopo mezz'ora */
+  function scrivi(){M.q=Date.now();try{localStorage.setItem(CHIAVE,JSON.stringify(M))}catch(e){}}
+  if(document.getElementById('rgForm')){M.v=Date.now();scrivi();return} /* chi e' gia' arrivato al modulo non va disturbato */
+  if(via||M.v)return;
+  var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,box,cv,x,F,pezzi=[],T=[],R,W=0,H=0,D=1,p=0,g=0,raf=0,ult=0,stato=0,fermo=0,sy=scrollY,dal=document.hidden?0:Date.now();
+  function secondi(){return M.s+(dal?Date.now()-dal:0)}
+  function salva(){if(!stato){M.s=secondi();dal=document.hidden?0:Date.now();scrivi()}}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)salva();else dal=Date.now()});addEventListener('pagehide',salva);
+  function occupato(){var a=document.activeElement,c=document.getElementById('ctCard'),r=c&&c.getBoundingClientRect();return document.querySelector('dialog[open]')||(a&&/INPUT|TEXTAREA|SELECT|IFRAME/.test(a.tagName))||(r&&r.top<innerHeight&&r.bottom>0)}
+  function crea(){
+    box=document.createElement('div');box.className='inv';box.innerHTML='<div class="inv-velo"></div><canvas aria-hidden="true"></canvas><div class="inv-f" role="dialog" aria-labelledby="invT"><div class="inv-fondo"></div>'+
+      '<div class="inv-t"><h2 id="invT"><span data-da="-60,40,-9">Come</span> <span data-da="30,-50,7">ti</span> <span data-da="70,30,-6">vede</span> <span class="ar" data-da="-40,60,8">chi</span> <span class="ar" data-da="20,70,-8">ti</span> <span class="ar" data-da="80,-20,9">cerca?</span></h2>'+
+      '<p data-da="0,40,0">Te lo scrivo in un report gratuito: Google, il sito visto dal telefono e le intelligenze artificiali. Con un voto e le prime cose da sistemare.</p>'+
+      '<form data-da="0,50,0" novalidate><input type="text" inputmode="url" autocomplete="url" maxlength="120" placeholder="Il tuo sito internet" aria-label="Il tuo sito internet"><button class="inv-si" type="submit">Voglio il report</button></form><p class="inv-e" role="status"></p>'+
+      '<div class="inv-n" data-da="0,30,0"><button type="button" data-senza>Non ho un sito</button><span>È gratis e non ti chiamo per vendere.</span></div></div>'+
+      '<div class="inv-a" aria-hidden="true"><img data-da="190,-120,34" data-fin="30,2,9" src="/img/report/foglio-3.webp" alt=""><img data-da="60,220,-20" data-fin="4,-5,2" src="/img/report/foglio-2.webp" alt=""><img data-da="-170,160,-38" data-fin="-24,3,-7" src="/img/report/foglio-1.webp" alt=""><i data-da="0,24,0">Esempio inventato</i></div>'+
+      '<button class="inv-x" type="button" aria-label="Chiudi l’invito" data-da="20,-20,90"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>';
+    document.body.appendChild(box);cv=box.querySelector('canvas');x=cv.getContext('2d');F=box.querySelector('.inv-f');
+    pezzi=[].map.call(box.querySelectorAll('[data-da]'),function(e,i,l){var v=e.dataset.da.split(',').map(Number),f=e.dataset.fin?e.dataset.fin.split(',').map(Number):null;return {e:e,v:v,f:f,s:.5+i/l.length*.28}});
+    var senza=false,I=box.querySelector('input'),er=box.querySelector('.inv-e'),cambia=box.querySelector('[data-senza]');
+    /* senza sito il campo chiede il mestiere, ed e' l'unica cosa obbligatoria */
+    cambia.onclick=function(){senza=!senza;var n=senza?'Che lavoro fai?':'Il tuo sito internet';I.value='';I.placeholder=n;I.setAttribute('aria-label',n);I.inputMode=senza?'text':'url';I.autocomplete=senza?'organization-title':'url';I.maxLength=senza?80:120;cambia.textContent=senza?'Ho un sito':'Non ho un sito';er.textContent='';I.focus()};
+    I.oninput=function(){er.textContent=''};
+    function vai(){var s=I.value.trim(),da='';if(senza&&!s){er.textContent='Scrivi che lavoro fai, per esempio: parrucchiere.';I.focus();return}try{da=sessionStorage.getItem('futureai-da')||''}catch(e){}location.href='/report-gratuito/'+(da?'':'?da=finestra')+(s?(senza?'#lavoro=':'#sito=')+encodeURIComponent(s):'#richiedi')}
+    box.querySelector('form').onsubmit=function(e){e.preventDefault();vai()};
+    box.querySelector('.inv-x').onclick=chiudi;
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&stato===3)chiudi()});
+    document.addEventListener('click',function(e){if(stato===3&&!F.contains(e.target)&&!e.target.closest('.fai-ck'))chiudi()});
+  }
+  /* se c'e' il riquadro dei cookie la finestra gli lascia il posto; se non ci stanno in due, lui aspetta */
+  function posto(){
+    var c=document.querySelector('.fai-ck'),r=c&&c.getBoundingClientRect(),e=document.documentElement.classList;F.style.left=F.style.right='';e.remove('inv-copre');if(!r||!r.width)return;
+    var dx=r.left>W/2,liberi=dx?r.left:W-r.right;if(W>=760&&liberi>=F.offsetWidth+36)F.style[dx?'right':'left']=(W-liberi)+'px';else e.add('inv-copre')}
+  function misura(){
+    W=innerWidth;H=innerHeight;posto();D=Math.min(devicePixelRatio||1,W<760?2:1.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);R=F.getBoundingClientRect();
+    var q=W<760?56:68,C=Math.max(4,Math.round(R.width/q)),L=Math.max(3,Math.round(R.height/q)),w=R.width/C,h=R.height/L,r=parseFloat(getComputedStyle(F).borderTopLeftRadius)||0;T=[];
+    for(var i=0;i<C*L;i++){var c=i%C,l=Math.floor(i/C),a=Math.sin(i*127.1)*43758.5,b=Math.sin(i*311.7)*12543.2,n=a-Math.floor(a),m=b-Math.floor(b);
+      /* partono da tutto lo schermo, come i quadratini della F del logo; le file in basso arrivano prima */
+      T.push({x:R.left+c*w+w/2,y:R.top+l*h+h/2,w:w,h:h,sx:W*(n*1.3-.15),sy:m<.5?-40-n*H*.25:H+40+n*H*.25,g:(m-.5)*5,s:(1-l/L)*.17+n*.13,k:n<.16?2:m<.34?1:0,
+        r:[!c&&!l?r:2,c===C-1&&!l?r:2,c===C-1&&l===L-1?r:2,!c&&l===L-1?r:2]})}
+  }
+  var TIN=[[255,106,19],[255,154,61],[255,236,220]];
+  function seg(a,b){var v=(p-a)/(b-a);return v<0?0:v>1?1:v}
+  function disegna(){
+    var f=seg(.56,.7);box.children[0].style.opacity=seg(.1,.6);F.firstChild.style.opacity=f;
+    x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+    if(f<1&&!calmo)T.forEach(function(t){
+      var u=seg(t.s,t.s+.3);if(u<=0)return;var e=1-Math.pow(1-u,3),k=.22+.78*e,c=TIN[t.k],n=Math.max(0,(u-.72)/.28),arco=Math.sin(Math.PI*e)*46*(t.k-1);
+      x.save();x.translate(t.sx+(t.x-t.sx)*e+arco,t.sy+(t.y-t.sy)*e);x.rotate(t.g*(1-e));x.scale(k,k);x.globalAlpha=Math.min(1,u*6)*(1-f*.2);
+      x.fillStyle='rgb('+c.map(function(v,j){return Math.round(v+([26,22,21][j]-v)*n)}).join()+')';var gi=n>0?.3:1;x.beginPath();x.roundRect(-t.w/2-.3+gi,-t.h/2-.3+gi,t.w+.6-2*gi,t.h+.6-2*gi,t.r);x.fill();
+      if(n>0){x.strokeStyle='rgba(255,138,61,'+(.85-.6*n).toFixed(2)+')';x.lineWidth=1.2;x.stroke()}x.restore()});
+    pezzi.forEach(function(z){
+      var u=calmo?p:seg(z.s,z.s+.22),e=1-Math.pow(1-u,3),b=z.f||[0,0,0],q=(1-e)*(calmo?0:1),sc=calmo?1:.7+.3*e;
+      z.e.style.opacity=Math.min(1,u*2.2);z.e.style.transform=u>=1&&!z.f?'none':(z.f?'translate(-50%,-50%) translate('+b[0]+'%,'+b[1]+'%) ':'')+'translate('+(z.v[0]*q).toFixed(1)+'px,'+(z.v[1]*q).toFixed(1)+'px) rotate('+(b[2]+z.v[2]*q).toFixed(2)+'deg) scale('+sc.toFixed(3)+')'});
+  }
+  function giro(o){
+    raf=0;var d=ult?Math.min(50,o-ult):16;ult=o;
+    /* si ferma a meta'? si completa da sola */
+    if(stato===2&&o-fermo>650)g=1;
+    if(stato===2)p=Math.min(g,p+Math.min((g-p)*(1-Math.exp(-d/150))+.0012,d/1250));else if(stato===4)p=Math.max(0,p-d/620);
+    if(calmo)p=stato===4?0:1;
+    disegna();
+    if(stato===2&&p>=.999){p=1;disegna();stato=3;box.classList.add('fatta');return}
+    if(stato===4&&p<=0){stato=5;box.remove();document.documentElement.classList.remove('inv-copre');return}
+    raf=requestAnimationFrame(giro);
+  }
+  function apri(){stato=2;M.v=Date.now();scrivi();box.classList.add('su');misura();fermo=ult=performance.now();raf=requestAnimationFrame(giro)}
+  function chiudi(){if(stato!==3)return;stato=4;box.classList.remove('fatta');ult=0;if(F.contains(document.activeElement))document.activeElement.blur();raf=requestAnimationFrame(giro)}
+  /* le immagini si caricano poco prima, cosi' non pesano sull'apertura del sito */
+  var pronta=setInterval(function(){if(document.hidden||secondi()<ATTESA-2500)return;if(!box)crea();if(secondi()>=ATTESA){stato=1;sy=scrollY;M.s=ATTESA;clearInterval(pronta)}},400);
+  addEventListener('scroll',function(){
+    var dy=Math.abs(scrollY-sy);sy=scrollY;if(stato===1){if(dy>1&&dy<H*3+3000&&!occupato())apri();else return}
+    if(stato===2){g=Math.min(1,g+dy/620);fermo=performance.now()}},{passive:true});
+  addEventListener('resize',function(){if(stato===2||stato===3){misura();disegna()}});
 })();
 var L=[
     {id:'wider',nome:'WIDER',cat:'Sito web per un marchio di abbigliamento',sito:'https://wearewider.it',
