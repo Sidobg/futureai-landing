@@ -341,9 +341,9 @@ m.addEventListener('click',function(e){var a=e.target.closest('.mn-voci a');if(!
 addEventListener('pageshow',function(e){if(e.persisted&&m.open)via()});
 })();
 /* barra in vetro: la goccia insegue la voce sotto il dito o il mouse e si allunga come un liquido */
-(function(){var n=$('#lq'),b=$('.lq-b',n),V=$$('a,button',n),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches,qui,x=0,w=64,vx=0,tx=0,tw=64,raf=0,prima=0,pre;
+(function(){var n=$('#lq'),b=n.querySelector('.lq-b'),V=[].slice.call(n.querySelectorAll('a,button')),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches,qui,x=0,w=64,vx=0,tx=0,tw=64,raf=0,prima=0,pre;
 function vedo(e){return e&&e.offsetWidth?e:null}
-function scelta(){var a=V.filter(function(a){return a.getAttribute('aria-current')})[0];return vedo(a)||(a||n.dataset.fuori?vedo($('[data-t=menu]',n)):null)}
+function scelta(){var a=V.filter(function(a){return a.getAttribute('aria-current')})[0];return vedo(a)||(a||n.dataset.fuori?vedo(n.querySelector('[data-t=menu]')):null)}
 function disegna(){var s=Math.min(.42,Math.abs(vx)/2600);b.style.width=w.toFixed(1)+'px';b.style.transform='translateX('+x.toFixed(1)+'px) scale('+(1+s).toFixed(3)+','+(1-s*.42).toFixed(3)+')'}
 function giro(t){var d=Math.min(.032,(t-(prima||t-16))/1000);prima=t;for(var i=0;i<4;i++){var h=d/4;vx+=((tx-x)*340-vx*25)*h;x+=vx*h}w+=(tw-w)*Math.min(1,d*14);disegna();
   if(Math.abs(tx-x)<.2&&Math.abs(vx)<4&&Math.abs(tw-w)<.3){x=tx;w=tw;vx=0;raf=prima=0;disegna()}else raf=requestAnimationFrame(giro)}
