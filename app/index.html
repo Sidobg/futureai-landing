@@ -1,672 +1,515 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<base href="/">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App e gestionali su misura – FUTURE AI</title>
+<meta name="description" content="Webapp, gestionali, CRM e portali clienti su misura, costruiti attorno al tuo modo di lavorare. Con il test che stima le ore che puoi recuperare.">
+<link rel="canonical" href="https://www.futureai.it/app/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>App e gestionali su misura – FUTURE AI</title>
-<meta name="description" content="Webapp, gestionali, CRM e portali clienti su misura, costruiti con l'intelligenza artificiale attorno al tuo modo di lavorare.">
+<meta name="theme-color" content="#0A0A0B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FUTURE AI">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="App e gestionali su misura – FUTURE AI">
-<meta property="og:description" content="Webapp, gestionali, CRM e portali clienti su misura, costruiti con l&#x27;intelligenza artificiale attorno al tuo modo di lavorare.">
+<meta property="og:description" content="Webapp, gestionali, CRM e portali clienti su misura, costruiti attorno al tuo modo di lavorare. Con il test che stima le ore che puoi recuperare.">
 <meta property="og:url" content="https://www.futureai.it/app/">
-<meta property="og:image" content="https://www.futureai.it/img/anteprima-social.jpg">
+<meta property="og:image" content="https://www.futureai.it/img/anteprima-social-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FUTURE AI – Non temere l'IA. Mettila al lavoro.">
+<meta property="og:image:alt" content="FUTURE AI, Manuel Sidoni esperto di intelligenza artificiale">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.futureai.it/"}, {"@type": "ListItem", "position": 2, "name": "App su misura", "item": "https://www.futureai.it/app/"}]}, {"@type": "Service", "name": "App e gestionali su misura", "description": "Webapp, gestionali, CRM e portali clienti su misura, costruiti con l'intelligenza artificiale attorno al tuo modo di lavorare.", "url": "https://www.futureai.it/app/", "provider": {"@id": "https://www.futureai.it/#azienda"}, "areaServed": {"@type": "Country", "name": "Italia"}, "inLanguage": "it-IT"}]}</script>
-<link rel="canonical" href="https://www.futureai.it/app/">
-<link href="/fonts/fonts.css" rel="stylesheet">
-<link href="/stile.css" rel="stylesheet">
-<script src="/vendor/email.min.js"></script>
-<script src="/vendor/gsap.min.js"></script>
-<script src="/vendor/ScrollTrigger.min.js"></script>
+<link rel="preload" href="/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.futureai.it/"}, {"@type": "ListItem", "position": 2, "name": "App su misura", "item": "https://www.futureai.it/app/"}]}, {"@type": "Service", "name": "App e gestionali su misura", "description": "Webapp, gestionali, CRM e portali clienti su misura, costruiti attorno al tuo modo di lavorare. Con il test che stima le ore che puoi recuperare.", "url": "https://www.futureai.it/app/", "provider": {"@id": "https://www.futureai.it/#azienda"}, "areaServed": {"@type": "Country", "name": "Italia"}, "inLanguage": "it-IT"}]}</script>
+<style>
+@font-face{font-family:'Archivo';src:url('/fonts/Archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--notte:#18181B;--ar:#FF6A13;--esce:cubic-bezier(.16,1,.3,1);--g:20px;--in:calc(100vw - 2*var(--g));--bar:56px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:#0A0A0B;scroll-padding-top:var(--bar)}
+body{background:#0A0A0B;color:#fff;font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}img,video,canvas{display:block;max-width:none}
+button,input,textarea,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0}ul,ol{list-style:none;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #FF9A55;outline-offset:4px;border-radius:8px}
+@media(min-width:1000px){:root{--g:max(clamp(32px,3.2vw,56px),calc((100vw - 1540px)/2));--bar:68px}}
+
+.barra{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding-inline:var(--g);background:#0A0A0B}
+.barra img{width:40px;height:40px}.barra nav{display:flex;align-items:center;gap:14px}
+.chiedi{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;color:#18181B;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
+.vai{display:inline-flex;align-items:center;gap:16px;min-height:58px;padding:7px 8px 7px 24px;border-radius:14px;background:var(--ar);color:#170800;font-weight:700;font-size:18px;line-height:1.2;text-align:left;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .16s var(--esce),background-color .25s,box-shadow .3s}
+.vai:active{transform:scale(.98)}
+.vai span{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:#170800;color:var(--ar);position:relative}
+.vai svg{width:18px;height:18px;position:relative;transition:transform .35s var(--esce)}
+@media(hover:hover){.vai:hover{background:#FF8A3D;box-shadow:0 0 0 4px rgb(255 106 19/.28),0 14px 40px -8px rgb(255 106 19/.7)}.vai:hover svg{transform:translateX(5px)}}
+.azioni{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
+.sotto{min-height:48px;display:inline-flex;align-items:center;font-size:17px;font-weight:650;color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--ar)}
+@media(hover:hover){.sotto:hover{color:var(--ar)}}
+
+/* parole giganti: stesso carattere del logo */
+.mega{display:flex;gap:calc(var(--cap)*.2);--cap:min(calc(var(--in)/var(--una)),30svh)}
+.mega svg{height:var(--cap);width:auto;overflow:visible;flex:none}
+.mega .m1{filter:drop-shadow(0 18px 26px rgb(0 0 0/.9))}
+.mega .m2{filter:drop-shadow(0 0 34px rgb(255 100 15/.5)) drop-shadow(0 16px 22px rgb(0 0 0/.8))}
+@media(max-width:759px),(max-width:999px) and (max-aspect-ratio:1/1){.mega.pila{flex-direction:column;gap:calc(var(--cap)*.13);--cap:min(calc(var(--in)/var(--due)),15svh)}}
+.entra .mega svg{animation:nasce .8s var(--esce) both}.entra .mega .m2{animation-delay:.12s}
+@keyframes nasce{from{opacity:0;transform:translateY(30px)}}
+
+/* apertura di pagina */
+.apre{position:relative;isolation:isolate;padding:calc(var(--bar) + 18px) var(--g) clamp(56px,7vw,90px);overflow:clip}
+.brace{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(56% 62% at 82% 22%,rgb(255 96 10/.36),rgb(180 50 0/.12) 52%,transparent 76%);-webkit-mask:linear-gradient(transparent 56px,#000 46%);mask:linear-gradient(transparent 56px,#000 46%)}
+h1{font-size:clamp(34px,9.4vw,46px);font-weight:850;font-stretch:80%;line-height:1;letter-spacing:-.022em;margin:26px 0 12px;text-wrap:balance}
+.cosa{max-width:31em;margin-bottom:20px;font-size:18px;line-height:1.42;color:#D6D6DB;text-wrap:pretty}
+h2{font-size:clamp(38px,5vw,78px);font-weight:850;font-stretch:76%;line-height:.99;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:clamp(22px,1.9vw,29px);font-weight:640;font-stretch:112%;line-height:1.14;letter-spacing:-.02em}
+.lead{margin-top:16px;max-width:34em;font-size:clamp(17px,1.3vw,20px);line-height:1.45;color:#C6C6CC;text-wrap:pretty}
+.sez{position:relative;padding:clamp(76px,9vw,140px) var(--g) 0}
+.nota{font-size:15px;line-height:1.45;color:#A6A6AE}
+.ia{position:absolute;right:12px;bottom:12px;z-index:2;padding:4px 9px;border-radius:6px;background:rgb(10 8 6/.72);font-size:13px;color:#E9E6E0}
+@media(min-width:1000px),(min-width:760px) and (min-aspect-ratio:1/1){
+  h1{font-size:clamp(34px,min(3.9vw,7svh),66px);line-height:.98;margin:5svh 0 2svh}
+  .cosa{font-size:clamp(18px,1.4vw,22px);margin-bottom:3svh}
+}
+/* elenco a voci larghe */
+.voci{margin-top:clamp(32px,4vw,60px);display:grid;border-bottom:1px solid #34343A}
+.voci>div{display:grid;gap:8px;align-content:start;padding:24px 0;border-top:1px solid #34343A}
+.voci dt{font-size:clamp(25px,2.3vw,36px);font-weight:640;font-stretch:113%;line-height:1.08;letter-spacing:-.025em}
+.voci dd{font-size:18px;line-height:1.45;color:#C6C6CC;max-width:33em;text-wrap:pretty}
+.voci small{display:block;margin-top:8px;font-size:16px;line-height:1.4;color:#FF9A55}
+@media(min-width:900px){.voci{grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,110px)}.voci>div{padding:32px 0 36px}}
+/* domande */
+.faq{display:grid;gap:clamp(28px,4vw,40px)}
+.faq details{border-top:1px solid #34343A}.faq details:last-child{border-bottom:1px solid #34343A}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:14px 0;font-size:clamp(19px,1.5vw,23px);font-weight:620;font-stretch:108%;line-height:1.25;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:20px;height:20px;color:var(--ar);transition:transform .5s var(--m)}
+.faq [open] summary svg{transform:rotate(225deg)}
+.faq details p{padding:0 40px 24px 0;font-size:18px;color:#C6C6CC;max-width:38em;text-wrap:pretty}
+@media(hover:hover){.faq summary:hover{color:#FF9A55}}
+@media(min-width:1000px){.faq{grid-template-columns:4fr 8fr;gap:80px}.faq h2{font-size:clamp(38px,3.6vw,56px)}}
+/* chiusura */
+.chiude{position:relative;margin-top:clamp(76px,9vw,140px);padding:clamp(72px,9vw,140px) var(--g);display:grid;gap:26px;background:radial-gradient(70% 120% at 80% 100%,rgb(255 96 10/.42),rgb(150 45 0/.18) 50%,transparent 78%)}
+.chiude p{font-size:19px;color:#D6D6DB;margin-bottom:22px;max-width:26em;text-wrap:pretty}
+@media(min-width:900px){.chiude{grid-template-columns:7fr 5fr;align-items:end;gap:60px}}
+/* finestra da computer */
+.fin{border-radius:16px;overflow:hidden;background:#15181B;box-shadow:0 0 0 1px #3A3A41,0 40px 110px -20px rgb(255 96 10/.34)}
+.fin-b{display:flex;align-items:center;height:38px;padding:0 14px;background:var(--notte);font-size:14px;color:#B9B9C0}
+.fin-b i{width:10px;height:10px;margin-right:7px;border-radius:50%;background:#ff5f57}.fin-b i:nth-child(2){background:#febc2e}.fin-b i:nth-child(3){background:#28c840}
+.fin-b span{margin:0 auto;padding-right:51px}
+/* campi */
+.campo{display:block;width:100%;min-height:54px;padding:14px 16px;border:1.5px solid #4A4A52;border-radius:12px;background:#1C1C20;color:#fff;font-size:17px;line-height:1.35;outline:0;resize:none;transition:border-color .2s,background .2s}
+.campo:focus{border-color:var(--ar);background:#232328}.campo::placeholder{color:#A6A6AE;opacity:1}
+select.campo{appearance:none;background:#1C1C20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23C6C6CC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7l5 5 5-5'/%3E%3C/svg%3E") right 14px center/18px no-repeat;padding-right:42px}
+[aria-invalid=true]{border-color:#FF5C4D!important}
+
+/* ================= menu a strati, da destra ================= */
+:root{--m:cubic-bezier(.65,.01,.05,.99)}
+.mn-tasto{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 2px 0 10px;background:none;color:#fff;font-size:17px;font-weight:650;cursor:pointer}
+.mn-tasto svg{width:17px;height:17px;transition:transform .7s var(--m)}
+@media(hover:hover){.barra .mn-tasto:hover svg{transform:rotate(90deg)}}
+.mn{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:none;color:#fff;overflow:hidden}
+.mn::backdrop{background:none}
+.mn-velo{position:absolute;inset:0;background:rgb(0 0 0/.62);opacity:0;transition:opacity .5s}
+.mn.su .mn-velo{opacity:1}
+.mn-pan{position:absolute;inset:0 0 0 auto;width:min(100%,max(560px,46vw));display:flex;flex-direction:column;padding:0 var(--g) max(26px,env(safe-area-inset-bottom)) clamp(22px,4vw,64px);overflow:hidden;visibility:hidden;transition:visibility 0s .62s}
+.mn.su .mn-pan{visibility:visible;transition-delay:0s}
+.mn-strato{position:absolute;inset:0;transform:translateX(101%);transition:transform .6s var(--m)}
+.mn-strato.s1{background:#FF6A13}.mn-strato.s2{background:#34343A}.mn-strato.s3{background:#111113}
+.mn.su .mn-strato{transform:none}.mn.su .s2{transition-delay:.1s}.mn.su .s3{transition-delay:.2s}
+.mn:not(.su) .s1{transition-delay:.12s}.mn:not(.su) .s2{transition-delay:.06s}
+.mn-forme{position:absolute;inset:0;pointer-events:none}
+.mn-forme svg{position:absolute;right:-12%;top:50%;width:105%;max-height:100%;transform:translateY(-50%);overflow:visible}
+.mn-forme svg>*{fill:rgb(255 106 19/.2);opacity:0;transform:scale(.5) rotate(-10deg);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .3s}
+.mn-forme svg>:nth-child(2n){fill:rgb(255 154 61/.14)}
+.mn-forme .l{fill:none!important;stroke:rgb(255 106 19/.2)}.mn-forme .l:nth-child(2n){stroke:rgb(255 154 61/.13)}
+.mn-forme .on>*{opacity:1;transform:none;transition:opacity .4s,transform .65s cubic-bezier(.34,1.56,.64,1)}
+.mn-forme .on>:nth-child(2n){transition-delay:.07s}.mn-forme .on>:nth-child(3n){transition-delay:.13s}
+.mn-testa{position:relative;flex:none;display:flex;justify-content:flex-end;align-items:center;height:56px}
+@media(min-width:1000px){.mn-testa{height:68px}}
+.mn .mn-parola{display:block;height:1.4em;line-height:1.4;overflow:hidden;text-align:right}
+.mn .mn-parola b{display:block;font-weight:650;transition:transform .7s var(--m)}
+.mn.su .mn-parola b{transform:translateY(-100%)}.mn.su .mn-testa svg{transform:rotate(315deg)}
+.mn-voci{position:relative;list-style:none;margin:auto 0;padding:0}
+.mn-voci li{overflow:hidden;border-bottom:1px solid #2E2E33}
+.mn-voci a{position:relative;display:block;padding:clamp(9px,1.7dvh,18px) 0;font-size:clamp(27px,min(5.6dvh,3.5vw),54px);font-weight:640;font-stretch:116%;line-height:1.12;letter-spacing:-.025em;color:#fff;text-decoration:none;transform:translateY(140%) rotate(8deg);transform-origin:0 100%;transition:transform .3s}
+.mn.su .mn-voci a{transform:none;transition:transform .75s var(--m) calc(.28s + var(--i)*.05s)}
+.mn-voci a::before{content:'';position:absolute;inset:0 -100vw;background:#FF6A13;transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s var(--m)}
+.mn-voci span{position:relative;display:block;transition:transform .45s var(--m),color .25s}
+.mn-voci [aria-current] span{color:#FF8F45}
+@media(hover:hover){.mn-voci a:hover::before{transform:none}.mn-voci a:hover span{transform:translateX(22px);color:#170800}}
+.mn-voci a:focus-visible::before,.mn-voci a:active::before{transform:none}.mn-voci a:focus-visible span,.mn-voci a:active span{transform:translateX(22px);color:#170800}
+.mn-voci a:focus-visible{outline:0}
+.mn-sotto{position:relative;display:flex;flex-wrap:wrap;gap:0 26px;opacity:0;transform:translateY(50%);transition:opacity .2s,transform .2s}
+.mn.su .mn-sotto{opacity:1;transform:none;transition:opacity .5s .75s,transform .6s var(--m) .75s}
+.mn-sotto a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:#C6C6CC;text-underline-offset:4px}
+.mn-sotto a:hover{color:#fff}
+
+#chiudiMenu{width:auto;height:auto;min-height:44px;padding:0 2px 0 10px;border-radius:0}
+.mn-tasto svg{flex:none}
+.mn-voci li{border-color:transparent;transition:border-color .2s}
+.mn.su .mn-voci li{border-color:#2E2E33;transition:border-color .4s .6s}
+
+/* consenso, uguale in contatti e pie' di pagina */
+.presa{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.4;color:#B9B9C0;cursor:pointer}
+.presa input{flex:none;appearance:none;width:22px;height:22px;margin:0;border:1.5px solid #6A6A74;border-radius:6px;background:#18181B}
+.presa input:checked{border-color:#FF6A13;background:#FF6A13 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23170800' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7 10 17l-5-5'/%3E%3C/svg%3E") 50%/16px no-repeat}
+.presa a{color:#EDEDF0;text-underline-offset:3px}
+
+/* ================= pie' di pagina ================= */
+.pd{background:#111113;color:#fff;padding:clamp(56px,6vw,88px) var(--g) 34px;border-top:1px solid #2A2A2F}
+.pd-griglia{display:grid;gap:44px}
+.pd h3{margin:0 0 12px;font-size:17px;font-weight:700}
+.pd p{margin:0;font-size:16px;line-height:1.5;color:#B9B9C0}
+.pd ul{list-style:none;margin:0;padding:0}
+.pd li a{display:inline-flex;align-items:center;gap:11px;min-height:40px;font-size:16px;color:#B9B9C0;text-decoration:none;transition:color .2s}
+.pd li a:hover{color:#FF8F45}
+.pd li svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pd li svg.pieno{stroke:none}
+.pd-marchio a{display:inline-flex;align-items:center;gap:13px;margin-bottom:16px;color:#fff;text-decoration:none}
+.pd-marchio b{font-size:22px;font-weight:700;font-stretch:112%;letter-spacing:-.01em}
+.pd-marchio p{max-width:25em}
+.pd-campo{position:relative;display:flex;margin:14px 0 14px;border-radius:12px;overflow:hidden;background:#1E1E22;box-shadow:inset 0 0 0 1.5px #4A4A52}
+.pd-campo:focus-within{box-shadow:inset 0 0 0 2px #FF6A13}
+.pd-campo input{flex:1;min-width:0;height:52px;padding:0 16px;border:0;outline:0;background:none;color:#fff;font-size:16px}
+.pd-campo input::placeholder,.ct-campo ::placeholder{color:#A6A6AE;opacity:1}
+.pd-campo button{flex:none;padding:0 20px;background:#FF6A13;color:#170800;font-size:16px;font-weight:700}
+.pd .pd-esito{position:absolute;inset:0;display:grid;place-items:center;padding:0 12px;background:#1E1E22;color:#FF9A55;font-size:15px;font-weight:650;line-height:1.25;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.pd-esito.on{opacity:1!important}
+.pd-firma{display:flex;align-items:center;justify-content:center;gap:16px;margin:clamp(44px,5vw,72px) auto 30px;width:max-content;max-width:100%;color:#fff;text-decoration:none;font-size:15px}
+.pd-firma span{color:#A6A6AE}.pd-firma svg{width:118px;height:auto;margin-top:-13px}
+.pd-legale{border-top:1px solid #2A2A2F;padding-top:22px;display:grid;gap:8px}
+.pd-legale p{font-size:14px;color:#9A9AA3;max-width:86em}.pd-legale a{color:#C6C6CC;text-underline-offset:3px}
+@media(min-width:700px){.pd-griglia{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.pd-griglia{grid-template-columns:1.25fr .8fr .9fr 1.25fr;gap:56px}}
+
+/* tubi di luce: in fusione, cosi' le scritte bianche restano bianche */
+.tubi-l{position:fixed;inset:0;z-index:25;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;display:none}
+.muta{position:relative;height:460svh}
+.muta-st{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+#mutaMega{position:absolute;left:var(--g);top:calc(var(--bar) + 18px);will-change:transform}
+.muta-testi>div{position:absolute;left:var(--g);right:var(--g);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s,transform .6s var(--esce);transform:translateY(22px)}
+.muta-testi .on{opacity:1;visibility:visible;transform:none}
+.muta-testi .lead{margin:12px 0 6px}
+.muta-fin{position:absolute;will-change:transform;transform-origin:0 0}
+.muta-ant{position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;background:#15181B;box-shadow:0 0 0 1px #3A3A41,0 40px 120px -20px rgb(255 96 10/.42)}
+.muta-ant picture{position:absolute;inset:0;overflow:hidden}
+.muta-ant img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.muta-ant picture+picture{clip-path:inset(0 0 0 100%)}
+.lama{position:absolute;top:-2%;bottom:-2%;left:0;width:4px;margin-left:-2px;background:#FFE3CC;box-shadow:0 0 18px 5px #FF8A3A,0 0 80px 34px rgb(255 106 19/.6);opacity:0}
+.muta-fin .nota{position:absolute;left:0;top:calc(100% + 10px)}
+
+.qz-testa{display:grid;gap:8px}
+.qz{position:relative;margin-top:clamp(28px,4vw,52px);border-radius:24px;overflow:hidden;background:radial-gradient(80% 130% at 100% 0,rgb(255 96 10/.34),transparent 62%),#141416;box-shadow:inset 0 0 0 1px #34343A;padding:30px 20px 24px}
+.qz-bar{position:absolute;inset:0 0 auto;height:5px;background:#2A2A2F}.qz-bar i{display:block;height:100%;background:var(--ar);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--esce)}
+.qz-su{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:#B9B9C0;font-size:16px}
+.qz-su button{min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+#qzDomande fieldset{border:0;padding:0;min-width:0}
+#qzDomande legend{padding:0;margin:8px 0 22px;font-size:clamp(25px,2.7vw,42px);font-weight:640;font-stretch:112%;line-height:1.12;letter-spacing:-.025em;max-width:24em;text-wrap:balance}
+.qz-o{display:grid;gap:8px}
+.qz-o button{min-height:62px;padding:12px 20px;border-radius:14px;text-align:left;font-size:18px;font-weight:600;line-height:1.25;background:#222227;box-shadow:inset 0 0 0 1px #3C3C43;transition:background .2s,color .2s,transform .2s var(--esce)}
+.qz-o button:active,.qz-o .scelta{background:var(--ar);color:#170800}
+@media(hover:hover){.qz-o button:hover{background:var(--ar);color:#170800;transform:translateX(6px)}}
+#qzDomande fieldset{animation:nasce .5s var(--esce)}
+#qzRis{display:grid;gap:34px}
+.qz-ore b{display:block;font-size:clamp(120px,15vw,230px);font-weight:850;font-stretch:76%;line-height:.82;letter-spacing:-.04em;color:var(--ar);font-variant-numeric:tabular-nums}
+.qz-ore span{display:block;margin-top:14px;font-size:22px;font-weight:640;font-stretch:110%;line-height:1.2}
+.qz-num dl{margin:22px 0}.qz-num dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid #3A3A41;font-size:17px}.qz-num dd{font-weight:700;white-space:nowrap}
+.qz-costo{display:grid;gap:8px;margin-bottom:14px}.qz-costo input{width:100%;height:30px;accent-color:var(--ar)}
+.qz-num .azioni{margin-top:20px}
+.qz-es{margin:0;border-radius:18px;overflow:hidden;background:#1C1C20;align-self:start}
+.qz-img{overflow:hidden;background:#0A0A0B}.qz-img img{display:block;width:100%;height:auto}
+.qz-es figcaption{padding:22px 20px 20px;display:grid;gap:10px;font-size:17px;line-height:1.42;color:#C6C6CC}.qz-es h3{color:#fff}
+.qz-ok{color:#FF9A55;font-weight:650}
+@media(min-width:900px){.qz{padding:44px 48px 44px}.qz-testa{grid-template-columns:7fr 5fr;align-items:end;gap:60px}.qz-o{grid-template-columns:1fr 1fr;gap:12px}#qzRis{grid-template-columns:1fr 1fr;gap:64px}#qzDomande{min-height:300px}}
+
+.passi{position:relative;display:grid;margin-top:clamp(36px,4vw,64px);gap:34px;padding-left:34px}
+.filo{position:absolute;left:5px;top:8px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--ar) 0 0) 0 0/100% calc(var(--k,0)*100%) no-repeat,#2E2E33}
+.passi li{position:relative}
+.passi li::before{content:'';position:absolute;left:-36px;top:5px;width:17px;height:17px;border-radius:50%;background:#0A0A0B;border:3px solid #4A4A52;transition:background .3s,border-color .3s,box-shadow .3s}
+.passi .su::before{border-color:var(--ar);background:var(--ar);box-shadow:0 0 24px 4px rgb(255 106 19/.6)}
+.passi p{margin-top:8px;font-size:18px;line-height:1.42;color:#C6C6CC;max-width:26em;text-wrap:pretty}
+@media(min-width:900px){.passi{grid-template-columns:repeat(4,1fr);gap:40px;padding:52px 0 0}.filo{left:0;right:0;top:7px;bottom:auto;width:auto;height:3px;background:linear-gradient(var(--ar) 0 0) 0 0/calc(var(--k,0)*100%) 100% no-repeat,#2E2E33}.passi li::before{left:0;top:-52px}}
+
+/* lo studio dietro */
+.stud{display:grid;gap:22px;padding:clamp(70px,8vw,120px) var(--g);background:radial-gradient(70% 120% at 100% 0,#7A2C00,transparent 70%),#121214;color:#fff}
+.stud h2{font-size:clamp(36px,4.6vw,72px);font-weight:850;font-stretch:76%;line-height:1;letter-spacing:-.025em;text-wrap:balance;margin:0;color:#fff;text-align:left}
+.stud p{margin:0;font-size:clamp(19px,1.7vw,27px);font-weight:500;line-height:1.4;color:#EDE4DE;max-width:29em;text-wrap:pretty}
+.stud p+p{margin-top:20px;color:#CFC2BA}
+@media(min-width:900px){.stud{grid-template-columns:5fr 7fr;gap:80px;align-items:center}}
+
+.calmo-p .muta,.calmo-p .alta{height:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* riquadro dei cookie (lo crea AICOOKIE): nei colori del sito */
+body .fai-ck{background:#18181B;color:#fff;border-radius:16px;font-family:'Archivo',system-ui,sans-serif;box-shadow:0 0 0 1px #3A3A41,0 24px 60px -14px #000}
+body .fai-ck::before{background:#FF6A13}
+/* stesso peso ai due pulsanti: accettare e rifiutare devono essere ugualmente facili */
+body .fai-ck .fai-ck__btn,body .fai-ck .fai-ck__btn--no{border:1px solid #6A6A73;background:#2A2A30;border-radius:12px;font:700 16px/1 'Archivo',system-ui,sans-serif}body .fai-ck .fai-ck__btn span,body .fai-ck .fai-ck__btn--no span{color:#fff}
+@media(hover:hover){body .fai-ck .fai-ck__btn:hover{background:#FF6A13;border-color:#FF6A13}body .fai-ck .fai-ck__btn:hover span{color:#170800}}
+body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset:3px}
+@media(min-width:760px){body .fai-ck{left:auto;right:1.5rem}}
+@media(max-width:759px){body .fai-ck{padding:.9rem 1rem 1rem;left:.6rem;right:.6rem;bottom:.6rem}body .fai-ck .fai-ck__testo{font-size:.82rem;line-height:1.4}body .fai-ck .fai-ck__az{margin-top:.7rem;flex-wrap:nowrap}}
+</style>
 </head>
 <body>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="grid-bg"></div>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
-
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo"></a>
-  <div class="nav-destra">
-    <a href="/report-gratuito/" class="nav-report"><i aria-hidden="true"></i>Report gratuito</a>
-    <a href="#quiz" class="nav-cta">⚡ Test gratuito</a>
-    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuSchermo">
-      <span class="menu-btn-testo"><span>Menu</span><span>Chiudi</span></span>
-      <span class="menu-btn-icona" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
-  </div>
-</nav>
-
-<!-- MENU A TUTTO SCHERMO -->
-<div class="menu-schermo" id="menuSchermo" data-nav="closed" aria-hidden="true">
-  <div class="menu-velo" id="menuVelo"></div>
-  <nav class="menu-pannello" aria-label="Menu principale">
-    <div class="menu-fondo" aria-hidden="true">
-      <span class="menu-strato prima"></span>
-      <span class="menu-strato seconda"></span>
-      <span class="menu-strato terza"></span>
-      <div class="menu-forme"><svg class="forma forma-1" viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle class="forma-el" cx="80" cy="120" r="42" fill="rgba(123,92,245,0.20)"/><circle class="forma-el" cx="300" cy="80" r="62" fill="rgba(0,212,255,0.14)"/><circle class="forma-el" cx="200" cy="300" r="84" fill="rgba(255,110,199,0.11)"/><circle class="forma-el" cx="350" cy="285" r="30" fill="rgba(123,92,245,0.18)"/></svg><svg class="forma forma-2" viewBox="0 0 400 400" fill="none" aria-hidden="true"><path class="forma-el" d="M0 200 Q100 100 200 200 T400 200" stroke="rgba(123,92,245,0.22)" stroke-width="62" fill="none"/><path class="forma-el" d="M0 285 Q100 185 200 285 T400 285" stroke="rgba(0,212,255,0.16)" stroke-width="42" fill="none"/></svg><svg class="forma forma-3" viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle class="forma-el" cx="55" cy="60" r="8" fill="rgba(123,92,245,0.30)"/><circle class="forma-el" cx="155" cy="60" r="8" fill="rgba(0,212,255,0.28)"/><circle class="forma-el" cx="255" cy="60" r="8" fill="rgba(255,110,199,0.26)"/><circle class="forma-el" cx="355" cy="60" r="8" fill="rgba(123,92,245,0.24)"/><circle class="forma-el" cx="55" cy="160" r="12" fill="rgba(123,92,245,0.30)"/><circle class="forma-el" cx="155" cy="160" r="12" fill="rgba(0,212,255,0.28)"/><circle class="forma-el" cx="255" cy="160" r="12" fill="rgba(255,110,199,0.26)"/><circle class="forma-el" cx="355" cy="160" r="12" fill="rgba(123,92,245,0.24)"/><circle class="forma-el" cx="55" cy="260" r="10" fill="rgba(123,92,245,0.30)"/><circle class="forma-el" cx="155" cy="260" r="10" fill="rgba(0,212,255,0.28)"/><circle class="forma-el" cx="255" cy="260" r="10" fill="rgba(255,110,199,0.26)"/><circle class="forma-el" cx="355" cy="260" r="10" fill="rgba(123,92,245,0.24)"/><circle class="forma-el" cx="55" cy="350" r="6" fill="rgba(123,92,245,0.30)"/><circle class="forma-el" cx="155" cy="350" r="6" fill="rgba(0,212,255,0.28)"/><circle class="forma-el" cx="255" cy="350" r="6" fill="rgba(255,110,199,0.26)"/><circle class="forma-el" cx="355" cy="350" r="6" fill="rgba(123,92,245,0.24)"/></svg><svg class="forma forma-4" viewBox="0 0 400 400" fill="none" aria-hidden="true"><line class="forma-el" x1="0" y1="100" x2="300" y2="400" stroke="rgba(123,92,245,0.18)" stroke-width="32"/><line class="forma-el" x1="100" y1="0" x2="400" y2="300" stroke="rgba(0,212,255,0.14)" stroke-width="26"/><line class="forma-el" x1="200" y1="0" x2="400" y2="200" stroke="rgba(255,110,199,0.12)" stroke-width="20"/></svg></div>
-    </div>
-    <div class="menu-dentro">
-      <ul class="menu-voci">
-      <li class="menu-voce" data-forma="1"><a href="/" class="menu-link"><span class="menu-link-testo">Home</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="1"><a href="/#menu" class="menu-link"><span class="menu-link-testo">Il robot dei servizi</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="2"><a href="/siti-web/" class="menu-link"><span class="menu-link-testo">Siti Web</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="2"><a href="/app/" class="menu-link"><span class="menu-link-testo">App su misura</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="4"><a href="/intelligenza-artificiale/" class="menu-link"><span class="menu-link-testo">Mondo AI</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="3"><a href="/giochi/" class="menu-link"><span class="menu-link-testo">Giochi aziendali</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="3"><a href="/lavori/" class="menu-link"><span class="menu-link-testo">I nostri lavori</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="4"><a href="/report-gratuito/" class="menu-link"><span class="menu-link-testo">Report gratuito</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="4"><a href="/contatti/" class="menu-link"><span class="menu-link-testo">Contatti</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      </ul>
-      <div class="menu-piede" data-menu-fade>
-        <a href="mailto:info@futureai.it">info@futureai.it</a>
-        <a href="https://wa.me/393272727775?text=Ciao%20Manuel%2C%20ho%20visto%20il%20sito%20di%20FUTURE%20AI%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener">WhatsApp · 327 272 7775</a>
-        <span>Siti, app e giochi creati con l'IA</span>
-      </div>
-    </div>
-  </nav>
-</div>
-
+<header class="barra"><a class="casa" href="/" aria-label="FUTURE AI, torna alla home"><img src="/img/logo-intro.webp" alt="" width="40" height="40"></a><nav aria-label="Principale"><a class="chiedi" href="/report-gratuito/">Report gratuito</a><button class="mn-tasto" id="apriMenu" aria-haspopup="dialog"><span class="mn-parola">Menu</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="1.8"/></svg></button></nav></header>
 <main>
-<header class="sv-hero ap-hero">
-  <!-- sfondo: robot con l'orologio (il tempo che l'app ti restituisce). Orizzontale da computer, verticale da telefono -->
-  <div class="ap-sfondo" aria-hidden="true"><video id="apVideo" muted loop playsinline autoplay preload="auto"></video><span class="ap-ia">Video generato con IA</span></div>
-  <div class="sv-hero-in">
-    <div class="sv-hero-testo">
-      <a class="pg-torna" href="/#menu"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Torna dal robot</a>
-      <div class="pg-tag">— App su misura</div>
-      <h1 class="pg-tit">Il tuo lavoro, <em>in un'app sola.</em></h1>
-      <p class="pg-sub">Gestionali, CRM, portali e agende costruiti con l'intelligenza artificiale attorno a come lavori tu. Niente più fogli sparsi e programmi pensati per qualcun altro: un unico strumento, da computer e da telefono.</p>
-      <a href="#quiz" class="sv-test">
-        <span class="sv-test-ico" aria-hidden="true">⚡</span>
-        <span><b>Fai il test gratuito · 1 minuto</b><small>5 domande: scopri quante ore puoi recuperare, che app ti servirebbe e quale abbiamo già costruito per un problema simile.</small></span>
-        <span class="sv-test-freccia" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 9l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <ul class="sv-punti"><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Tua, per sempre: niente canoni a piattaforme</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Da computer e da telefono</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Dati al sicuro, accessi per persona</li></ul>
-    </div>
+<section class="muta" id="inizio"><div class="muta-st" id="mutaSt">
+  <div class="brace" aria-hidden="true"></div>
+  <div id="mutaMega"><div class="mega pila" aria-hidden="true" style="--una:6.453;--due:3.278"><svg class="m1" viewBox="1.70 0 297.50 100"><defs><linearGradient id="gm0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#8E8E97"/></linearGradient></defs><path fill="url(#gm0)" d="M1.7 100 11.36 0H45.28L54.77 100H35.85L34.43 83.86H22.39L21.14 100ZM23.81 67.9H32.9L28.52 17.05H27.61ZM60.91 100V0H87.33Q95.62 0 100.48 3.69Q105.34 7.39 107.44 14.2Q109.55 21.02 109.55 30.45Q109.55 39.55 107.78 46.28Q106.02 53.01 101.51 56.7Q96.99 60.4 88.69 60.4H80.57V100ZM80.57 42.44H81.7Q87.27 42.44 88.52 39.32Q89.77 36.19 89.77 30.11Q89.77 24.43 88.55 21.34Q87.33 18.24 82.78 18.24H80.57ZM115.85 100V0H142.27Q150.57 0 155.43 3.69Q160.28 7.39 162.39 14.2Q164.49 21.02 164.49 30.45Q164.49 39.55 162.73 46.28Q160.97 53.01 156.45 56.7Q151.93 60.4 143.64 60.4H135.51V100ZM135.51 42.44H136.65Q142.22 42.44 143.47 39.32Q144.72 36.19 144.72 30.11Q144.72 24.43 143.49 21.34Q142.27 18.24 137.73 18.24H135.51ZM221.82 100.91Q208.12 100.91 202.07 94.09Q196.02 87.27 196.02 72.39V62.61H215.8V75.11Q215.8 78.58 216.85 80.54Q217.9 82.5 220.51 82.5Q223.24 82.5 224.29 80.91Q225.34 79.32 225.34 75.68Q225.34 71.08 224.43 67.98Q223.52 64.89 221.28 62.07Q219.03 59.26 215.06 55.51L206.08 46.99Q196.02 37.5 196.02 25.28Q196.02 12.5 201.96 5.8Q207.9 -0.91 219.15 -0.91Q232.9 -0.91 238.66 6.42Q244.43 13.75 244.43 28.69H224.09V21.82Q224.09 19.77 222.93 18.64Q221.76 17.5 219.77 17.5Q217.39 17.5 216.28 18.84Q215.17 20.17 215.17 22.27Q215.17 24.38 216.31 26.82Q217.44 29.26 220.8 32.44L232.33 43.52Q235.8 46.82 238.69 50.48Q241.59 54.15 243.35 59.01Q245.11 63.86 245.11 70.85Q245.11 84.94 239.91 92.93Q234.72 100.91 221.82 100.91ZM274.89 100.91Q262.39 100.91 256.48 93.89Q250.57 86.88 250.57 73.24V0H270V72.44Q270 74.94 270.28 77.24Q270.57 79.55 271.59 81.02Q272.61 82.5 274.89 82.5Q277.22 82.5 278.24 81.05Q279.26 79.6 279.52 77.27Q279.77 74.94 279.77 72.44V0H299.2V73.24Q299.2 86.88 293.3 93.89Q287.39 100.91 274.89 100.91Z"/></svg><svg class="m2" viewBox="4.43 0 327.78 100"><defs><linearGradient id="gm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A3D"/><stop offset=".45" stop-color="#FF6A13"/><stop offset="1" stop-color="#B93A00"/></linearGradient></defs><path fill="url(#gm1)" d="M4.43 100V0H34.89L43.3 60.97L51.65 0H82.39V100H64.09V27.95L52.61 100H34.66L22.5 27.95V100ZM90.34 100V0H109.66V100ZM141.36 100.91Q127.67 100.91 121.62 94.09Q115.57 87.27 115.57 72.39V62.61H135.34V75.11Q135.34 78.58 136.39 80.54Q137.44 82.5 140.06 82.5Q142.78 82.5 143.84 80.91Q144.89 79.32 144.89 75.68Q144.89 71.08 143.98 67.98Q143.07 64.89 140.82 62.07Q138.58 59.26 134.6 55.51L125.62 46.99Q115.57 37.5 115.57 25.28Q115.57 12.5 121.51 5.8Q127.44 -0.91 138.69 -0.91Q152.44 -0.91 158.21 6.42Q163.98 13.75 163.98 28.69H143.64V21.82Q143.64 19.77 142.47 18.64Q141.31 17.5 139.32 17.5Q136.93 17.5 135.82 18.84Q134.72 20.17 134.72 22.27Q134.72 24.38 135.85 26.82Q136.99 29.26 140.34 32.44L151.88 43.52Q155.34 46.82 158.24 50.48Q161.14 54.15 162.9 59.01Q164.66 63.86 164.66 70.85Q164.66 84.94 159.46 92.93Q154.26 100.91 141.36 100.91ZM194.43 100.91Q181.93 100.91 176.02 93.89Q170.11 86.88 170.11 73.24V0H189.55V72.44Q189.55 74.94 189.83 77.24Q190.11 79.55 191.14 81.02Q192.16 82.5 194.43 82.5Q196.76 82.5 197.78 81.05Q198.81 79.6 199.06 77.27Q199.32 74.94 199.32 72.44V0H218.75V73.24Q218.75 86.88 212.84 93.89Q206.93 100.91 194.43 100.91ZM226.42 100V0H257.1Q264.77 0 268.69 3.49Q272.61 6.99 273.95 13.27Q275.28 19.55 275.28 28.01Q275.28 36.19 273.21 41.08Q271.14 45.97 265.4 47.84Q270.11 48.81 272.02 52.53Q273.92 56.25 273.92 62.16V100H254.2V60.85Q254.2 56.48 252.41 55.43Q250.62 54.38 246.65 54.38V100ZM246.76 37.05H251.59Q255.74 37.05 255.74 28.01Q255.74 22.16 254.83 20.34Q253.92 18.52 251.42 18.52H246.76ZM279.15 100 288.81 0H322.73L332.22 100H313.3L311.88 83.86H299.83L298.58 100ZM301.25 67.9H310.34L305.97 17.05H305.06Z"/></svg></div></div>
+  <div class="muta-testi" id="mutaTesti">
+    <div class="on"><h1>Il tuo lavoro, in un’app sola.</h1><p class="cosa">Gestionali, CRM e agende costruiti attorno a come lavori tu. Niente più fogli sparsi e programmi pensati per qualcun altro.</p><div class="azioni"><a class="vai" href="#quiz">Quante ore puoi recuperare?<span aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></div></div>
+    <div><h2>Vendi case?</h2><p class="lead">Le richieste dei portali arrivano tutte qui, con l’avviso se nessuno ha ancora richiamato.</p><a class="sotto" href="https://futureai-guide.vercel.app/p/soglia-immobiliare" target="_blank" rel="noopener">Prova la demo</a></div>
+    <div><h2>Hai dei cantieri?</h2><p class="lead">Ore della squadra, materiali e documenti in scadenza, cantiere per cantiere.</p><a class="sotto" href="https://futureai-guide.vercel.app/p/calvera-costruzioni" target="_blank" rel="noopener">Prova la demo</a></div>
+    <div><h2>Hai un ristorante?</h2><p class="lead">Tavoli, asporto e cucina sulla stessa schermata, anche nell’ora di punta.</p><a class="sotto" href="https://futureai-guide.vercel.app/p/pala-ristorante" target="_blank" rel="noopener">Prova la demo</a></div>
   </div>
-</header>
-<script>
-/* sfondo dell'apertura: verticale su schermi stretti o verticali, orizzontale sugli altri */
-(function(){var v=document.getElementById('apVideo');if(!v)return;
-  var tel=innerWidth<=900||innerHeight>innerWidth,n=tel?'robottel':'robotpc';
-  v.poster='/app/sfondo-'+n+'.webp';v.src='/app/sfondo-'+n+'.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){});})();
-</script>
-<section class="sv-sez"><div class="sv-in">
-  <div class="sv-testa sv-rivela"><div class="pg-tag">— Cosa possiamo costruire</div><h2 class="sv-h2">Tutto quello che ti serve, <em>niente di più.</em></h2></div>
-  <div class="sv-griglia"><article class="sv-card sv-rivela"><span class="sv-ico" aria-hidden="true">🗂️</span><h3>Gestionali</h3><p>Clienti, lavori, magazzino e scadenze in un posto solo, con la ricerca che trova tutto in un secondo.</p></article><article class="sv-card sv-rivela"><span class="sv-ico" aria-hidden="true">🤝</span><h3>CRM</h3><p>Ogni contatto, ogni preventivo, ogni richiamata: sai sempre a che punto è ogni cliente.</p></article><article class="sv-card sv-rivela"><span class="sv-ico" aria-hidden="true">🌐</span><h3>Portali clienti</h3><p>I tuoi clienti vedono documenti, stato dei lavori e fatture senza telefonarti.</p></article><article class="sv-card sv-rivela"><span class="sv-ico" aria-hidden="true">📅</span><h3>Agende e turni</h3><p>Appuntamenti, squadre e mezzi organizzati senza incastri a mano.</p></article><article class="sv-card sv-rivela"><span class="sv-ico" aria-hidden="true">🤖</span><h3>Assistenti AI dentro l'app</h3><p>Scrivi o detta a voce: l'app compila, riassume e prepara i documenti per te.</p></article><article class="sv-card sv-rivela"><span class="sv-ico" aria-hidden="true">📱</span><h3>Da telefono, anche offline</h3><p>Si installa come un'app e funziona anche in cantiere o dal cliente.</p></article></div>
+  <div class="muta-fin" id="mutaFin"><div class="muta-ant">
+    <picture><source media="(max-aspect-ratio:1/1) and (max-width:999px)" srcset="/img/app/soglia-m.webp"><img src="/img/app/soglia-d.webp" alt="Gestionale per un’agenzia immobiliare: richieste da richiamare, visite e trattative"></picture>
+    <picture><source media="(max-aspect-ratio:1/1) and (max-width:999px)" srcset="/img/app/calvera-m.webp"><img src="/img/app/calvera-d.webp" alt="Gestionale per un’impresa edile: cantieri, ore lavorate e scadenze"></picture>
+    <picture><source media="(max-aspect-ratio:1/1) and (max-width:999px)" srcset="/img/app/pala-m.webp"><img src="/img/app/pala-d.webp" alt="Gestionale per un ristorante: coperti, tavoli liberi e forno"></picture>
+    <i class="lama" aria-hidden="true"></i>
+  </div><p class="nota">Demo con aziende e dati inventati</p></div>
 </div></section>
-<!-- ===== QUESTIONARIO: quanto tempo risparmieresti con un'app su misura =====
-     5 domande, una alla volta. La stima e' volutamente prudente: conta solo il
-     60% del tempo perso ogni giorno e il 70% di quello settimanale su report e
-     documenti. Tutto calcolato nella pagina: nessun dato viene inviato. -->
-<section class="sv-sez sv-sez--quiz" id="quiz"><div class="sv-in">
-  <div class="qz">
-    <div class="qz-testa">
-      <div class="pg-tag">— Test gratuito · 1 minuto</div>
-      <h2 class="sv-h2">Quanto tempo <em>ti restituirebbe un'app?</em></h2>
-      <p class="qz-intro">Rispondi a 5 domande. Alla fine vedi <b>quante ore a settimana</b> potresti recuperare, <b>che app</b> fa al caso tuo e <b>un'app vera</b> che abbiamo già costruito per un problema simile al tuo.</p>
-      <ul class="qz-plus"><li>Gratuito</li><li>Nessun dato inviato</li><li>Risultato subito</li></ul>
-    </div>
-    <div class="qz-corpo">
-      <div class="qz-barra" aria-hidden="true"><i id="qzBarra"></i></div>
-      <div class="qz-passo-n" id="qzN">Domanda 1 di 5</div>
-      <div id="qzDomande"></div>
-      <div class="qz-nav">
-        <button type="button" class="qz-indietro" id="qzIndietro" hidden>← Indietro</button>
-      </div>
-      <div class="qz-risultato" id="qzRisultato" hidden aria-live="polite">
-        <div class="qz-ris-tag">La tua stima</div>
-        <div class="qz-numeri">
-          <div><b id="qzOre">0</b><span>ore risparmiate<br>a settimana</span></div>
-          <div><b id="qzGiorni">0</b><span>giornate di lavoro<br>in più all'anno</span></div>
-          <div><b id="qzEuro">€ 0</b><span>di tempo recuperato<br>all'anno</span></div>
-        </div>
-        <div class="qz-esempio" id="qzEsempio">
-          <div class="qz-ris-tag">Un'app che abbiamo già fatto per un problema simile</div>
-          <figure><img id="qzEsImg" src="app/esempi/crm.webp" alt="" width="1405" height="622" loading="lazy"><figcaption>Schermata reale · nomi e dati sostituiti</figcaption></figure>
-          <h3 id="qzEsTit"></h3>
-          <p class="qz-es-prima" id="qzEsPrima"></p>
-          <p id="qzEsCosa"></p>
-          <p class="qz-es-ris" id="qzEsRis"></p>
-        </div>
-        <label class="qz-costo">Costo orario medio del lavoro: <b id="qzCostoV">€ 25</b>
-          <input type="range" id="qzCosto" min="12" max="60" step="1" value="25"></label>
-        <p class="qz-nota">Stima indicativa e prudente, basata sulle tue risposte: la calcoliamo sul 60% del tempo perso ogni giorno. Nella consulenza gratuita la verifichiamo insieme sul tuo lavoro reale.</p>
-        <div class="sv-azioni">
-          <a href="/contatti/" class="btn-primary hero-btn" id="qzCta"><span class="rotola"><span data-t="Voglio un'app così">Voglio un'app così</span></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <button type="button" class="btn-secondary hero-btn" id="qzRifai"><span class="rotola"><span data-t="Rifai il questionario">Rifai il questionario</span></span></button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div></section>
-<script>
-(function(){
-  var D=[
-    {q:'Quante persone lavorano con te?',r:[['Solo io',1],['2–5',3.5],['6–15',10],['Più di 15',20]]},
-    {q:'Quanto tempo passa ognuno, ogni giorno, a ricopiare dati tra Excel, email, carta e programmi?',r:[['Meno di 15 minuti',10],['15–30 minuti',22],['30–60 minuti',45],['Più di un\'ora',75]]},
-    {q:'Qual è il lavoro che oggi vi ruba più tempo?',r:[['Appuntamenti e prenotazioni al telefono',30,'prenotazioni'],['Preventivi, offerte e documenti da preparare',25,'preventivi'],
-      ['Leggere e smistare email e messaggi',25,'email'],['Clienti, lavori e pagamenti sparsi tra Excel e carta',25,'crm'],
-      ['Schede, iscritti e abbonamenti (palestra o corsi)',25,'palestra'],['Organizzare trasferte e viaggi di lavoro',20,'viaggi']]},
-    {q:'Quante volte al giorno cercate un\'informazione (un documento, un prezzo, lo stato di un lavoro)?',r:[['Poche volte',8],['5–10 volte',20],['10–20 volte',40],['Più di 20',65]]},
-    {q:'Quanto tempo a settimana va in report, preventivi, fatture o promemoria fatti a mano?',r:[['Meno di un\'ora',.5],['1–3 ore',2],['3–6 ore',4.5],['Più di 6 ore',8]]}];
-  var ES={
-    crm:{img:'crm',tit:'CRM in tasca per un libero professionista',prima:'clienti su Excel, lavori su carta, preventivi fatti a mano: nessun posto unico dove trovare tutto.',
-      cosa:'Un\'app da telefono con clienti, lavori attivi e chiusi, finanze, note e preventivi generati in automatico. Si apre ovunque, anche dal cliente.',ris:'Un ufficio completo sempre in tasca · zero fogli e appunti sparsi'},
-    prenotazioni:{img:'prenotazioni',tit:'Prenotazioni online per un salone',prima:'telefonate continue per prenotare, doppie prenotazioni, agenda in disordine.',
-      cosa:'Il cliente sceglie servizio, giorno e ora dal sito; conferma e promemoria partono da soli e il calendario si aggiorna in tempo reale sul tablet del salone.',ris:'Zero telefonate per gestire gli appuntamenti · agenda sempre in ordine'},
-    preventivi:{img:'preventivi',tit:'Preventivi a voce per un\'attività di affitti brevi',prima:'ogni preventivo richiedeva 15-20 minuti tra calcoli, scrittura e invio.',
-      cosa:'Premi un tasto e descrivi il soggiorno a voce: l\'assistente AI compila il preventivo, fa i conti e lo prepara pronto da stampare o inviare.',ris:'Da 15-20 minuti a 30 secondi per preventivo'},
-    palestra:{img:'palestra',tit:'App per palestre e personal trainer',prima:'schede di carta che si perdono, progressi segnati a mano, iscritti che non sanno cosa fare oggi.',
-      cosa:'Ogni iscritto trova sul telefono l\'allenamento del giorno, segna pesi e ripetizioni e vede i suoi progressi; il trainer crea le schede, vede chi si è fermato e manda gli avvisi.',ris:'Niente più schede di carta · il trainer sa subito chi seguire per primo'},
-    viaggi:{img:'viaggi',tit:'Pianificatore di trasferte con comando vocale',prima:'ore passate a confrontare date, voli e alberghi su siti diversi.',
-      cosa:'Dici a voce mese, notti e città di partenza: l\'app confronta le date, trova le combinazioni che costano meno e prepara viaggio e alloggio da prenotare, con un avviso quando il prezzo scende.',ris:'Da un\'ora di ricerche a pochi secondi'},
-    email:{img:'riassunto-email',tit:'Assistente AI che legge e smista le email',prima:'ogni mattina 30-40 minuti solo per leggere, capire e smistare la posta.',
-      cosa:'Ogni mattina l\'assistente legge la casella, divide le email in scadenze, urgenti, clienti e fornitori, scarta le promozioni e ti manda un riassunto.',ris:'30-40 minuti risparmiati ogni mattina'}};
-  var box=document.getElementById('qzDomande');if(!box)return;
-  var risp=[],pos=0,bar=document.getElementById('qzBarra'),n=document.getElementById('qzN'),ind=document.getElementById('qzIndietro'),ris=document.getElementById('qzRisultato');
-  function mostra(){
-    if(pos>=D.length){finito();return;}
-    ris.hidden=true;box.hidden=false;n.hidden=false;
-    var d=D[pos];box.innerHTML='<fieldset class="qz-dom"><legend>'+d.q+'</legend><div class="qz-opz"></div></fieldset>';
-    var o=box.querySelector('.qz-opz');
-    d.r.forEach(function(r,k){var b=document.createElement('button');b.type='button';b.className='qz-opz-b'+(risp[pos]===k?' scelta':'');
-      b.innerHTML='<span class="qz-lett">'+'ABCDEF'[k]+'</span>'+r[0];b.addEventListener('click',function(){risp[pos]=k;b.classList.add('scelta');setTimeout(function(){pos++;mostra();},220);});o.appendChild(b);});
-    n.textContent='Domanda '+(pos+1)+' di '+D.length;bar.style.transform='scaleX('+(pos/D.length)+')';ind.hidden=pos===0;
-  }
-  var ore=0;
-  function finito(){
-    box.hidden=true;n.hidden=true;ind.hidden=false;bar.style.transform='scaleX(1)';ris.hidden=false;
-    var persone=D[0].r[risp[0]][1],gg=D[1].r[risp[1]][1]+D[2].r[risp[2]][1]+D[3].r[risp[3]][1],sett=D[4].r[risp[4]][1];
-    // prudente: il 60% dei minuti persi ogni giorno, per 5 giorni, piu' il 70% del lavoro settimanale su documenti
-    ore=Math.max(1,Math.round(persone*gg*5*.6/60+sett*.7));
-    anima('qzOre',ore,'');anima('qzGiorni',Math.round(ore*46/8),'');euro();
-    // l'esempio e' l'app che abbiamo gia' costruito per il lavoro che ruba piu' tempo (domanda 3)
-    var chi=D[2].r[risp[2]][2];
-    var e=ES[chi];document.getElementById('qzEsImg').src='app/esempi/'+e.img+'.webp';document.getElementById('qzEsImg').alt=e.tit;
-    document.getElementById('qzEsTit').textContent=e.tit;document.getElementById('qzEsPrima').textContent='Il problema: '+e.prima;
-    document.getElementById('qzEsCosa').textContent=e.cosa;document.getElementById('qzEsRis').textContent=e.ris;
-    var cta=document.getElementById('qzCta');cta.href='/contatti/?stima='+ore+'&esempio='+chi;
-    ris.scrollIntoView({behavior:'smooth',block:'nearest'});
-  }
-  function euro(ev){var c=+document.getElementById('qzCosto').value,v=Math.round(ore*46*c/100)*100;document.getElementById('qzCostoV').textContent='€ '+c;
-    if(ev)document.getElementById('qzEuro').textContent='€ '+v.toLocaleString('it-IT');else anima('qzEuro',v,'€ ');}
-  function anima(id,v,pre){var el=document.getElementById(id),t0=performance.now();
-    (function f(t){var k=Math.min(1,(t-t0)/700),x=Math.round(v*(1-Math.pow(1-k,3)));el.textContent=pre+x.toLocaleString('it-IT');if(k<1)requestAnimationFrame(f);})(t0);}
-  document.getElementById('qzCosto').addEventListener('input',euro);
-  ind.addEventListener('click',function(){if(pos>0)pos--;mostra();});
-  document.getElementById('qzRifai').addEventListener('click',function(){risp=[];pos=0;mostra();});
-  mostra();
-})();
-</script>
-<section class="sv-sez sv-sez--alt ap-come" id="come"><div class="sv-in">
-  <div class="sv-testa sv-rivela"><div class="pg-tag">— Come funziona e per chi è</div><h2 class="sv-h2">Dall'idea al lavoro, <em>in quattro passi.</em></h2></div>
-  <ol class="sv-passi"><li class="sv-passo sv-rivela"><span class="sv-n">01</span><h3>Ci racconti come lavori</h3><p>Una chiacchierata gratuita: capiamo dove perdi tempo e cosa ti serve davvero.</p></li><li class="sv-passo sv-rivela"><span class="sv-n">02</span><h3>Ti mostriamo un'anteprima</h3><p>In pochi giorni vedi com'è fatta l'app, prima di scrivere il codice vero.</p></li><li class="sv-passo sv-rivela"><span class="sv-n">03</span><h3>La costruiamo con l'IA</h3><p>Sviluppo rapido e su misura: la provi e la aggiustiamo insieme.</p></li><li class="sv-passo sv-rivela"><span class="sv-n">04</span><h3>Online e assistita</h3><p>La mettiamo in funzione, formiamo chi la usa e restiamo al tuo fianco.</p></li></ol>
-  <div class="ap-chi sv-rivela"><p class="ap-chi-tit">Pensato per chi <em>lavora davvero:</em></p>
-  <ul class="sv-chip"><li>Artigiani e impiantisti</li><li>Negozi e laboratori</li><li>Studi professionali</li><li>Saloni e centri estetici</li><li>Associazioni sportive</li><li>Aziende di servizi</li><li>Affitti brevi</li><li>Manutenzioni e assistenza</li></ul></div>
-</div></section>
-<section class="sv-sez"><div class="sv-in sv-stretto">
-  <div class="sv-testa sv-rivela"><div class="pg-tag">— Domande frequenti</div><h2 class="sv-h2">Le domande <em>che ci fanno tutti.</em></h2></div>
-  <div class="sv-faqs sv-rivela"><details class="sv-faq"><summary>Quanto costa un'app su misura?<span aria-hidden="true">+</span></summary><p>Dipende da cosa deve fare: dopo la prima chiacchierata ti diamo un preventivo chiaro, con una quota iniziale e un piccolo canone mensile per hosting, assistenza e aggiornamenti.</p></details><details class="sv-faq"><summary>Quanto tempo serve?<span aria-hidden="true">+</span></summary><p>Grazie all'intelligenza artificiale i tempi si accorciano molto: per un gestionale semplice parliamo di settimane, non di mesi.</p></details><details class="sv-faq"><summary>Posso importare i dati che ho già?<span aria-hidden="true">+</span></summary><p>Sì: fogli Excel, rubriche e archivi esistenti si importano all'avvio, così non riparti da zero.</p></details><details class="sv-faq"><summary>E se poi mi serve una funzione in più?<span aria-hidden="true">+</span></summary><p>L'app cresce con te: le aggiunte si fanno quando servono, senza rifare tutto.</p></details></div>
-</div></section>
-<section class="pg-cta">
-  <h2>Non sai ancora che app ti serve? <em>Scoprilo in un minuto.</em></h2>
-  <p>Fai il test gratuito: ti mostriamo quanto tempo puoi recuperare e un'app vera che abbiamo costruito per un problema simile al tuo.</p>
-  <div class="azioni"><a href="#quiz" class="btn-primary hero-btn"><span class="rotola"><span data-t="Fai il test gratuito">Fai il test gratuito</span></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 9l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/#menu" class="btn-secondary hero-btn"><span class="rotola"><span data-t="Torna dal robot">Torna dal robot</span></span></a></div>
+
+<section class="sez" aria-labelledby="t1">
+  <h2 id="t1">Tutto quello che ti serve, niente di più.</h2>
+  <dl class="voci">
+    <div><dt>Gestionali</dt><dd>Clienti, lavori, magazzino e scadenze in un posto solo, con la ricerca che trova tutto in un secondo.</dd></div>
+    <div><dt>CRM</dt><dd>Ogni contatto, ogni preventivo, ogni richiamata: sai sempre a che punto è ogni cliente.</dd></div>
+    <div><dt>Portali clienti</dt><dd>I tuoi clienti vedono documenti, stato dei lavori e fatture senza telefonarti.</dd></div>
+    <div><dt>Agende e turni</dt><dd>Appuntamenti, squadre e mezzi organizzati senza incastri a mano.</dd></div>
+    <div><dt>Assistenti AI dentro l’app</dt><dd>Scrivi o detta a voce: l’app compila, riassume e prepara i documenti per te.</dd></div>
+    <div><dt>Da telefono, anche offline</dt><dd>Si installa come un’app e funziona anche in cantiere o dal cliente.</dd></div>
+  </dl>
 </section>
+
+<section class="sez" id="quiz" aria-labelledby="t2">
+  <div class="qz-testa"><h2 id="t2">Quanto tempo ti restituirebbe un’app?</h2><p class="lead">Cinque domande, un minuto. Alla fine vedi le ore e un’app vera che ho già costruito per un problema simile al tuo. Non lasci nessun dato.</p></div>
+  <div class="qz" id="qz">
+    <div class="qz-bar"><i id="qzBarra"></i></div>
+    <div class="qz-su"><span id="qzN" aria-live="polite"></span><button type="button" id="qzIndietro" hidden>Indietro</button></div>
+    <div id="qzDomande"></div>
+    <div id="qzRis" hidden>
+      <div class="qz-num"><p class="qz-ore"><b id="qzOre">0</b><span>ore a settimana che puoi recuperare</span></p>
+        <dl><div><dt>Giornate di lavoro in più all’anno</dt><dd id="qzGiorni">0</dd></div><div><dt>Valore del tempo all’anno</dt><dd id="qzEuro">€ 0</dd></div></dl>
+        <label class="qz-costo"><span>Costo orario medio: <b id="qzCostoV">€ 25</b></span><input type="range" id="qzCosto" min="12" max="60" value="25"></label>
+        <p class="nota">Stima prudente sulle tue risposte: contiamo il 60% del tempo perso ogni giorno. Nella consulenza gratuita la verifichiamo insieme.</p>
+        <div class="azioni"><a class="vai" id="qzCta" href="/contatti/">Voglio un’app così<span aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a><button class="sotto" type="button" id="qzRifai">Rifai il test</button></div></div>
+      <figure class="qz-es"><div class="qz-img"><img id="qzImg" alt=""></div><figcaption><h3 id="qzTit"></h3><p id="qzPrima"></p><p id="qzCosa"></p><p class="qz-ok" id="qzOk"></p><p class="nota">Schermata reale, nomi e dati sostituiti.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sez" aria-labelledby="t3">
+  <h2 id="t3">Dall’idea al lavoro, in quattro passi.</h2>
+  <ol class="passi" id="passi"><i class="filo" aria-hidden="true"></i>
+    <li><h3>Mi racconti come lavori</h3><p>Una chiacchierata gratuita: capisco dove perdi tempo e cosa ti serve davvero.</p></li>
+    <li><h3>Ti mostro un’anteprima</h3><p>In pochi giorni vedi com’è fatta l’app, prima che scriva il codice vero.</p></li>
+    <li><h3>La costruisco con l’IA</h3><p>Sviluppo rapido e su misura: la provi e la aggiustiamo insieme.</p></li>
+    <li><h3>Online e assistita</h3><p>La metto in funzione, spiego a chi la usa e resto al tuo fianco.</p></li>
+  </ol>
+</section>
+
+<section class="stud" aria-labelledby="ts"><h2 id="ts">Prima studio come lavori. Poi costruisco.</h2><div><p>Passo il tempo a capire il tuo mestiere: cosa scrivi due volte, cosa cerchi ogni giorno, cosa ti dimentichi. L’app nasce da lì.</p><p>E non resta ferma: esce uno strumento nuovo che ti serve, lo provo e te lo propongo.</p></div></section>
+
+<section class="sez faq" aria-labelledby="t4"><h2 id="t4">Le domande che mi fanno tutti.</h2><div>
+  <details><summary>Quanto costa un’app su misura?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="2"/></svg></summary><p>Dipende da cosa deve fare: dopo la prima chiacchierata ti do un preventivo chiaro, con una quota iniziale e un piccolo canone mensile per hosting, assistenza e aggiornamenti.</p></details>
+  <details><summary>Quanto tempo serve?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="2"/></svg></summary><p>Grazie all’intelligenza artificiale i tempi si accorciano molto: per un gestionale semplice parliamo di settimane, non di mesi.</p></details>
+  <details><summary>Posso importare i dati che ho già?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="2"/></svg></summary><p>Sì: fogli Excel, rubriche e archivi esistenti si importano all’avvio, così non riparti da zero.</p></details>
+  <details><summary>E se poi mi serve una funzione in più?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="2"/></svg></summary><p>L’app cresce con te: le aggiunte si fanno quando servono, senza rifare tutto.</p></details>
+</div></section>
+<section class="chiude"><h2>Mi racconti come lavori, ti mostro l’app.</h2><div><p>Vedi un’anteprima e un preventivo chiaro prima di decidere.</p><div class="azioni"><a class="vai" href="/contatti/">Scrivimi<span aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a><a class="sotto" href="/report-gratuito/">Prima voglio il report gratuito</a></div></div></section>
+
 </main>
-
-<!-- FOOTER -->
-<footer class="ft">
-  <div class="ft-griglia">
-    <div class="ft-marchio">
-      <a href="/" class="ft-logo"><img src="/img/logo-intro.webp" alt="" width="40" height="40"><span>FUTURE<b>AI</b></span></a>
-      <p>Costruiamo con l'intelligenza artificiale siti, app, automazioni e giochi su misura per le aziende italiane. Quello che hai visto qui, lo facciamo per te.</p>
-    </div>
-    <div class="ft-col" role="navigation" aria-label="Link utili">
-      <h3>Link utili</h3>
-      <ul>
-        <li><a href="/#menu">Il robot dei servizi</a></li>
-        <li><a href="/siti-web/">Siti Web</a></li>
-        <li><a href="/giochi/">Giochi aziendali</a></li>
-        <li><a href="/lavori/">I nostri lavori</a></li>
-        <li><a href="/report-gratuito/">Report gratuito</a></li>
-        <li><a href="/contatti/">Contatti</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-      </ul>
-    </div>
-    <div class="ft-col">
-      <h3>Seguici</h3>
-      <ul>
-        <li><a href="https://www.instagram.com/future_ai_automazioni/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span>Instagram</span></a></li>
-        <li><a href="mailto:info@futureai.it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><span>info@futureai.it</span></a></li>
-        <li><a href="https://wa.me/393272727775?text=Ciao%20Manuel%2C%20ho%20visto%20il%20sito%20di%20FUTURE%20AI%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.6 2 2.16 6.43 2.16 11.88c0 1.75.46 3.45 1.32 4.95L2.08 22l5.3-1.39a9.86 9.86 0 0 0 4.66 1.18c5.44 0 9.88-4.43 9.88-9.88a9.8 9.8 0 0 0-2.88-7zm-7 15.22a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.14.83.84-3.06-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.53 3.69-8.22 8.23-8.22a8.2 8.2 0 0 1 8.22 8.23c0 4.53-3.69 8.22-8.21 8.24zm4.51-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg><span>WhatsApp · 327 272 7775</span></a></li>
-      </ul>
-    </div>
-    <div class="ft-col ft-richiamo">
-      <h3>Ti richiamiamo noi</h3>
-      <p>Lascia la tua email: ti scriviamo entro 24 ore lavorative.</p>
-      <form id="ftForm" novalidate>
-        <div class="ft-campo">
-          <input type="email" name="email" id="ftEmail" placeholder="La tua email" required aria-label="La tua email" autocomplete="email">
-          <button type="submit" id="ftBtn">Invia</button>
-        </div>
-        <label class="ft-presa"><input type="checkbox" id="ftOk" required> <span>Ho letto l'<a href="/privacy/">informativa</a>: la mia email serve solo a ricontattarmi.</span></label>
-        <div class="ft-esito" id="ftEsito" role="status" aria-live="polite"></div>
-      </form>
-    </div>
+<footer class="pd">
+  <div class="pd-griglia">
+    <div class="pd-marchio"><a href="/"><img src="/img/logo-intro.webp" alt="" width="44" height="44"><b>FUTURE AI</b></a><p>Siti, gestionali, assistenti e videogiochi costruiti con l’intelligenza artificiale per le aziende italiane.</p></div>
+    <nav aria-label="Link utili"><h3>Link utili</h3><ul><li><a href="/siti-web/">Siti web</a></li><li><a href="/app/">App su misura</a></li><li><a href="/intelligenza-artificiale/">Mondo AI</a></li><li><a href="/giochi/">Giochi aziendali</a></li><li><a href="/lavori/">I nostri lavori</a></li><li><a href="/report-gratuito/">Report gratuito</a></li></ul></nav>
+    <div><h3>Seguimi</h3><ul>
+      <li><a href="https://www.instagram.com/future_ai_automazioni/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8a4 4 0 0 1 3.4 3.4zM17.5 6.5h.01"/></svg>Instagram</a></li>
+      <li><a href="mailto:info@futureai.it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>info@futureai.it</a></li>
+      <li><a href="https://wa.me/393272727775" target="_blank" rel="noopener"><svg class="pieno" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.6 2 2.16 6.43 2.16 11.88c0 1.75.46 3.45 1.32 4.95L2.08 22l5.3-1.39a9.86 9.86 0 0 0 4.66 1.18c5.44 0 9.88-4.43 9.88-9.88a9.8 9.8 0 0 0-2.88-7zm-7 15.22a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.14.83.84-3.06-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.53 3.69-8.22 8.23-8.22a8.2 8.2 0 0 1 8.22 8.23c0 4.53-3.69 8.22-8.21 8.24zm4.51-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg>327 272 7775</a></li></ul></div>
+    <div><h3>Ti scrivo io</h3><p>Lascia la tua email, ti scrivo entro 24 ore lavorative.</p>
+      <form id="pdForm" novalidate><div class="pd-campo"><input type="email" placeholder="La tua email" aria-label="La tua email" autocomplete="email" required><button type="submit">Invia</button><p class="pd-esito" role="status" aria-live="polite"></p></div>
+      <label class="presa"><input type="checkbox" required><span>Ho letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>.</span></label></form></div>
   </div>
-  <div class="ft-firma-riga">
-    <a class="fai-firma" href="https://www.futureai.it" aria-label="Sito realizzato da FUTURE AI">
-      <span class="fai-firma__occhiello">Sito realizzato da</span>
-      <svg class="fai-firma__segno" viewBox="-10.6 -48.0 394.1 156.0" aria-hidden="true" focusable="false"><path fill="currentColor" d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09ZM13.4 0V3H4.43V0Z"/></svg>
-    </a>
-  </div>
-  <div class="ft-legale">
-    <p>© 2026 FUTURE AI di Sidoni Manuel · P.IVA 04923480166 · Via Piave 5E, Rovetta (BG) · <a href="/privacy/">Privacy</a> · <a href="#" id="apriCookie">Cookie</a></p>
-    <p class="footer-trasparenza">
-    <strong>Trasparenza IA</strong> — Sono generati con intelligenza artificiale:
-    il video d'ingresso, il video nella sezione iniziale, il video della pagina App su misura, la clip di «Prenotazioni online»,
-    il video dell'hamburger nella sezione Siti Web, la grafica del gioco FUTURE AI, il robot e la città del menu e la musica di sottofondo.
-    FUTURE AI progetta e fornisce sistemi di intelligenza artificiale nel rispetto del
-    Regolamento UE 2024/1689 (AI Act).
-    </p>
-  </div>
+  <a class="pd-firma" href="https://www.futureai.it" aria-label="Sito realizzato da FUTURE AI"><span>Sito realizzato da</span><svg class="fai-firma__segno" viewBox="-10.6 -48.0 394.1 156.0" aria-hidden="true" focusable="false"><path fill="currentColor" d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09ZM13.4 0V3H4.43V0Z"/></svg></a>
+  <div class="pd-legale"><p>© 2026 FUTURE AI di Sidoni Manuel · P.IVA 04923480166 · Via Piave 5E, Rovetta (BG) · <a href="/privacy/">Privacy</a> · <a href="#cookie" id="apriCookie">Cookie</a></p>
+  <p>Trasparenza IA: sono generati con intelligenza artificiale i video dell’hamburger e della città nella pagina Siti web, le voci della telefonata nella pagina Mondo AI e la grafica del gioco FUTURE AI. FUTURE AI lavora nel rispetto del Regolamento UE 2024/1689 (AI Act).</p></div>
 </footer>
+<dialog class="mn" id="menu" aria-label="Menu">
+  <div class="mn-velo" data-chiudi></div>
+  <div class="mn-pan">
+    <i class="mn-strato s1"></i><i class="mn-strato s2"></i><i class="mn-strato s3"></i>
+    <div class="mn-forme" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><circle cx="80" cy="120" r="40"/><circle cx="300" cy="80" r="60"/><circle cx="200" cy="300" r="80"/><circle cx="350" cy="280" r="30"/></svg>
+      <svg viewBox="0 0 400 400"><path class="l" style="stroke-width:60" d="M0 200Q100 100 200 200T400 200"/><path class="l" style="stroke-width:40" d="M0 280Q100 180 200 280T400 280"/></svg>
+      <svg viewBox="0 0 400 400"><circle cx="50" cy="50" r="8"/><circle cx="150" cy="50" r="8"/><circle cx="250" cy="50" r="8"/><circle cx="350" cy="50" r="8"/><circle cx="100" cy="150" r="12"/><circle cx="200" cy="150" r="12"/><circle cx="300" cy="150" r="12"/><circle cx="50" cy="250" r="10"/><circle cx="150" cy="250" r="10"/><circle cx="250" cy="250" r="10"/><circle cx="350" cy="250" r="10"/><circle cx="100" cy="350" r="6"/><circle cx="200" cy="350" r="6"/><circle cx="300" cy="350" r="6"/></svg>
+      <svg viewBox="0 0 400 400"><path d="M100 100Q150 50 200 100Q250 150 200 200Q150 250 100 200Q50 150 100 100"/><path d="M250 200Q300 150 350 200Q400 250 350 300Q300 350 250 300Q200 250 250 200"/></svg>
+      <svg viewBox="0 0 400 400"><path class="l" style="stroke-width:30" d="M0 100L300 400"/><path class="l" style="stroke-width:25" d="M100 0L400 300"/><path class="l" style="stroke-width:20" d="M200 0L400 200"/></svg>
+      <svg viewBox="0 0 400 400"><circle class="l" style="stroke-width:14" cx="200" cy="200" r="60"/><circle class="l" style="stroke-width:14" cx="200" cy="200" r="115"/><circle class="l" style="stroke-width:14" cx="200" cy="200" r="170"/></svg>
+    </div>
+    <div class="mn-testa"><button class="mn-tasto" id="chiudiMenu" aria-label="Chiudi il menu"><span class="mn-parola" aria-hidden="true"><b>Menu</b><b>Chiudi</b></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+    <ul class="mn-voci">
+      <li><a href="/siti-web/"><span>Siti web</span></a></li>
+      <li><a href="#inizio" aria-current="page"><span>App su misura</span></a></li>
+      <li><a href="/intelligenza-artificiale/"><span>Mondo AI</span></a></li>
+      <li><a href="/giochi/"><span>Giochi aziendali</span></a></li>
+      <li><a href="/lavori/"><span>I nostri lavori</span></a></li>
+      <li><a href="/contatti/" data-chiudi-poi><span>Contatti</span></a></li>
+    </ul>
+    <p class="mn-sotto"><a href="mailto:info@futureai.it">info@futureai.it</a><a href="https://wa.me/393272727775" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/future_ai_automazioni/" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
+</dialog>
 <script>
-/* «Ti richiamiamo noi»: la richiesta arriva via email come il modulo contatti (EmailJS).
-   Anti-spam a tempo, casella dell'informativa obbligatoria, nei log niente email. */
-(function(){
-  var f=document.getElementById('ftForm');if(!f)return;var t0=Date.now(),es=document.getElementById('ftEsito'),bt=document.getElementById('ftBtn');
-  function dici(t,ok){es.textContent=t;es.className='ft-esito '+(ok?'ok':'no');}
-  f.addEventListener('submit',function(e){e.preventDefault();
-    var em=document.getElementById('ftEmail').value.trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){dici("Controlla l'email.",false);return;}
-    if(!document.getElementById('ftOk').checked){dici("Spunta la casella dell'informativa.",false);return;}
-    if(Date.now()-t0<3000){dici('Fatto! Ti scriviamo presto.',true);f.reset();return;}
-    if(typeof emailjs==='undefined'){dici('Scrivici a info@futureai.it',false);return;}
-    bt.disabled=true;bt.textContent='Invio…';
-    emailjs.send('service_gemvayq','template_t3abbma',{name:'Richiesta dal piè di pagina',azienda:'',email:em,servizio:'Ti richiamiamo noi',message:'Richiesta di essere ricontattati dal piè di pagina del sito.'},{publicKey:'OwJnmLJDM9NW0S1rk'})
-      .then(function(){dici('Fatto! Ti scriviamo entro 24 ore lavorative.',true);f.reset();})
-      .catch(function(err){console.error('Invio non riuscito:',err&&err.status);dici('Non è partita: scrivici a info@futureai.it',false);})
-      .then(function(){bt.disabled=false;bt.textContent='Invia';});
-  });
+var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,e){return (e||document).querySelector(s)}
+function $$(s,e){return [].slice.call((e||document).querySelectorAll(s))}
+function c01(v){return v<0?0:v>1?1:v}
+function seg(p,a,b){return c01((p-a)/(b-a))}
+function io3(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function mix(a,b,t){return a+(b-a)*t}
+function px(v){return v.toFixed(2)+'px'}
+if(calmo)document.documentElement.classList.add('calmo-p');
+document.documentElement.classList.add('entra');
+/* scorrimento: una funzione per ogni scena, addolcita, e si ferma quando non serve */
+var SCENE=[],_r=0,_u=0;
+function scena(el,fisso,f,tau){var s={el:el,fisso:fisso,f:f,p:-1,t:tau||90};SCENE.push(s);sveglia();return s}
+function _meta(s){var r=s.el.getBoundingClientRect(),c=r.height-(s.fisso?s.fisso.offsetHeight:0);return s.fisso?(c>0?c01(-r.top/c):0):c01((innerHeight-r.top)/(innerHeight+r.height))}
+function _giro(o){_r=0;var dt=Math.min(64,o-_u),vivo=false;_u=o;SCENE.forEach(function(s){var m=_meta(s);if(s.p<0||calmo)s.p=m;else{s.p+=(m-s.p)*(1-Math.exp(-dt/s.t));if(Math.abs(m-s.p)<.0002)s.p=m;else vivo=true}if(s.p!==s.v||s.forza){s.v=s.p;s.forza=0;s.f(s.p)}});if(vivo)sveglia()}
+function sveglia(){if(!_r)_r=requestAnimationFrame(_giro)}
+addEventListener('scroll',sveglia,{passive:true});
+addEventListener('resize',function(){SCENE.forEach(function(s){s.forza=1});sveglia()});
+/* video: si caricano vicino allo schermo e vanno solo quando si vedono */
+function filmati(v){var o=new IntersectionObserver(function(e){e.forEach(function(x){var a=x.target;if(x.isIntersecting&&!calmo&&!a.dataset.fermo){if(!a.src)a.src=a.dataset.src;var g=a.play();if(g)g.catch(function(){})}else a.pause()})},{rootMargin:'10% 0px'});v.forEach(function(a){o.observe(a)});return o}
+/* menu a strati */
+(function(){var m=$('#menu'),V=$$('.mn-voci a'),F=$$('.mn-forme svg'),t=0;
+V.forEach(function(a,i){a.style.setProperty('--i',i);
+  function su(){F.forEach(function(f,k){f.classList.toggle('on',k===i)})}
+  a.addEventListener('pointerenter',su);a.addEventListener('focus',function(){if(a.matches(':focus-visible'))su()});
+  a.addEventListener('pointerleave',function(){F[i].classList.remove('on')})});
+function apri(){clearTimeout(t);if(!m.open)m.showModal();document.documentElement.style.overflow='hidden';m.offsetWidth;m.classList.add('su');if(!matchMedia('(hover:hover)').matches)F[5].classList.add('on')}
+function chiudi(poi){m.classList.remove('su');F.forEach(function(f){f.classList.remove('on')});document.documentElement.style.overflow='';clearTimeout(t);t=setTimeout(function(){m.close();if(poi)poi()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:700)}
+$('#apriMenu').onclick=apri;$('#chiudiMenu').onclick=function(){chiudi()};$('.mn-velo').onclick=function(){chiudi()};
+m.addEventListener('cancel',function(e){e.preventDefault();chiudi()});
+m.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var q=document.getElementById((a.getAttribute('href').split('#')[1])||' ');if(q){e.preventDefault();chiudi(function(){q.scrollIntoView({behavior:'smooth'})})}});
 })();
-</script>
-
-
-<script>
-// Il vecchio hamburger non esiste piu': lo sostituisce il menu a tutto
-// schermo piu' in basso. closeMenu resta perche' e' ancora chiamata
-// dagli onclick di alcuni link, e senza darebbe ReferenceError.
-function closeMenu(){}
-
-// Custom cursor (desktop only)
-if (window.matchMedia('(hover: hover)').matches) {
-  const cur = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove', e => {
-    mx=e.clientX; my=e.clientY;
-    cur.style.cssText += `;left:${mx-5}px;top:${my-5}px`;
-  });
-  (function anim(){
-    rx+=(mx-rx-16)*0.12; ry+=(my-ry-16)*0.12;
-    ring.style.cssText += `;left:${rx}px;top:${ry}px`;
-    requestAnimationFrame(anim);
-  })();
-  document.querySelectorAll('a,button,.service-card').forEach(el => {
-    el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.2)';ring.style.transform='scale(1.5)';});
-    el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.transform='scale(1)';});
-  });
-}
-
-// Scroll fade in
-const isMobile = window.innerWidth <= 768;
-if(isMobile){
-  document.querySelectorAll('.fade-in').forEach(el=>el.classList.add('visible'));
-} else {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach((e,i) => {
-      if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*60);
-    });
-  }, {threshold:0.05, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
-}
-
-// EmailJS init
-emailjs.init('OwJnmLJDM9NW0S1rk');
-
-// Form submit
-// Anti-spam a tempo: un modulo compilato in meno di 3 secondi e' un bot.
-// Niente honeypot nascosti: l'autofill del browser li compila e blocca le richieste vere.
-const formT0 = Date.now();
-(document.getElementById('contactForm')||{addEventListener:function(){}}).addEventListener('submit', function(e) {
-  e.preventDefault();
-  if (Date.now() - formT0 < 3000) {
-    document.getElementById('successMsg').style.display = 'block';
-    this.reset();
-    return;
-  }
-  const btn = this.querySelector('.btn-submit');
-  const successMsg = document.getElementById('successMsg');
-  const errorMsg = document.getElementById('errorMsg');
-  
-  btn.textContent = 'Invio in corso...';
-  btn.disabled = true;
-  successMsg.style.display = 'none';
-  errorMsg.style.display = 'none';
-
-  emailjs.sendForm('service_gemvayq', 'template_t3abbma', this)
-    .then(() => {
-      successMsg.style.display = 'block';
-      btn.textContent = 'Invia Richiesta Gratuita →';
-      btn.disabled = false;
-      this.reset();
-      successMsg.scrollIntoView({behavior:'smooth', block:'nearest'});
-    })
-    .catch((err) => {
-      console.error('Invio modulo non riuscito:', err && err.status);
-      errorMsg.style.display = 'block';
-      btn.textContent = 'Invia Richiesta Gratuita →';
-      btn.disabled = false;
-      errorMsg.scrollIntoView({behavior:'smooth', block:'nearest'});
-    });
-});
-
-// Smooth scroll + close menu on nav links
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
-  });
-});
-
-
-
-// === HERO NEURO CANVAS ===
-(function(){const c=document.getElementById('heroNeuro');if(!c)return;const gl=c.getContext('webgl')||c.getContext('experimental-webgl');if(!gl)return;const vs='precision mediump float;attribute vec2 a_position;varying vec2 vUv;void main(){vUv=.5*(a_position+1.);gl_Position=vec4(a_position,0.0,1.0);}';const fs='precision mediump float;varying vec2 vUv;uniform float u_time;uniform float u_ratio;uniform vec2 u_pointer_position;uniform float u_scroll_progress;vec2 rotate(vec2 uv,float th){return mat2(cos(th),sin(th),-sin(th),cos(th))*uv;}float neuro_shape(vec2 uv,float t,float p){vec2 sine_acc=vec2(0.);vec2 res=vec2(0.);float scale=8.;for(int j=0;j<15;j++){uv=rotate(uv,1.);sine_acc=rotate(sine_acc,1.);vec2 layer=uv*scale+float(j)+sine_acc-t;sine_acc+=sin(layer)+2.4*p;res+=(.5+.5*cos(layer))/scale;scale*=(1.2);}return res.x+res.y;}void main(){vec2 uv=.5*vUv;uv.x*=u_ratio;vec2 pointer=vUv-u_pointer_position;pointer.x*=u_ratio;float p=clamp(length(pointer),0.,1.);p=.5*pow(1.-p,2.);float t=.001*u_time;float noise=neuro_shape(uv,t,p);noise=1.2*pow(noise,3.);noise+=pow(noise,10.);noise=max(.0,noise-.5);noise*=(1.-length(vUv-.5));vec3 color=vec3(0.5,0.15,0.65);color=mix(color,vec3(0.02,0.7,0.9),0.32+0.16*sin(2.0*u_scroll_progress+1.2));color+=vec3(0.15,0.0,0.6)*sin(2.0*u_scroll_progress+1.5);color=color*noise;gl_FragColor=vec4(color,noise);}';function mk(src,type){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}const prog=gl.createProgram();gl.attachShader(prog,mk(vs,gl.VERTEX_SHADER));gl.attachShader(prog,mk(fs,gl.FRAGMENT_SHADER));gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(prog,'a_position');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);const uT=gl.getUniformLocation(prog,'u_time'),uR=gl.getUniformLocation(prog,'u_ratio'),uP=gl.getUniformLocation(prog,'u_pointer_position'),uS=gl.getUniformLocation(prog,'u_scroll_progress');const ptr={x:.5,y:.5,tX:.5,tY:.5};function resize(){const dpr=Math.min(window.devicePixelRatio,2),rect=c.parentElement.getBoundingClientRect();c.width=rect.width*dpr;c.height=rect.height*dpr;gl.viewport(0,0,c.width,c.height);gl.uniform1f(uR,c.width/c.height);}resize();window.addEventListener('resize',resize);function render(){if(document.documentElement.classList.contains('fai-leggero')){raf=0;return;}ptr.x+=(ptr.tX-ptr.x)*0.2;ptr.y+=(ptr.tY-ptr.y)*0.2;gl.uniform1f(uT,performance.now());gl.uniform2f(uP,ptr.x,1-ptr.y);gl.uniform1f(uS,window.pageYOffset/(2*window.innerHeight));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);raf=requestAnimationFrame(render);}let raf=0;new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!raf){raf=requestAnimationFrame(render);}else if(!on&&raf){cancelAnimationFrame(raf);raf=0;}}).observe(c);window.addEventListener('pointermove',function(e){const r=c.parentElement.getBoundingClientRect();ptr.tX=(e.clientX-r.left)/r.width;ptr.tY=(e.clientY-r.top)/r.height;});})();
-</script>
-
-<!-- MUSICA DI SOTTOFONDO -->
-<audio id="bgMusic" loop preload="none">
-  <source src="bg-music.mp3" type="audio/mpeg">
-</audio>
-<button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Attiva la musica di sottofondo">
-  <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="music-label">Musica</span>
-</button>
-
-<script src="/musica.js"></script>
-
-<!-- ===== MENU A TUTTO SCHERMO =====
-     GSAP 3.12.5 e' gia' caricato. Il plugin CustomEase no, e non lo aggiungo
-     per una curva sola: l'ease "0.65, 0.01, 0.05, 0.99" e' una cubic-bezier,
-     e GSAP accetta una funzione come ease — quindi la risolvo a mano con
-     Newton-Raphson invece di scaricare un altro script da CDN. -->
-<script>
+/* i messaggi partono via email con EmailJS; la libreria si carica solo quando si invia */
+var NATO=Date.now();
+function spedisci(d){
+  if(Date.now()-NATO<3000)return Promise.resolve(); /* piu' veloce di una persona: programma automatico */
+  return new Promise(function(si,no){if(window.emailjs)return si();var s=document.createElement('script');s.src='/vendor/email.min.js';s.onload=si;s.onerror=function(){no({status:'libreria'})};document.head.appendChild(s)})
+  .then(function(){return emailjs.send('service_gemvayq','template_t3abbma',d,{publicKey:'OwJnmLJDM9NW0S1rk'})})}
+function controlla(f){var ok=true,primo;[].forEach.call(f.querySelectorAll('[required]'),function(c){var b=c.checkValidity();c.setAttribute('aria-invalid',!b);if(!b&&!primo)primo=c;ok=ok&&b});if(primo)primo.focus();return ok&&true||primo}
+(function(){var f=$('#pdForm');if(!f)return;var e=f.querySelector('.pd-esito');
+f.onsubmit=function(x){x.preventDefault();var c=controlla(f),b=f.querySelector('button');function dici(t,m){e.textContent=t;e.classList.add('on');clearTimeout(f._t);if(m)f._t=setTimeout(function(){e.classList.remove('on')},m)}
+if(c!==true)return dici(c.type==='checkbox'?'Manca la spunta sulla privacy.':'Controlla l’indirizzo email.',2600);
+b.disabled=true;dici('Invio…');spedisci({name:'Richiesta dal piè di pagina',azienda:'',email:f.querySelector('[type=email]').value.trim(),servizio:'Ti richiamiamo noi',message:'Richiesta di essere ricontattati dal piè di pagina del sito.'})
+.then(function(){dici('Fatto. Ti scrivo entro 24 ore lavorative.',6000);f.reset()}).catch(function(r){console.error('Invio non riuscito:',r&&r.status);dici('Non è partita: scrivimi a info@futureai.it',8000)}).then(function(){b.disabled=false})}})();
+/* ---------- tubi di luce in tutto il sito: seguono il mouse; sul telefono accompagnano lo scorrimento ---------- */
 (function(){
-  var bottone = document.getElementById('menuBtn');
-  var schermo = document.getElementById('menuSchermo');
-  if(!bottone || !schermo || typeof gsap === 'undefined') return;
-
-  function bezier(x1,y1,x2,y2){
-    function ascissa(t){ return 3*(1-t)*(1-t)*t*x1 + 3*(1-t)*t*t*x2 + t*t*t; }
-    function ordinata(t){ return 3*(1-t)*(1-t)*t*y1 + 3*(1-t)*t*t*y2 + t*t*t; }
-    function derivata(t){
-      return 3*(1-t)*(1-t)*x1 + 6*(1-t)*t*(x2-x1) + 3*t*t*(1-x2);
-    }
-    return function(p){
-      if(p <= 0) return 0;
-      if(p >= 1) return 1;
-      var t = p;
-      for(var i=0;i<6;i++){
-        var d = derivata(t);
-        if(Math.abs(d) < 1e-6) break;
-        var scarto = ascissa(t) - p;
-        if(Math.abs(scarto) < 1e-6) break;
-        t -= scarto / d;
-      }
-      return ordinata(Math.max(0, Math.min(1, t)));
-    };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.createElement('canvas');c.className='tubi-l';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  var x=c.getContext('2d'),g1=document.createElement('canvas'),g2=document.createElement('canvas'),a1=g1.getContext('2d'),a2=g2.getContext('2d');
+  var dito=!matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* solo i colori di FUTURE AI: arancio, ambra, rosso caldo, bianco caldo */
+  var TINTE=[[[255,106,19],[255,190,96],[226,40,0]],[[255,232,205],[255,120,30],[255,70,10]],[[255,150,40],[255,64,16],[255,214,140]]],ti=0,da=TINTE[0],verso=TINTE[0],passa=1;
+  var N=dito?9:17,L=dito?40:58,F=[],W=0,H=0,D=1,t=0,tx=0,ty=0,hx=0,hy=0,raf=0,prima=0,ult=-99,forza=0,meta=0,chiaro=false,guarda=0,nato=false,sy=scrollY;
+  for(var i=0;i<N;i++)F.push({p:new Float32Array((L+1)*2),a:i/N*6.283,r:.3+((i*7)%N)/N*.95,v:.5+((i*5)%N)/N*.6,k:(dito?.36:.47)+((i*3)%N)/N*.15,s:1.2+((i*11)%N)/N*2.3});
+  function misura(){W=innerWidth;H=innerHeight;D=dito?1:Math.min(devicePixelRatio||1,1.25);c.width=Math.round(W*D);c.height=Math.round(H*D);g1.width=Math.ceil(W/6);g1.height=Math.ceil(H/6);g2.width=Math.ceil(W/24);g2.height=Math.ceil(H/24)}
+  function nasci(a,b){nato=true;hx=tx=a;hy=ty=b;F.forEach(function(f){for(var i=0;i<=L;i++){f.p[i*2]=a;f.p[i*2+1]=b}})}
+  /* sui fondi chiari la luce si spegne: i testi scuri devono restare leggibili */
+  function fondo(){
+    var e=document.elementFromPoint(Math.max(1,Math.min(W-2,hx)),Math.max(1,Math.min(H-2,hy)));chiaro=false;
+    while(e&&e!==document.documentElement){if(e.classList.contains('acceso')||e.classList.contains('fnt')){chiaro=true;return}if(e.classList.contains('studio'))return;
+      var m=/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(getComputedStyle(e).backgroundColor);
+      if(m&&(m[4]===undefined||+m[4]>.6)){chiaro=(.21*m[1]+.72*m[2]+.07*m[3])>118;return}e=e.parentElement}
   }
-  var curva = bezier(0.65, 0.01, 0.05, 0.99);
-
-  var velo    = schermo.querySelector('.menu-velo');
-  var strati  = schermo.querySelectorAll('.menu-strato');
-  var link    = schermo.querySelectorAll('.menu-link-testo');
-  var piede   = schermo.querySelectorAll('[data-menu-fade]');
-  var parole  = bottone.querySelectorAll('.menu-btn-testo span');
-  var righe   = bottone.querySelectorAll('.menu-btn-icona i');
-  var divisori= schermo.querySelectorAll('.menu-riga');
-  var voci    = schermo.querySelectorAll('.menu-voce[data-forma]');
-  var forme   = schermo.querySelector('.menu-forme');
-
-  var aperto = false, linea = null;
-
-  function apri(){
-    if(linea) linea.kill();
-    aperto = true;
-    schermo.setAttribute('data-nav','open');
-    schermo.setAttribute('aria-hidden','false');
-    bottone.setAttribute('aria-expanded','true');
-    document.body.style.overflow = 'hidden';
-
-    // il display va acceso PRIMA di costruire la timeline: xPercent si
-    // misura sulla larghezza dell'elemento, e con display:none il pannello
-    // non ha layout — GSAP finirebbe per calcolare il 101% sulla finestra
-    // intera invece che sui 560px del pannello.
-    schermo.style.display = 'block';
-    void schermo.offsetWidth;
-
-    linea = gsap.timeline({defaults:{ease:curva, duration:0.7}});
-    linea.fromTo(parole,{yPercent:0},{yPercent:-100, stagger:0.12},0)
-      .to(righe[0],{y:6.2,rotate:45,duration:0.45},0)
-      .to(righe[1],{autoAlpha:0,duration:0.25},0)
-      .to(righe[2],{y:-6.2,rotate:-45,duration:0.45},0)
-      .fromTo(velo,{autoAlpha:0},{autoAlpha:1},0)
-      .fromTo(strati,{xPercent:101},{xPercent:0, stagger:0.11, duration:0.58},0)
-      .fromTo(link,{yPercent:140,rotate:8},{yPercent:0,rotate:0,stagger:0.05},0.34)
-      .fromTo(divisori,{scaleX:0},{scaleX:1,stagger:0.06,duration:0.5},0.46)
-      .fromTo(piede,{autoAlpha:0,yPercent:50},{autoAlpha:1,yPercent:0,stagger:0.04,clearProps:'all'},0.55);
+  function passo(){
+    t+=1/60;var fermo=t-ult;
+    /* sul telefono corre lungo i bordi, dove non ci sono testi */
+    if(dito){var b=t*1.5-1,co=Math.cos(b),si=Math.sin(b);tx=W*(.5+Math.sign(co)*Math.pow(Math.abs(co),.3)*.53);ty=H*(.5+Math.sign(si)*Math.pow(Math.abs(si),.8)*.49)}
+    var qx=tx,qy=ty;if(!dito&&fermo>.35){var z=Math.min(1,(fermo-.35)*1.6);qx+=Math.cos(t*2.1)*74*z;qy+=Math.sin(t*2.7)*52*z}
+    var q=dito?.16:.24;hx+=(qx-hx)*q;hy+=(qy-hy)*q;if(passa<1)passa=Math.min(1,passa+1/50);
+    meta=chiaro?0:fermo>(dito?2.6:3.4)?0:dito?.66:.92;forza+=(meta-forza)*(meta>forza?.07:chiaro?.12:.035);
+    var R=dito?13:30;for(var n=0;n<N;n++){var f=F[n],p=f.p,b2=f.a+t*f.v*2.3;p[0]=hx+Math.cos(b2)*R*f.r;p[1]=hy+Math.sin(b2*1.15)*R*f.r;for(var i=2;i<=L*2;i+=2){p[i]+=(p[i-2]-p[i])*f.k;p[i+1]+=(p[i-1]-p[i+1])*f.k}}
   }
-
-  function chiudi(){
-    if(linea) linea.kill();
-    aperto = false;
-    schermo.setAttribute('data-nav','closed');
-    schermo.setAttribute('aria-hidden','true');
-    bottone.setAttribute('aria-expanded','false');
-    document.body.style.overflow = '';
-
-    linea = gsap.timeline({defaults:{ease:curva, duration:0.55}});
-    linea.to(velo,{autoAlpha:0},0)
-      .to(strati,{xPercent:110, stagger:0.05},0)
-      .to(parole,{yPercent:0},0)
-      .to(righe,{y:0,rotate:0,autoAlpha:1,duration:0.35},0)
-      .to(divisori,{scaleX:0,duration:0.3},0)
-      .call(function(){ schermo.style.display = 'none'; });
+  function tinta(u){u=((u%1)+1)%1*3;var i=Math.floor(u),f=u-i,o=[];for(var k=0;k<3;k++){var a=da[i][k]+(da[(i+1)%3][k]-da[i][k])*f,b=verso[i][k]+(verso[(i+1)%3][k]-verso[i][k])*f;o.push(Math.round(a+(b-a)*passa))}return o.join()}
+  function disegna(){
+    x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,c.width,c.height);x.setTransform(D,0,0,D,0,0);x.globalCompositeOperation='lighter';x.lineCap='butt';
+    for(var n=0;n<N;n++){var f=F[n],p=f.p;for(var i=1;i<L-1;i+=3){var u=i/L,z=Math.sin(Math.min(1,u*6)*1.5708)*Math.pow(1-u,.62),j=i*2;
+      x.strokeStyle='rgba('+tinta(u*.9+n/N*.45-t*.12)+','+(.66*z*forza).toFixed(3)+')';x.lineWidth=f.s*(.5+z);x.beginPath();x.moveTo((p[j-2]+p[j])/2,(p[j-1]+p[j+1])/2);
+      for(var k=0;k<3&&i+k<L;k++){var q=(i+k)*2;x.quadraticCurveTo(p[q],p[q+1],(p[q]+p[q+2])/2,(p[q+1]+p[q+3])/2)}x.stroke()}}
+    a1.clearRect(0,0,g1.width,g1.height);a1.drawImage(c,0,0,g1.width,g1.height);a2.clearRect(0,0,g2.width,g2.height);a2.drawImage(g1,0,0,g2.width,g2.height);
+    x.globalAlpha=.8;x.drawImage(g1,0,0,W,H);x.globalAlpha=.85;x.drawImage(g2,0,0,W,H);
   }
-
-  bottone.addEventListener('click', function(){ aperto ? chiudi() : apri(); });
-  velo.addEventListener('click', chiudi);
-  schermo.querySelectorAll('.menu-link').forEach(function(a){
-    a.addEventListener('click', chiudi);   // e' un'ancora interna: il pannello deve sparire
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && aperto) chiudi();
-  });
-
-  // le forme dietro le voci: una alla volta, quella della voce puntata
-  voci.forEach(function(voce){
-    var forma = forme ? forme.querySelector('.forma-' + voce.getAttribute('data-forma')) : null;
-    if(!forma) return;
-    var pezzi = forma.querySelectorAll('.forma-el');
-    voce.addEventListener('mouseenter', function(){
-      forme.querySelectorAll('.forma').forEach(function(f){ f.classList.remove('attiva'); });
-      forma.classList.add('attiva');
-      gsap.fromTo(forma,{autoAlpha:0},{autoAlpha:1,duration:0.3,overwrite:'auto'});
-      gsap.fromTo(pezzi,
-        {scale:0.5,opacity:0,rotate:-10,transformOrigin:'50% 50%'},
-        {scale:1,opacity:1,rotate:0,duration:0.6,stagger:0.08,ease:'back.out(1.7)',overwrite:'auto'});
-    });
-    voce.addEventListener('mouseleave', function(){
-      gsap.to(pezzi,{scale:0.8,opacity:0,duration:0.3,ease:'power2.in',overwrite:'auto',
-        onComplete:function(){ forma.classList.remove('attiva'); }});
-    });
-  });
+  var resto=0;
+  function ciclo(o){
+    raf=0;var d=prima?Math.min(50,o-prima):16;prima=o;resto+=d;var n=0;while(resto>=15.6&&n<3){passo();resto-=16.667;n++}if(resto>17)resto=0;
+    if(o-guarda>140){guarda=o;fondo()}
+    if(n)disegna();
+    if(forza<.012&&meta===0&&!(chiaro&&t-ult<3)){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);prima=0;forza=0;c.style.display='none';return}
+    raf=requestAnimationFrame(ciclo)}
+  function sveglia(){ult=t;if(!raf&&!document.hidden){c.style.display='block';guarda=0;raf=requestAnimationFrame(ciclo)}}
+  if(dito){addEventListener('scroll',function(){if(Math.abs(scrollY-sy)<3)return;sy=scrollY;if(!nato)nasci(W*.9,H*.3);sveglia()},{passive:true});setTimeout(function(){if(!nato)nasci(W*.98,H*.2);sveglia()},1200)}
+  else{addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;if(!nato||forza<.02)nasci(e.clientX,e.clientY);tx=e.clientX;ty=e.clientY;sveglia()},{passive:true});
+    addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input,textarea,select,label'))return;da=verso;verso=TINTE[ti=(ti+1)%TINTE.length];passa=0},{passive:true})}
+  addEventListener('resize',misura);misura();
 })();
-</script>
-
-<!-- Sfondi video decorativi (hero e sezione del globo).
-     Il src non e' nel markup ma in data-src: sotto i 901px il file non
-     parte proprio, cosi' la connessione mobile non paga megabyte di
-     decoro. In pausa fuori schermo e a scheda nascosta. -->
-<script>
+/* la stessa finestra cambia mestiere: una lama di luce la riscrive */
+(function(){var S=$('#mutaSt'),M=$('#mutaMega'),F=$('#mutaFin'),T=$$('#mutaTesti>div'),I=$$('.muta-ant picture'),lama=$('.lama'),brace=$('.brace',S),G={},k=-1;
+function misura(){var W=S.clientWidth,H=S.clientHeight,g=M.offsetLeft,bar=$('.barra').offsetHeight,mob=!matchMedia('(min-width:1000px),(min-width:760px) and (min-aspect-ratio:1/1)').matches,IN=W-2*g,mh=M.offsetHeight,y1=M.offsetTop+mh;
+  T.forEach(function(t){t.style.width=mob?'auto':px(Math.min(IN*.4,600));t.style.right=mob?'':'auto'});
+  var R=mob&&W<H?390/700:1280/735;
+  if(mob){T[0].style.top=px(y1);var alt=0;T.slice(1).forEach(function(t){t.style.top=px(bar+16);alt=Math.max(alt,t.offsetHeight)});
+    var top1=bar+16+alt+14,h1=H-top1-44,w1=Math.min(IN,h1*R),top0=y1+T[0].offsetHeight+30;G={w:w1,h:w1/R,a:[(W-w1)/2,top0,1],b:[(W-w1)/2,top1+Math.max(0,(h1-w1/R)/2),1]}}
+  else{T[0].style.top=px(y1);var w=Math.min(IN*.64,(H-bar-110)*R),h=w/R,x1=W-g-w,s=Math.min(IN*.55/w,(H-y1-H*.04-40)/h);T.slice(1).forEach(function(t){t.style.width=px(Math.min(IN-w-50,520));t.style.top=px(bar+(H-bar)/2-t.offsetHeight/2)});
+    G={w:w,h:h,a:[W-g-w*s,y1+H*.04,s],b:[x1,bar+(H-bar-h)/2-10,1]}}
+  G.W=W;G.mob=mob;F.style.width=px(G.w);F.style.height=px(G.h)}
+function disegna(p){if(!G.W)return;if(calmo)p=0;var e=io3(seg(p,.02,.2)),a=seg(p,.36,.52),b=seg(p,.68,.84),n=p<.1?0:a<.5?1:b<.5?2:3;
+  M.style.transform='translateX('+px(-io3(seg(p,.01,.17))*G.W*1.05)+')';brace.style.opacity=1-e*.6;
+  F.style.transform='translate('+px(mix(G.a[0],G.b[0],e))+','+px(mix(G.a[1],G.b[1],e))+') perspective(1700px) rotateY('+((G.mob?0:-9)*(1-e)).toFixed(2)+'deg) scale('+mix(G.a[2],1,e).toFixed(4)+')';
+  I[1].style.clipPath='inset(0 0 0 '+((1-io3(a))*100).toFixed(2)+'%)';I[2].style.clipPath='inset(0 0 0 '+((1-io3(b))*100).toFixed(2)+'%)';
+  var q=b>0?b:a;lama.style.left=((1-io3(q))*100).toFixed(2)+'%';lama.style.opacity=Math.min(1,Math.min(q,1-q)*14);
+  if(n!==k){k=n;T.forEach(function(t,i){t.classList.toggle('on',i===n)})}}
+var s=scena($('.muta'),S,disegna);function rifai(){misura();s.forza=1;sveglia()}
+document.fonts.ready.then(rifai);new ResizeObserver(rifai).observe(S)})();
+/* quattro passi */
+(function(){var P=$('#passi'),L=$$('li',P);scena(P,null,function(p){var k=calmo?1:seg(p,.18,.62);P.style.setProperty('--k',k.toFixed(3));L.forEach(function(l,i){l.classList.toggle('su',k>i/4+.02)})})})();
+/* test: stessi conti della pagina di oggi */
 (function(){
-  var video = Array.prototype.slice.call(document.querySelectorAll('video[data-src]'));
-  if(!video.length) return;
+var D=[{q:'Quante persone lavorano con te?',r:[['Solo io',1],['2–5',3.5],['6–15',10],['Più di 15',20]]},
+ {q:'Quanto tempo passa ognuno, ogni giorno, a ricopiare dati tra Excel, email, carta e programmi?',r:[['Meno di 15 minuti',10],['15–30 minuti',22],['30–60 minuti',45],['Più di un’ora',75]]},
+ {q:'Qual è il lavoro che oggi vi ruba più tempo?',r:[['Appuntamenti e prenotazioni al telefono',30,'prenotazioni'],['Preventivi, offerte e documenti da preparare',25,'preventivi'],['Leggere e smistare email e messaggi',25,'email'],['Clienti, lavori e pagamenti sparsi tra Excel e carta',25,'crm'],['Schede, iscritti e abbonamenti (palestra o corsi)',25,'palestra'],['Organizzare trasferte e viaggi di lavoro',20,'viaggi']]},
+ {q:'Quante volte al giorno cercate un’informazione: un documento, un prezzo, lo stato di un lavoro?',r:[['Poche volte',8],['5–10 volte',20],['10–20 volte',40],['Più di 20',65]]},
+ {q:'Quanto tempo a settimana va in report, preventivi, fatture o promemoria fatti a mano?',r:[['Meno di un’ora',.5],['1–3 ore',2],['3–6 ore',4.5],['Più di 6 ore',8]]}];
+var ES={crm:['crm','CRM in tasca per un libero professionista','Prima: clienti su Excel, lavori su carta, preventivi fatti a mano.','Clienti, lavori, finanze, note e preventivi automatici in un’app da telefono, che si apre anche dal cliente.','Un ufficio completo sempre in tasca.'],
+ prenotazioni:['prenotazioni','Prenotazioni online per un salone','Prima: telefonate continue, doppie prenotazioni, agenda in disordine.','Il cliente sceglie servizio, giorno e ora dal sito; conferma e promemoria partono da soli.','Agenda sempre in ordine, senza telefonate.'],
+ preventivi:['preventivi','Preventivi a voce per affitti brevi','Prima: ogni preventivo richiedeva 15-20 minuti tra calcoli, scrittura e invio.','Descrivi il soggiorno a voce: l’assistente compila il preventivo, fa i conti e lo prepara da inviare.','Da 15-20 minuti a 30 secondi per preventivo.'],
+ palestra:['palestra','App per palestre e personal trainer','Prima: schede di carta che si perdono e progressi segnati a mano.','L’iscritto ha l’allenamento sul telefono e segna pesi e ripetizioni; il trainer crea le schede e vede chi si è fermato.','Il trainer sa subito chi seguire per primo.'],
+ viaggi:['viaggi','Pianificatore di trasferte a voce','Prima: ore passate a confrontare date, voli e alberghi su siti diversi.','Dici mese, notti e città di partenza: l’app trova le combinazioni che costano meno e avvisa se il prezzo scende.','Da un’ora di ricerche a pochi secondi.'],
+ email:['riassunto-email','Assistente che legge e smista le email','Prima: ogni mattina 30-40 minuti solo per leggere e smistare la posta.','Ogni mattina divide le email in scadenze, urgenti, clienti e fornitori e ti manda un riassunto.','30-40 minuti risparmiati ogni mattina.']};
+var Q=$('#qz'),box=$('#qzDomande'),n=$('#qzN'),ind=$('#qzIndietro'),ris=$('#qzRis'),bar=$('#qzBarra'),R=[],pos=0,ore=0;
+function conta(e,v,pre){var t0=performance.now();(function f(t){var k=calmo?1:c01((t-t0)/900),x=Math.round(v*(1-Math.pow(1-k,3)));e.textContent=pre+x.toLocaleString('it-IT');if(k<1)requestAnimationFrame(f)})(t0)}
+function euro(ev){var c=+$('#qzCosto').value,v=Math.round(ore*46*c/100)*100;$('#qzCostoV').textContent='€ '+c;if(ev)$('#qzEuro').textContent='€ '+v.toLocaleString('it-IT');else conta($('#qzEuro'),v,'€ ')}
+function mostra(fuoco){bar.style.transform='scaleX('+pos/D.length+')';ind.hidden=pos===0;if(pos>=D.length)return finito();ris.hidden=true;box.hidden=false;var d=D[pos];n.textContent='Domanda '+(pos+1)+' di '+D.length;
+  box.innerHTML='<fieldset><legend tabindex="-1">'+d.q+'</legend><div class="qz-o"></div></fieldset>';var o=$('.qz-o',box);
+  d.r.forEach(function(r,k){var b=document.createElement('button');b.type='button';b.textContent=r[0];if(R[pos]===k)b.className='scelta';b.onclick=function(){R[pos]=k;b.classList.add('scelta');setTimeout(function(){pos++;mostra(true)},180)};o.appendChild(b)});
+  if(fuoco){$('legend',box).focus({preventScroll:true});var y=Q.getBoundingClientRect().top;if(y<60||y>innerHeight*.6)scrollTo({top:scrollY+y-90,behavior:'smooth'})}}
+function finito(){box.hidden=true;ris.hidden=false;n.textContent='La tua stima';
+  var gg=D[1].r[R[1]][1]+D[2].r[R[2]][1]+D[3].r[R[3]][1];ore=Math.max(1,Math.round(D[0].r[R[0]][1]*gg*5*.6/60+D[4].r[R[4]][1]*.7));
+  conta($('#qzOre'),ore,'');conta($('#qzGiorni'),Math.round(ore*46/8),'');euro();
+  var c=D[2].r[R[2]][2],e=ES[c];$('#qzImg').src='/img/app/'+e[0]+'.webp';$('#qzTit').textContent=e[1];$('#qzPrima').textContent=e[2];$('#qzCosa').textContent=e[3];$('#qzOk').textContent=e[4];$('#qzCta').href='/contatti/?stima='+ore+'&esempio='+c;
+  scrollTo({top:scrollY+Q.getBoundingClientRect().top-90,behavior:'smooth'})}
+$('#qzCosto').oninput=euro;ind.onclick=function(){pos--;mostra(true)};$('#qzRifai').onclick=function(){R=[];pos=0;mostra(true)};mostra()})();
 
-  var mqGrande = window.matchMedia('(min-width:901px)');
-  var mqMoto   = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var hero     = document.querySelector('.hero');
-
-  // il video della hero (i droni che montano il logo) va una volta sola e resta sul logo:
-  // rientrando nello schermo non deve ripartire da capo
-  function parti(v){ if(v.hasAttribute('data-una-volta') && v.ended) return; var p = v.play(); if(p && p.catch) p.catch(function(){}); }
-
-  // niente remove(): l'elemento resta e il video si aggancia solo quando
-  // serve, cosi' chi ruota il tablet in orizzontale lo ottiene lo stesso.
-  // Finche' il src non viene messo, non parte nessuna richiesta di rete.
-  function valuta(){
-    var attivo = mqGrande.matches && !mqMoto.matches;
-    video.forEach(function(v){
-      if(!attivo){ v.pause(); v.style.display='none'; return; }
-      v.style.display='';
-      if(!v.getAttribute('src')) v.setAttribute('src', v.getAttribute('data-src'));
-      parti(v);
-    });
-    // il canvas neurale si spegne solo quando il video della hero c'e' davvero
-    if(hero) hero.classList.toggle('con-video', attivo && !!document.querySelector('.hero-bg'));
-  }
-  valuta();
-  (mqGrande.addEventListener ? mqGrande.addEventListener('change',valuta) : mqGrande.addListener(valuta));
-  (mqMoto.addEventListener   ? mqMoto.addEventListener('change',valuta)   : mqMoto.addListener(valuta));
-
-  if(typeof IntersectionObserver !== 'undefined'){
-    var io = new IntersectionObserver(function(voci){
-      voci.forEach(function(x){
-        if(x.target.style.display === 'none') return;
-        x.isIntersecting ? parti(x.target) : x.target.pause();
-      });
-    },{threshold:0.05});
-    video.forEach(function(v){ io.observe(v); });
-  }
-  document.addEventListener('visibilitychange',function(){
-    video.forEach(function(v){
-      if(v.style.display === 'none') return;
-      document.hidden ? v.pause() : parti(v);
-    });
-  });
-})();
 </script>
-
-<!-- ============================================================
-     COOKIE E PRIVACY — gestiti da AICOOKIE (aicookie.vercel.app).
-     Il riquadro, il blocco delle statistiche fino ad "Accetto" e i link
-     arrivano dallo script in fondo. Le statistiche di Vercel partono
-     solo quando AICOOKIE chiama window.avviaStatistiche().
-     ============================================================ -->
-<style>
-/* piè di pagina legale e casella del modulo */
-.footer-legale{font-size:.78rem}
-.footer-legale a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.form-presa{display:flex;gap:.6rem;align-items:flex-start;margin:.2rem 0 1rem;font-size:.82rem;line-height:1.45;color:var(--ink-muted,#8C97AD);cursor:pointer}
-.form-presa input{margin-top:.15rem;width:1.05rem;height:1.05rem;flex:none;accent-color:#7B5CF5}
-.form-presa a{color:#C4B5FD}
-
-/* ===== apertura con il robot di sfondo (24/09/2026) ===== */
-.ap-hero{isolation:isolate}
-.ap-hero::before{display:none}
-.ap-sfondo{position:absolute;z-index:-1;overflow:hidden;pointer-events:none}
-.ap-sfondo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ap-sfondo::after{content:"";position:absolute;inset:0}
-.ap-ia{position:absolute;z-index:2;font-size:9px;color:#556076;background:rgba(247,245,240,.8);padding:2px 6px;border-radius:6px}
-@media(min-width:901px){
-  .ap-hero{min-height:min(100vh,860px);display:flex;align-items:center}
-  .ap-hero .sv-hero-in{width:100%;grid-template-columns:minmax(0,1fr)}
-  .ap-hero .sv-hero-testo{max-width:min(36rem,44vw)}
-  .ap-sfondo{top:0;right:0;bottom:0;width:62%}
-  .ap-sfondo video{object-position:42% 45%}
-  /* sfuma verso le scritte a sinistra e verso la pagina in basso: il robot resta pieno a destra */
-  .ap-sfondo::after{background:linear-gradient(90deg,#F7F5F0 0%,rgba(247,245,240,.88) 10%,rgba(247,245,240,.35) 26%,rgba(247,245,240,0) 42%),
-    linear-gradient(0deg,#F7F5F0 0%,rgba(247,245,240,0) 20%),linear-gradient(180deg,rgba(247,245,240,.5) 0%,rgba(247,245,240,0) 14%)}
-  .ap-ia{right:1rem;bottom:24%}
-}
-@media(max-width:900px){
-  .ap-hero{padding-top:0}
-  .ap-sfondo{position:relative;z-index:0;display:block;height:min(58vh,540px);margin:56px calc(-1 * clamp(1.25rem,4vw,2.5rem)) 0}
-  .ap-sfondo video{object-position:50% 35%}
-  /* in basso sfuma nel colore della pagina: le scritte partono dove il fondo e' gia' pieno */
-  .ap-sfondo::after{background:linear-gradient(0deg,#F7F5F0 0%,rgba(247,245,240,.85) 16%,rgba(247,245,240,0) 42%)}
-  .ap-hero .sv-hero-in{position:relative;z-index:1;margin-top:-3.2rem}
-  .ap-ia{right:.8rem;top:.7rem}
-}
-
-/* come funziona + per chi e': una sezione sola, piu' raccolta */
-.ap-come{padding-top:clamp(2.8rem,6vw,4.5rem);padding-bottom:clamp(2.8rem,6vw,4.5rem)}
-.ap-come .sv-testa{margin-bottom:clamp(1.4rem,3vw,2.2rem)}
-.ap-chi{margin-top:clamp(1.8rem,4vw,2.6rem);padding-top:clamp(1.4rem,3vw,2rem);border-top:1px solid rgba(20,33,61,.1);text-align:center}
-.ap-chi-tit{margin:0 0 .9rem;font:800 clamp(1.1rem,2vw,1.35rem) 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:var(--ink)}
-.ap-chi-tit em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;color:#5B4BDB}
-.ap-chi .sv-chip{gap:.45rem}
-.ap-chi .sv-chip li{padding:.45rem .85rem;font-size:.88rem}
-@media(max-width:600px){
-  .ap-come .sv-passi{gap:.9rem}
-  .ap-come .sv-passo{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;text-align:left;padding:0}
-  .ap-come .sv-passo .sv-n{grid-row:span 2;width:42px;height:42px;font-size:.85rem}
-  .ap-come .sv-passo h3{margin:.1rem 0 0;font-size:1rem}
-  .ap-come .sv-passo p{margin:.2rem 0 0;font-size:.88rem}
-}
-</style>
-
-
 <script>
-/* Vercel Web Analytics (versione per siti statici): lo script arriva
-   dall'endpoint di Vercel e funziona solo sul dominio pubblicato
-   (in locale da' 404, e' atteso). Parte solo dopo il consenso. */
-window.avviaStatistiche=function(){ if(window.__statsAvviate)return; window.__statsAvviate=true;
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  var s=document.createElement('script'); s.defer=true; s.src='/_vercel/insights/script.js'; document.body.appendChild(s);
-};
+/* statistiche di Vercel: partono solo dopo «Accetto» (le avvia AICOOKIE, lo script qui sotto) */
+window.avviaStatistiche=function(){if(window.__statsAvviate)return;window.__statsAvviate=true;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.body.appendChild(s)};
 </script>
-
-<script>
-/* le sezioni delle pagine servizio entrano con una leggera salita */
-(function(){var el=[].slice.call(document.querySelectorAll('.sv-rivela'));if(!el.length)return;
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){el.forEach(function(e){e.classList.add('vista');});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vista');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
-  el.forEach(function(e,i){e.style.transitionDelay=(i%3)*70+'ms';io.observe(e);});})();
-</script>
-<script src="/assistente.js" defer></script>
 <script src="https://aicookie.vercel.app/e/futureai.js" defer></script>
-<script src="/whatsapp.js" defer></script>
 <script src="/visita.js" defer></script>
-<script src="/report-popup.js" defer></script>
 </body>
 </html>

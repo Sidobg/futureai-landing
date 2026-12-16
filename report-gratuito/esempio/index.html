@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falegnameria Valmora, report d’esempio · FUTURE AI</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/logo-intro.webp">
+<style>
+@font-face{font-family:Fraunces;src:url(/fonts/Fraunces.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/fonts/Fraunces-Italic.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Manrope;src:url(/fonts/Manrope.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{--notte:#0D0C10;--scheda:#17151C;--carta:#F4EFE6;--carta2:#E4DBCC;--ink:#141217;--ink2:#4F4A56;--oro:#D2AE6C;--oro2:#7F5C22;--rosso:#FF7A5C;--riga:rgb(244 239 230/.16);--pad:clamp(22px,7.4vw,96px);--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--notte);color:var(--carta);font:400 clamp(17px,1.5vw,20px)/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+section{padding:clamp(72px,11vw,132px) var(--pad)}
+section>*{max-width:1060px;margin-inline:auto}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.035em;font-variation-settings:"opsz" 144;text-wrap:balance}
+h1{font-size:clamp(52px,11vw,142px);line-height:.94}
+h2{font-size:clamp(40px,7.4vw,92px);line-height:1}
+em{font-style:italic;font-weight:400}
+.su{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--pad);font-size:15px;color:rgb(244 239 230/.78)}
+.su b{font:800 19px/1 Manrope,sans-serif;letter-spacing:-.02em;color:#fff}
+.cop{padding-top:clamp(64px,10vw,124px);background:radial-gradient(70% 60% at 88% 0,#3A2A12,transparent),radial-gradient(60% 50% at 0 100%,#221A10,transparent)}
+.cop h1 em{color:var(--oro)}
+.cop .dati{margin-bottom:26px;color:var(--oro);font-weight:600}
+.cop .sotto{display:flex;flex-wrap:wrap;gap:30px 60px;justify-content:space-between;align-items:center;margin-top:clamp(36px,5vw,60px);padding-top:28px;border-top:1px solid var(--riga)}
+.cop .sotto p{max-width:31em}
+.bollo{transform:rotate(-7deg);padding:13px 22px 14px;border:2px solid var(--oro);border-radius:10px;font:400 28px/1 var(--serif);color:var(--oro)}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(44px,6vw,76px);border-top:1px solid var(--riga)}
+.tre div{padding:26px 24px 0 0}.tre div+div{padding-left:26px;border-left:1px solid var(--riga)}
+.tre b{display:block;font:300 clamp(58px,8.6vw,112px)/.95 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.tre .no{color:var(--rosso)}
+.tre p{margin-top:12px;max-width:17em;font-size:17px;line-height:1.45;color:rgb(244 239 230/.8)}
+.voto{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,84px);align-items:center;margin-top:clamp(50px,7vw,90px);padding:clamp(26px,4.4vw,54px);border-radius:26px;background:var(--scheda)}
+.anello{position:relative;width:clamp(170px,24vw,250px)}
+.anello svg{display:block;width:100%;transform:rotate(-90deg)}
+.anello circle{fill:none;stroke-width:11;stroke:rgb(244 239 230/.12)}
+.anello .v{stroke:var(--oro);stroke-linecap:round;stroke-dasharray:46 100}
+.anello p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:16px;line-height:1.2}
+.anello p b{font:300 clamp(64px,8vw,92px)/1 var(--serif);font-variant-numeric:lining-nums}
+.barre{display:grid;gap:17px}
+.barre div{display:grid;grid-template-columns:minmax(0,11.5em) 1fr 2em;gap:16px;align-items:center;font-size:17px;line-height:1.3}
+.barre i{height:7px;border-radius:9px;background:linear-gradient(var(--c,var(--carta)),var(--c,var(--carta))) 0/var(--w) 100% no-repeat rgb(244 239 230/.12)}
+.barre b{text-align:right;font-variant-numeric:tabular-nums}
+.chiaro{background:var(--carta);color:var(--ink)}
+.chiaro h2 em{color:var(--oro2)}
+.lead{margin-top:30px;padding-right:max(0px,calc(100% - 33em));font-size:clamp(18px,1.9vw,23px);color:var(--ink2)}
+.lead b{color:var(--ink)}
+.zona{margin-top:clamp(40px,5vw,64px);border-top:1px solid rgb(20 18 23/.16)}
+.zona div{display:grid;grid-template-columns:minmax(0,12.5em) 2.6em 1fr 3em;gap:18px;align-items:center;padding:17px 0;border-bottom:1px solid rgb(20 18 23/.16);line-height:1.3}
+.zona i{height:13px;border-radius:9px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--w) 100% no-repeat var(--carta2)}
+.zona b,.zona span:last-child{font-variant-numeric:tabular-nums}.zona span:last-child{text-align:right;font-weight:700}
+.zona .tu{font-weight:700;color:var(--oro2)}.zona .tu i{background-image:linear-gradient(var(--oro2),var(--oro2))}
+.mosse{display:grid;gap:0;margin-top:clamp(40px,5vw,64px);list-style:none}
+.mosse li{display:grid;grid-template-columns:minmax(0,9em) 1fr;gap:10px 40px;padding:30px 0;border-top:1px solid var(--riga)}
+.mosse span{color:var(--oro);font-weight:600}
+.mosse h3{font:400 clamp(27px,3.6vw,44px)/1.1 var(--serif);letter-spacing:-.02em}
+.mosse p{margin-top:10px;max-width:33em;color:rgb(244 239 230/.82)}
+.fine{background:linear-gradient(#0D0C10,#2B1F0F)}
+.fine .lead{color:rgb(244 239 230/.85)}
+.fine a{display:inline-flex;align-items:center;min-height:58px;margin-top:38px;padding:12px 28px;border-radius:99px;background:var(--carta);color:var(--ink);font-weight:700;text-decoration:none}
+.fine .firma{margin-top:54px;font:italic 400 clamp(34px,4vw,50px)/1 var(--serif)}
+.fine small{display:block;margin-top:44px;padding-top:22px;border-top:1px solid var(--riga);font-size:15px;color:rgb(244 239 230/.72)}
+@media(max-width:700px){
+  .tre{grid-template-columns:1fr}.tre div,.tre div+div{display:grid;grid-template-columns:8.2rem 1fr;gap:14px;align-items:center;padding:18px 0;border:0;border-bottom:1px solid var(--riga)}.tre p{margin:0}
+  .voto{grid-template-columns:1fr;justify-items:center}.barre{width:100%}.barre div{grid-template-columns:minmax(0,9em) 1fr 1.7em;gap:12px;font-size:16px}
+  .zona div{grid-template-columns:1fr auto auto;gap:8px 14px}.zona i{grid-column:1/4;grid-row:2}
+  .mosse li{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="su"><b>FUTURE AI</b><span>Esempio inventato</span></header>
+<section class="cop" style="--s:1">
+  <p class="dati">Falegnameria Valmora, dicembre 2026</p>
+  <h1>I tuoi mobili valgono <em>4,9 stelle.</em></h1>
+  <div class="sotto"><p>Ho guardato la tua falegnameria con gli occhi di chi ancora non ti conosce: su Google, sulle intelligenze artificiali e dal telefono. Ecco cosa ho trovato.</p><span class="bollo">Da scoprire</span></div>
+</section>
+<section>
+  <h2>Chi ti prova ti adora. <em>Chi ti cerca non ti trova.</em></h2>
+  <div class="tre"><div><b>4,9</b><p>stelle su Google: il voto più alto della zona.</p></div><div><b class="no">6ª</b><p>posizione quando qualcuno cerca «falegname vicino a me».</p></div><div><b class="no">7,2</b><p>secondi per aprire il tuo sito dal telefono. Molti chiudono prima.</p></div></div>
+  <div class="voto"><div class="anello"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" pathLength="100"/><circle class="v" cx="60" cy="60" r="52" pathLength="100"/></svg><p><b>46</b>su 100</p></div>
+  <div class="barre"><div>Reputazione<i style="--w:94%"></i><b>94</b></div><div>Scheda Google<i style="--w:52%"></i><b>52</b></div><div>Facilità di contatto<i style="--w:37%;--c:#FF7A5C"></i><b>37</b></div><div>Sito dal telefono<i style="--w:29%;--c:#FF7A5C"></i><b>29</b></div><div>Leggibile dalle IA<i style="--w:18%;--c:#FF7A5C"></i><b>18</b></div></div></div>
+</section>
+<section class="chiaro">
+  <h2>Hai il voto più alto.<br><em>E meno recensioni di tutti.</em></h2>
+  <p class="lead">Su Google il numero di recensioni pesa, e gli altri ne hanno di più. <b>I tuoi clienti sono contenti, ma nessuno glielo chiede.</b></p>
+  <div class="zona"><div><span>Concorrente A</span><b>4,3</b><i style="--w:100%"></i><span>126</span></div><div><span>Concorrente B</span><b>4,1</b><i style="--w:75%"></i><span>94</span></div><div><span>Concorrente C</span><b>4,5</b><i style="--w:56%"></i><span>71</span></div><div class="tu"><span>Falegnameria Valmora</span><b>4,9</b><i style="--w:30%"></i><span>38</span></div></div>
+</section>
+<section>
+  <h2>Tre mosse, <em>dalla più semplice.</em></h2>
+  <ol class="mosse">
+    <li><span>Questa settimana</span><div><h3>Chiedere la recensione a fine lavoro</h3><p>Un messaggio già pronto con il link giusto. Tu premi invia, il cliente ci mette un minuto.</p></div></li>
+    <li><span>Il mese prossimo</span><div><h3>Un sito che si apre subito</h3><p>I tuoi lavori in grande e un modulo dove il cliente manda misure e foto dal telefono.</p></div></li>
+    <li><span>Quando vuoi</span><div><h3>Preventivi scritti da soli</h3><p>Dalle misure esce una bozza con i tuoi prezzi. Tu la controlli e la mandi, senza passarci la sera.</p></div></li>
+  </ol>
+</section>
+<section class="fine">
+  <h2>Il mestiere c’è già. <em>Facciamolo trovare.</em></h2>
+  <p class="lead">Se vuoi partire dalla prima mossa, scrivimi. Se vuoi farla da solo, qui hai già tutto quello che serve.</p>
+  <a href="/report-gratuito/#richiedi">Voglio un report così</a>
+  <p class="firma">Manuel</p>
+  <small>Esempio inventato: la falegnameria, i numeri e i concorrenti non esistono. Nel tuo report i dati sono veri, con le fonti.</small>
+</section>
+</body>
+</html>

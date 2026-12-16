@@ -475,8 +475,9 @@ function tastoSotto(x,y){var el=document.elementFromPoint(x,y);el=el&&el.closest
 ['pointerup','pointercancel'].forEach(function(ev){document.addEventListener(ev,function(e){delete attivi[e.pointerId];aggiornaTocchi();});});
 })();
 </script>
-<script src="https://aicookie.vercel.app/e/futureai.js" defer></script>
-<script src="/visita.js" defer></script>
-<script src="/report-popup.js" defer></script>
+<script>
+/* dentro la pagina Giochi (riquadro) ci pensa già la pagina: cookie e visite solo quando il gioco è aperto da solo */
+if(self===top)['https://aicookie.vercel.app/e/futureai.js','/visita.js'].forEach(function(u){var s=document.createElement('script');s.src=u;s.defer=true;document.body.appendChild(s)});
+</script>
 </body>
 </html>

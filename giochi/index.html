@@ -1,705 +1,466 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<base href="/">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giochi aziendali: il tuo marchio diventa un videogioco – FUTURE AI</title>
+<meta name="description" content="Videogiochi con il tuo marchio da giocare sul sito e sui social: pubblicità che si condivide e raccoglie contatti. Prova il gioco FUTURE AI.">
+<link rel="canonical" href="https://www.futureai.it/giochi/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Giochi aziendali: il tuo marchio diventa un videogioco – FUTURE AI</title>
-<meta name="description" content="Videogiochi con il tuo marchio da giocare sul sito e sui social: pubblicità alternativa che si condivide e raccoglie contatti. Prova il gioco FUTURE AI.">
+<meta name="theme-color" content="#0A0A0B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FUTURE AI">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Giochi aziendali: il tuo marchio diventa un videogioco – FUTURE AI">
-<meta property="og:description" content="Videogiochi con il tuo marchio da giocare sul sito e sui social: pubblicità alternativa che si condivide e raccoglie contatti. Prova il gioco FUTURE AI.">
+<meta property="og:description" content="Videogiochi con il tuo marchio da giocare sul sito e sui social: pubblicità che si condivide e raccoglie contatti. Prova il gioco FUTURE AI.">
 <meta property="og:url" content="https://www.futureai.it/giochi/">
-<meta property="og:image" content="https://www.futureai.it/img/anteprima-social.jpg">
+<meta property="og:image" content="https://www.futureai.it/img/anteprima-social-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FUTURE AI – Non temere l'IA. Mettila al lavoro.">
+<meta property="og:image:alt" content="FUTURE AI, Manuel Sidoni esperto di intelligenza artificiale">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.futureai.it/"}, {"@type": "ListItem", "position": 2, "name": "Giochi aziendali", "item": "https://www.futureai.it/giochi/"}]}, {"@type": "Service", "name": "Giochi aziendali con il tuo marchio", "description": "Videogiochi con il tuo marchio da giocare sul sito e sui social: pubblicità alternativa che si condivide e raccoglie contatti. Prova il gioco FUTURE AI.", "url": "https://www.futureai.it/giochi/", "provider": {"@id": "https://www.futureai.it/#azienda"}, "areaServed": {"@type": "Country", "name": "Italia"}, "inLanguage": "it-IT"}]}</script>
-<link rel="canonical" href="https://www.futureai.it/giochi/">
-<link href="/fonts/fonts.css" rel="stylesheet">
-<link href="/stile.css" rel="stylesheet">
-<script src="/vendor/email.min.js"></script>
-<script src="/vendor/gsap.min.js"></script>
-<script src="/vendor/ScrollTrigger.min.js"></script>
+<link rel="preload" href="/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.futureai.it/"}, {"@type": "ListItem", "position": 2, "name": "Giochi aziendali", "item": "https://www.futureai.it/giochi/"}]}, {"@type": "Service", "name": "Giochi aziendali con il tuo marchio", "description": "Videogiochi con il tuo marchio da giocare sul sito e sui social: pubblicità che si condivide e raccoglie contatti. Prova il gioco FUTURE AI.", "url": "https://www.futureai.it/giochi/", "provider": {"@id": "https://www.futureai.it/#azienda"}, "areaServed": {"@type": "Country", "name": "Italia"}, "inLanguage": "it-IT"}]}</script>
+<style>
+@font-face{font-family:'Archivo';src:url('/fonts/Archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--notte:#18181B;--ar:#FF6A13;--esce:cubic-bezier(.16,1,.3,1);--g:20px;--in:calc(100vw - 2*var(--g));--bar:56px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:#0A0A0B;scroll-padding-top:var(--bar)}
+body{background:#0A0A0B;color:#fff;font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}img,video,canvas{display:block;max-width:none}
+button,input,textarea,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0}ul,ol{list-style:none;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #FF9A55;outline-offset:4px;border-radius:8px}
+@media(min-width:1000px){:root{--g:max(clamp(32px,3.2vw,56px),calc((100vw - 1540px)/2));--bar:68px}}
+
+.barra{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding-inline:var(--g);background:#0A0A0B}
+.barra img{width:40px;height:40px}.barra nav{display:flex;align-items:center;gap:14px}
+.chiedi{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;color:#18181B;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
+.vai{display:inline-flex;align-items:center;gap:16px;min-height:58px;padding:7px 8px 7px 24px;border-radius:14px;background:var(--ar);color:#170800;font-weight:700;font-size:18px;line-height:1.2;text-align:left;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .16s var(--esce),background-color .25s,box-shadow .3s}
+.vai:active{transform:scale(.98)}
+.vai span{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:#170800;color:var(--ar);position:relative}
+.vai svg{width:18px;height:18px;position:relative;transition:transform .35s var(--esce)}
+@media(hover:hover){.vai:hover{background:#FF8A3D;box-shadow:0 0 0 4px rgb(255 106 19/.28),0 14px 40px -8px rgb(255 106 19/.7)}.vai:hover svg{transform:translateX(5px)}}
+.azioni{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
+.sotto{min-height:48px;display:inline-flex;align-items:center;font-size:17px;font-weight:650;color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--ar)}
+@media(hover:hover){.sotto:hover{color:var(--ar)}}
+
+/* parole giganti: stesso carattere del logo */
+.mega{display:flex;gap:calc(var(--cap)*.2);--cap:min(calc(var(--in)/var(--una)),30svh)}
+.mega svg{height:var(--cap);width:auto;overflow:visible;flex:none}
+.mega .m1{filter:drop-shadow(0 18px 26px rgb(0 0 0/.9))}
+.mega .m2{filter:drop-shadow(0 0 34px rgb(255 100 15/.5)) drop-shadow(0 16px 22px rgb(0 0 0/.8))}
+@media(max-width:759px),(max-width:999px) and (max-aspect-ratio:1/1){.mega.pila{flex-direction:column;gap:calc(var(--cap)*.13);--cap:min(calc(var(--in)/var(--due)),15svh)}}
+.entra .mega svg{animation:nasce .8s var(--esce) both}.entra .mega .m2{animation-delay:.12s}
+@keyframes nasce{from{opacity:0;transform:translateY(30px)}}
+
+/* apertura di pagina */
+.apre{position:relative;isolation:isolate;padding:calc(var(--bar) + 18px) var(--g) clamp(56px,7vw,90px);overflow:clip}
+.brace{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(56% 62% at 82% 22%,rgb(255 96 10/.36),rgb(180 50 0/.12) 52%,transparent 76%);-webkit-mask:linear-gradient(transparent 56px,#000 46%);mask:linear-gradient(transparent 56px,#000 46%)}
+h1{font-size:clamp(34px,9.4vw,46px);font-weight:850;font-stretch:80%;line-height:1;letter-spacing:-.022em;margin:26px 0 12px;text-wrap:balance}
+.cosa{max-width:31em;margin-bottom:20px;font-size:18px;line-height:1.42;color:#D6D6DB;text-wrap:pretty}
+h2{font-size:clamp(38px,5vw,78px);font-weight:850;font-stretch:76%;line-height:.99;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:clamp(22px,1.9vw,29px);font-weight:640;font-stretch:112%;line-height:1.14;letter-spacing:-.02em}
+.lead{margin-top:16px;max-width:34em;font-size:clamp(17px,1.3vw,20px);line-height:1.45;color:#C6C6CC;text-wrap:pretty}
+.sez{position:relative;padding:clamp(76px,9vw,140px) var(--g) 0}
+.nota{font-size:15px;line-height:1.45;color:#A6A6AE}
+.ia{position:absolute;right:12px;bottom:12px;z-index:2;padding:4px 9px;border-radius:6px;background:rgb(10 8 6/.72);font-size:13px;color:#E9E6E0}
+@media(min-width:1000px),(min-width:760px) and (min-aspect-ratio:1/1){
+  h1{font-size:clamp(34px,min(3.9vw,7svh),66px);line-height:.98;margin:5svh 0 2svh}
+  .cosa{font-size:clamp(18px,1.4vw,22px);margin-bottom:3svh}
+}
+/* elenco a voci larghe */
+.voci{margin-top:clamp(32px,4vw,60px);display:grid;border-bottom:1px solid #34343A}
+.voci>div{display:grid;gap:8px;align-content:start;padding:24px 0;border-top:1px solid #34343A}
+.voci dt{font-size:clamp(25px,2.3vw,36px);font-weight:640;font-stretch:113%;line-height:1.08;letter-spacing:-.025em}
+.voci dd{font-size:18px;line-height:1.45;color:#C6C6CC;max-width:33em;text-wrap:pretty}
+.voci small{display:block;margin-top:8px;font-size:16px;line-height:1.4;color:#FF9A55}
+@media(min-width:900px){.voci{grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,110px)}.voci>div{padding:32px 0 36px}}
+/* domande */
+.faq{display:grid;gap:clamp(28px,4vw,40px)}
+.faq details{border-top:1px solid #34343A}.faq details:last-child{border-bottom:1px solid #34343A}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:14px 0;font-size:clamp(19px,1.5vw,23px);font-weight:620;font-stretch:108%;line-height:1.25;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:20px;height:20px;color:var(--ar);transition:transform .5s var(--m)}
+.faq [open] summary svg{transform:rotate(225deg)}
+.faq details p{padding:0 40px 24px 0;font-size:18px;color:#C6C6CC;max-width:38em;text-wrap:pretty}
+@media(hover:hover){.faq summary:hover{color:#FF9A55}}
+@media(min-width:1000px){.faq{grid-template-columns:4fr 8fr;gap:80px}.faq h2{font-size:clamp(38px,3.6vw,56px)}}
+/* chiusura */
+.chiude{position:relative;margin-top:clamp(76px,9vw,140px);padding:clamp(72px,9vw,140px) var(--g);display:grid;gap:26px;background:radial-gradient(70% 120% at 80% 100%,rgb(255 96 10/.42),rgb(150 45 0/.18) 50%,transparent 78%)}
+.chiude p{font-size:19px;color:#D6D6DB;margin-bottom:22px;max-width:26em;text-wrap:pretty}
+@media(min-width:900px){.chiude{grid-template-columns:7fr 5fr;align-items:end;gap:60px}}
+/* finestra da computer */
+.fin{border-radius:16px;overflow:hidden;background:#15181B;box-shadow:0 0 0 1px #3A3A41,0 40px 110px -20px rgb(255 96 10/.34)}
+.fin-b{display:flex;align-items:center;height:38px;padding:0 14px;background:var(--notte);font-size:14px;color:#B9B9C0}
+.fin-b i{width:10px;height:10px;margin-right:7px;border-radius:50%;background:#ff5f57}.fin-b i:nth-child(2){background:#febc2e}.fin-b i:nth-child(3){background:#28c840}
+.fin-b span{margin:0 auto;padding-right:51px}
+/* campi */
+.campo{display:block;width:100%;min-height:54px;padding:14px 16px;border:1.5px solid #4A4A52;border-radius:12px;background:#1C1C20;color:#fff;font-size:17px;line-height:1.35;outline:0;resize:none;transition:border-color .2s,background .2s}
+.campo:focus{border-color:var(--ar);background:#232328}.campo::placeholder{color:#A6A6AE;opacity:1}
+select.campo{appearance:none;background:#1C1C20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23C6C6CC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7l5 5 5-5'/%3E%3C/svg%3E") right 14px center/18px no-repeat;padding-right:42px}
+[aria-invalid=true]{border-color:#FF5C4D!important}
+
+/* ================= menu a strati, da destra ================= */
+:root{--m:cubic-bezier(.65,.01,.05,.99)}
+.mn-tasto{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 2px 0 10px;background:none;color:#fff;font-size:17px;font-weight:650;cursor:pointer}
+.mn-tasto svg{width:17px;height:17px;transition:transform .7s var(--m)}
+@media(hover:hover){.barra .mn-tasto:hover svg{transform:rotate(90deg)}}
+.mn{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:none;color:#fff;overflow:hidden}
+.mn::backdrop{background:none}
+.mn-velo{position:absolute;inset:0;background:rgb(0 0 0/.62);opacity:0;transition:opacity .5s}
+.mn.su .mn-velo{opacity:1}
+.mn-pan{position:absolute;inset:0 0 0 auto;width:min(100%,max(560px,46vw));display:flex;flex-direction:column;padding:0 var(--g) max(26px,env(safe-area-inset-bottom)) clamp(22px,4vw,64px);overflow:hidden;visibility:hidden;transition:visibility 0s .62s}
+.mn.su .mn-pan{visibility:visible;transition-delay:0s}
+.mn-strato{position:absolute;inset:0;transform:translateX(101%);transition:transform .6s var(--m)}
+.mn-strato.s1{background:#FF6A13}.mn-strato.s2{background:#34343A}.mn-strato.s3{background:#111113}
+.mn.su .mn-strato{transform:none}.mn.su .s2{transition-delay:.1s}.mn.su .s3{transition-delay:.2s}
+.mn:not(.su) .s1{transition-delay:.12s}.mn:not(.su) .s2{transition-delay:.06s}
+.mn-forme{position:absolute;inset:0;pointer-events:none}
+.mn-forme svg{position:absolute;right:-12%;top:50%;width:105%;max-height:100%;transform:translateY(-50%);overflow:visible}
+.mn-forme svg>*{fill:rgb(255 106 19/.2);opacity:0;transform:scale(.5) rotate(-10deg);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .3s}
+.mn-forme svg>:nth-child(2n){fill:rgb(255 154 61/.14)}
+.mn-forme .l{fill:none!important;stroke:rgb(255 106 19/.2)}.mn-forme .l:nth-child(2n){stroke:rgb(255 154 61/.13)}
+.mn-forme .on>*{opacity:1;transform:none;transition:opacity .4s,transform .65s cubic-bezier(.34,1.56,.64,1)}
+.mn-forme .on>:nth-child(2n){transition-delay:.07s}.mn-forme .on>:nth-child(3n){transition-delay:.13s}
+.mn-testa{position:relative;flex:none;display:flex;justify-content:flex-end;align-items:center;height:56px}
+@media(min-width:1000px){.mn-testa{height:68px}}
+.mn .mn-parola{display:block;height:1.4em;line-height:1.4;overflow:hidden;text-align:right}
+.mn .mn-parola b{display:block;font-weight:650;transition:transform .7s var(--m)}
+.mn.su .mn-parola b{transform:translateY(-100%)}.mn.su .mn-testa svg{transform:rotate(315deg)}
+.mn-voci{position:relative;list-style:none;margin:auto 0;padding:0}
+.mn-voci li{overflow:hidden;border-bottom:1px solid #2E2E33}
+.mn-voci a{position:relative;display:block;padding:clamp(9px,1.7dvh,18px) 0;font-size:clamp(27px,min(5.6dvh,3.5vw),54px);font-weight:640;font-stretch:116%;line-height:1.12;letter-spacing:-.025em;color:#fff;text-decoration:none;transform:translateY(140%) rotate(8deg);transform-origin:0 100%;transition:transform .3s}
+.mn.su .mn-voci a{transform:none;transition:transform .75s var(--m) calc(.28s + var(--i)*.05s)}
+.mn-voci a::before{content:'';position:absolute;inset:0 -100vw;background:#FF6A13;transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s var(--m)}
+.mn-voci span{position:relative;display:block;transition:transform .45s var(--m),color .25s}
+.mn-voci [aria-current] span{color:#FF8F45}
+@media(hover:hover){.mn-voci a:hover::before{transform:none}.mn-voci a:hover span{transform:translateX(22px);color:#170800}}
+.mn-voci a:focus-visible::before,.mn-voci a:active::before{transform:none}.mn-voci a:focus-visible span,.mn-voci a:active span{transform:translateX(22px);color:#170800}
+.mn-voci a:focus-visible{outline:0}
+.mn-sotto{position:relative;display:flex;flex-wrap:wrap;gap:0 26px;opacity:0;transform:translateY(50%);transition:opacity .2s,transform .2s}
+.mn.su .mn-sotto{opacity:1;transform:none;transition:opacity .5s .75s,transform .6s var(--m) .75s}
+.mn-sotto a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:#C6C6CC;text-underline-offset:4px}
+.mn-sotto a:hover{color:#fff}
+
+#chiudiMenu{width:auto;height:auto;min-height:44px;padding:0 2px 0 10px;border-radius:0}
+.mn-tasto svg{flex:none}
+.mn-voci li{border-color:transparent;transition:border-color .2s}
+.mn.su .mn-voci li{border-color:#2E2E33;transition:border-color .4s .6s}
+
+/* consenso, uguale in contatti e pie' di pagina */
+.presa{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.4;color:#B9B9C0;cursor:pointer}
+.presa input{flex:none;appearance:none;width:22px;height:22px;margin:0;border:1.5px solid #6A6A74;border-radius:6px;background:#18181B}
+.presa input:checked{border-color:#FF6A13;background:#FF6A13 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23170800' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7 10 17l-5-5'/%3E%3C/svg%3E") 50%/16px no-repeat}
+.presa a{color:#EDEDF0;text-underline-offset:3px}
+
+/* ================= pie' di pagina ================= */
+.pd{background:#111113;color:#fff;padding:clamp(56px,6vw,88px) var(--g) 34px;border-top:1px solid #2A2A2F}
+.pd-griglia{display:grid;gap:44px}
+.pd h3{margin:0 0 12px;font-size:17px;font-weight:700}
+.pd p{margin:0;font-size:16px;line-height:1.5;color:#B9B9C0}
+.pd ul{list-style:none;margin:0;padding:0}
+.pd li a{display:inline-flex;align-items:center;gap:11px;min-height:40px;font-size:16px;color:#B9B9C0;text-decoration:none;transition:color .2s}
+.pd li a:hover{color:#FF8F45}
+.pd li svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pd li svg.pieno{stroke:none}
+.pd-marchio a{display:inline-flex;align-items:center;gap:13px;margin-bottom:16px;color:#fff;text-decoration:none}
+.pd-marchio b{font-size:22px;font-weight:700;font-stretch:112%;letter-spacing:-.01em}
+.pd-marchio p{max-width:25em}
+.pd-campo{position:relative;display:flex;margin:14px 0 14px;border-radius:12px;overflow:hidden;background:#1E1E22;box-shadow:inset 0 0 0 1.5px #4A4A52}
+.pd-campo:focus-within{box-shadow:inset 0 0 0 2px #FF6A13}
+.pd-campo input{flex:1;min-width:0;height:52px;padding:0 16px;border:0;outline:0;background:none;color:#fff;font-size:16px}
+.pd-campo input::placeholder,.ct-campo ::placeholder{color:#A6A6AE;opacity:1}
+.pd-campo button{flex:none;padding:0 20px;background:#FF6A13;color:#170800;font-size:16px;font-weight:700}
+.pd .pd-esito{position:absolute;inset:0;display:grid;place-items:center;padding:0 12px;background:#1E1E22;color:#FF9A55;font-size:15px;font-weight:650;line-height:1.25;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.pd-esito.on{opacity:1!important}
+.pd-firma{display:flex;align-items:center;justify-content:center;gap:16px;margin:clamp(44px,5vw,72px) auto 30px;width:max-content;max-width:100%;color:#fff;text-decoration:none;font-size:15px}
+.pd-firma span{color:#A6A6AE}.pd-firma svg{width:118px;height:auto;margin-top:-13px}
+.pd-legale{border-top:1px solid #2A2A2F;padding-top:22px;display:grid;gap:8px}
+.pd-legale p{font-size:14px;color:#9A9AA3;max-width:86em}.pd-legale a{color:#C6C6CC;text-underline-offset:3px}
+@media(min-width:700px){.pd-griglia{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.pd-griglia{grid-template-columns:1.25fr .8fr .9fr 1.25fr;gap:56px}}
+
+/* tubi di luce: in fusione, cosi' le scritte bianche restano bianche */
+.tubi-l{position:fixed;inset:0;z-index:25;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;display:none}
+.gio-g{display:grid;gap:30px}
+.gio-f{align-self:start;position:relative;aspect-ratio:16/9;background:#0B0F1E}
+.gio-f button{display:block;width:100%;height:100%;position:relative}.gio-f img{width:100%;height:100%;object-fit:contain}
+.gio-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:clamp(76px,7vw,112px);aspect-ratio:1;margin:0;transform:translate(-50%,-50%);border-radius:50%;background:var(--ar);color:#170800;transition:transform .4s var(--esce);box-shadow:0 0 0 12px rgb(255 106 19/.28)}
+.play svg{width:38%;margin-left:8%}
+@media(hover:hover){.gio-f button:hover .play{transform:translate(-50%,-50%) scale(1.14)}}
+.gio-n{margin-top:16px}.solo-pc{display:none}
+@media(min-width:1000px),(min-width:760px) and (min-aspect-ratio:1/1){.gio-g{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(34px,4vw,70px)}.gio-f{margin-top:5svh}.gio-n{text-align:right}}
+@media(hover:hover) and (pointer:fine){.solo-pc{display:inline}}
+
+.liv{position:relative;height:560svh;background:#0A0F22}
+.liv-st{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden}
+.liv-t{position:absolute;inset:0 auto 0 0;height:100%;display:flex;will-change:transform}
+.liv-t img{height:100%;width:auto;aspect-ratio:1600/900;flex:none;object-fit:cover}
+.liv-t img+img{margin-left:-24vh;-webkit-mask:linear-gradient(90deg,transparent,#000 24vh);mask:linear-gradient(90deg,transparent,#000 24vh)}
+.cartello{position:absolute;left:60%;bottom:12%;padding:clamp(18px,3vh,30px) clamp(24px,4vh,44px);border-radius:14px;background:var(--ar);color:#170800;box-shadow:0 0 70px 10px rgb(255 106 19/.75),inset 0 0 0 4px #FFD9BD}
+.cartello::before,.cartello::after{content:'';position:absolute;top:100%;width:12px;height:14vh;background:#2A1508;left:16%}.cartello::after{left:auto;right:16%}
+.cartello b{font-size:clamp(26px,5.2vh,54px);font-weight:850;font-stretch:78%;line-height:1;white-space:nowrap}
+#lvNeve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.liv-st::after{content:'';position:absolute;inset:0;background:linear-gradient(rgb(6 8 18/.92),rgb(6 8 18/.76) 46%,transparent 76%);pointer-events:none}
+.lui{--lh:min(30svh,250px);position:absolute;z-index:3;left:20%;bottom:5.5%;height:var(--lh);width:calc(var(--lh)*182/190);background:url(/img/giochi/corre.webp) 0 0/300% 100% no-repeat;filter:drop-shadow(0 8px 8px #0009)}
+.lui.fermo{width:calc(var(--lh)*126/190);background:url(/img/giochi/cammina.webp) 0 0/500% 100% no-repeat}
+.liv-d{position:absolute;z-index:4;inset:calc(var(--bar) + 22px) var(--g) auto}
+.liv-n{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 22px}
+.liv-n p{font-size:clamp(104px,min(19vw,33svh),320px);font-weight:850;font-stretch:72%;line-height:.8;letter-spacing:-.035em;color:var(--ar);font-variant-numeric:tabular-nums;text-shadow:0 0 60px rgb(255 106 19/.6)}
+.liv-n>span{padding-top:12px;font-size:clamp(21px,2.1vw,34px);font-weight:640;font-stretch:112%;line-height:1.1}
+.liv-n b{font-variant-numeric:tabular-nums}
+.liv-f{position:relative;margin-top:clamp(16px,3svh,30px)}
+.liv-f>div{position:absolute;left:0;right:0;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .3s,visibility .3s,transform .5s var(--esce)}
+.liv-f .on{opacity:1;visibility:visible;transform:none}
+.liv-f h2{font-size:clamp(32px,min(4vw,7svh),62px)}.liv-f p{margin-top:12px;max-width:30em;font-size:clamp(18px,1.4vw,22px);line-height:1.4;color:#EDEDF2;text-wrap:pretty}
+@media(max-width:759px){.lui{left:8%;--lh:27svh}}
+.calmo-p .liv{height:auto}
+
+.usi{margin-top:clamp(76px,9vw,140px);padding:clamp(60px,7vw,110px) var(--g);background:radial-gradient(80% 130% at 0 0,#FF9540,transparent 60%),#FF6A13;color:#170800;display:grid;gap:30px}
+.usi li{padding:15px 0;border-top:2px solid rgb(23 8 0/.25);font-size:clamp(24px,2.8vw,44px);font-weight:640;font-stretch:112%;line-height:1.1;letter-spacing:-.025em}
+@media(min-width:900px){.usi{grid-template-columns:5fr 7fr;gap:70px}.usi h2{position:sticky;top:110px;align-self:start}}
+
+
+.passi{position:relative;display:grid;margin-top:clamp(36px,4vw,64px);gap:34px;padding-left:34px}
+.filo{position:absolute;left:5px;top:8px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--ar) 0 0) 0 0/100% calc(var(--k,0)*100%) no-repeat,#2E2E33}
+.passi li{position:relative}
+.passi li::before{content:'';position:absolute;left:-36px;top:5px;width:17px;height:17px;border-radius:50%;background:#0A0A0B;border:3px solid #4A4A52;transition:background .3s,border-color .3s,box-shadow .3s}
+.passi .su::before{border-color:var(--ar);background:var(--ar);box-shadow:0 0 24px 4px rgb(255 106 19/.6)}
+.passi p{margin-top:8px;font-size:18px;line-height:1.42;color:#C6C6CC;max-width:26em;text-wrap:pretty}
+@media(min-width:900px){.passi{grid-template-columns:repeat(4,1fr);gap:40px;padding:52px 0 0}.filo{left:0;right:0;top:7px;bottom:auto;width:auto;height:3px;background:linear-gradient(var(--ar) 0 0) 0 0/calc(var(--k,0)*100%) 100% no-repeat,#2E2E33}.passi li::before{left:0;top:-52px}}
+
+.calmo-p .muta,.calmo-p .alta{height:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* riquadro dei cookie (lo crea AICOOKIE): nei colori del sito */
+body .fai-ck{background:#18181B;color:#fff;border-radius:16px;font-family:'Archivo',system-ui,sans-serif;box-shadow:0 0 0 1px #3A3A41,0 24px 60px -14px #000}
+body .fai-ck::before{background:#FF6A13}
+/* stesso peso ai due pulsanti: accettare e rifiutare devono essere ugualmente facili */
+body .fai-ck .fai-ck__btn,body .fai-ck .fai-ck__btn--no{border:1px solid #6A6A73;background:#2A2A30;border-radius:12px;font:700 16px/1 'Archivo',system-ui,sans-serif}body .fai-ck .fai-ck__btn span,body .fai-ck .fai-ck__btn--no span{color:#fff}
+@media(hover:hover){body .fai-ck .fai-ck__btn:hover{background:#FF6A13;border-color:#FF6A13}body .fai-ck .fai-ck__btn:hover span{color:#170800}}
+body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset:3px}
+@media(min-width:760px){body .fai-ck{left:auto;right:1.5rem}}
+@media(max-width:759px){body .fai-ck{padding:.9rem 1rem 1rem;left:.6rem;right:.6rem;bottom:.6rem}body .fai-ck .fai-ck__testo{font-size:.82rem;line-height:1.4}body .fai-ck .fai-ck__az{margin-top:.7rem;flex-wrap:nowrap}}
+@media(min-width:760px){body .fai-ck{left:1.5rem;right:auto}}
+</style>
 </head>
 <body>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="grid-bg"></div>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
-
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo"></a>
-  <div class="nav-destra">
-    <a href="/report-gratuito/" class="nav-report"><i aria-hidden="true"></i>Report gratuito</a>
-    <a href="/contatti/" class="nav-cta">Richiedi Preventivo</a>
-    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuSchermo">
-      <span class="menu-btn-testo"><span>Menu</span><span>Chiudi</span></span>
-      <span class="menu-btn-icona" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
-  </div>
-</nav>
-
-<!-- MENU A TUTTO SCHERMO -->
-<div class="menu-schermo" id="menuSchermo" data-nav="closed" aria-hidden="true">
-  <div class="menu-velo" id="menuVelo"></div>
-  <nav class="menu-pannello" aria-label="Menu principale">
-    <div class="menu-fondo" aria-hidden="true">
-      <span class="menu-strato prima"></span>
-      <span class="menu-strato seconda"></span>
-      <span class="menu-strato terza"></span>
-      <div class="menu-forme"><svg class="forma forma-1" viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle class="forma-el" cx="80" cy="120" r="42" fill="rgba(123,92,245,0.20)"/><circle class="forma-el" cx="300" cy="80" r="62" fill="rgba(0,212,255,0.14)"/><circle class="forma-el" cx="200" cy="300" r="84" fill="rgba(255,110,199,0.11)"/><circle class="forma-el" cx="350" cy="285" r="30" fill="rgba(123,92,245,0.18)"/></svg><svg class="forma forma-2" viewBox="0 0 400 400" fill="none" aria-hidden="true"><path class="forma-el" d="M0 200 Q100 100 200 200 T400 200" stroke="rgba(123,92,245,0.22)" stroke-width="62" fill="none"/><path class="forma-el" d="M0 285 Q100 185 200 285 T400 285" stroke="rgba(0,212,255,0.16)" stroke-width="42" fill="none"/></svg><svg class="forma forma-3" viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle class="forma-el" cx="55" cy="60" r="8" fill="rgba(123,92,245,0.30)"/><circle class="forma-el" cx="155" cy="60" r="8" fill="rgba(0,212,255,0.28)"/><circle class="forma-el" cx="255" cy="60" r="8" fill="rgba(255,110,199,0.26)"/><circle class="forma-el" cx="355" cy="60" r="8" fill="rgba(123,92,245,0.24)"/><circle class="forma-el" cx="55" cy="160" r="12" fill="rgba(123,92,245,0.30)"/><circle class="forma-el" cx="155" cy="160" r="12" fill="rgba(0,212,255,0.28)"/><circle class="forma-el" cx="255" cy="160" r="12" fill="rgba(255,110,199,0.26)"/><circle class="forma-el" cx="355" cy="160" r="12" fill="rgba(123,92,245,0.24)"/><circle class="forma-el" cx="55" cy="260" r="10" fill="rgba(123,92,245,0.30)"/><circle class="forma-el" cx="155" cy="260" r="10" fill="rgba(0,212,255,0.28)"/><circle class="forma-el" cx="255" cy="260" r="10" fill="rgba(255,110,199,0.26)"/><circle class="forma-el" cx="355" cy="260" r="10" fill="rgba(123,92,245,0.24)"/><circle class="forma-el" cx="55" cy="350" r="6" fill="rgba(123,92,245,0.30)"/><circle class="forma-el" cx="155" cy="350" r="6" fill="rgba(0,212,255,0.28)"/><circle class="forma-el" cx="255" cy="350" r="6" fill="rgba(255,110,199,0.26)"/><circle class="forma-el" cx="355" cy="350" r="6" fill="rgba(123,92,245,0.24)"/></svg><svg class="forma forma-4" viewBox="0 0 400 400" fill="none" aria-hidden="true"><line class="forma-el" x1="0" y1="100" x2="300" y2="400" stroke="rgba(123,92,245,0.18)" stroke-width="32"/><line class="forma-el" x1="100" y1="0" x2="400" y2="300" stroke="rgba(0,212,255,0.14)" stroke-width="26"/><line class="forma-el" x1="200" y1="0" x2="400" y2="200" stroke="rgba(255,110,199,0.12)" stroke-width="20"/></svg></div>
-    </div>
-    <div class="menu-dentro">
-      <ul class="menu-voci">
-      <li class="menu-voce" data-forma="1"><a href="/" class="menu-link"><span class="menu-link-testo">Home</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="1"><a href="/#menu" class="menu-link"><span class="menu-link-testo">Il robot dei servizi</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="2"><a href="/siti-web/" class="menu-link"><span class="menu-link-testo">Siti Web</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="2"><a href="/app/" class="menu-link"><span class="menu-link-testo">App su misura</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="4"><a href="/intelligenza-artificiale/" class="menu-link"><span class="menu-link-testo">Mondo AI</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="3"><a href="/giochi/" class="menu-link"><span class="menu-link-testo">Giochi aziendali</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="3"><a href="/lavori/" class="menu-link"><span class="menu-link-testo">I nostri lavori</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="4"><a href="/report-gratuito/" class="menu-link"><span class="menu-link-testo">Report gratuito</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      <li class="menu-voce" data-forma="4"><a href="/contatti/" class="menu-link"><span class="menu-link-testo">Contatti</span></a><span class="menu-riga" aria-hidden="true"></span></li>
-      </ul>
-      <div class="menu-piede" data-menu-fade>
-        <a href="mailto:info@futureai.it">info@futureai.it</a>
-        <a href="https://wa.me/393272727775?text=Ciao%20Manuel%2C%20ho%20visto%20il%20sito%20di%20FUTURE%20AI%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener">WhatsApp · 327 272 7775</a>
-        <span>Siti, app e giochi creati con l'IA</span>
-      </div>
-    </div>
-  </nav>
-</div>
-
+<header class="barra"><a class="casa" href="/" aria-label="FUTURE AI, torna alla home"><img src="/img/logo-intro.webp" alt="" width="40" height="40"></a><nav aria-label="Principale"><a class="chiedi" href="/report-gratuito/">Report gratuito</a><button class="mn-tasto" id="apriMenu" aria-haspopup="dialog"><span class="mn-parola">Menu</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="1.8"/></svg></button></nav></header>
 <main>
-<!-- ===== GIOCHI AZIENDALI: il gioco FUTURE AI giocabile dentro la pagina =====
-     Sfondo "sala giochi anni '80": sole a strisce, griglia al neon che scorre,
-     stelle. Il gioco (/gioco/) si carica nell'iframe solo quando si preme
-     «Gioca»: prima c'e' un'immagine d'anteprima leggera. Su telefono si apre a
-     schermo intero, in verticale, dove i comandi touch funzionano meglio. -->
-<style>
-.gm{position:relative;overflow:hidden;isolation:isolate;background:#0b0418;padding:clamp(5rem,10vw,8.5rem) 0 clamp(4rem,8vw,7rem);color:#fff}
-.gm-cielo{position:absolute;inset:0;z-index:-3;background:
-  radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fff 50%,transparent 51%),
-  radial-gradient(1.5px 1.5px at 44% 22%,#ffd6f5 50%,transparent 51%),radial-gradient(1px 1px at 63% 12%,#fff 50%,transparent 51%),
-  radial-gradient(1.5px 1.5px at 78% 26%,#c9f7ff 50%,transparent 51%),radial-gradient(1px 1px at 90% 9%,#fff 50%,transparent 51%),
-  radial-gradient(1px 1px at 6% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 95% 44%,#fff 50%,transparent 51%),
-  linear-gradient(180deg,#0b0418 0%,#1a0833 38%,#3a0d4f 58%,#12051f 100%)}
-/* il sole sta dietro il cabinato, non dietro il titolo: sul giallo-rosa il gradiente del titolo non si leggeva */
-.gm-sole{position:absolute;z-index:-2;left:50%;top:22%;width:min(62vw,620px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
-  background:linear-gradient(180deg,#ffe36e 0%,#ff9a3c 35%,#ff4fd8 70%,#9b3cff 100%);opacity:.55;filter:blur(.5px);
-  -webkit-mask:linear-gradient(180deg,#000 0 45%,transparent 45% 49%,#000 49% 58%,transparent 58% 61%,#000 61% 69%,transparent 69% 71.5%,#000 71.5% 79%,transparent 79% 81%,#000 81% 88%,transparent 88%);
-          mask:linear-gradient(180deg,#000 0 45%,transparent 45% 49%,#000 49% 58%,transparent 58% 61%,#000 61% 69%,transparent 69% 71.5%,#000 71.5% 79%,transparent 79% 81%,#000 81% 88%,transparent 88%);
-  box-shadow:0 0 120px 40px rgba(255,79,216,.25)}
-.gm-pavimento{position:absolute;z-index:-1;left:-50%;right:-50%;bottom:0;height:52%;
-  background-image:linear-gradient(rgba(255,79,216,.75) 2px,transparent 2px),linear-gradient(90deg,rgba(77,217,224,.6) 2px,transparent 2px);
-  background-size:64px 64px;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;
-  -webkit-mask:linear-gradient(0deg,#000 20%,transparent 95%);mask:linear-gradient(0deg,#000 20%,transparent 95%);
-  animation:gmCorsa 1.6s linear infinite}
-@keyframes gmCorsa{to{background-position:0 64px,0 0}}
-.gm::before{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(10,14,26,0),#0A0E1A)}
-.gm::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 4px)}
-.gm-in{max-width:1180px;margin:0 auto;padding:0 clamp(1.25rem,3vw,2rem)}
-.gm-testa{text-align:center;max-width:52rem;margin:0 auto}
-.gm-tag{display:inline-flex;gap:.6rem;align-items:center;font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:#ffd23f}
-.gm-tag i{width:8px;height:8px;background:#ffd23f;box-shadow:0 0 12px #ffd23f;animation:gmLamp 1s steps(2) infinite}
-@keyframes gmLamp{50%{opacity:.2}}
-.gm-tit{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.98;font-size:clamp(2.5rem,6.2vw,5.4rem);margin:1rem 0 0;
-  text-shadow:0 0 18px rgba(255,79,216,.55),0 0 42px rgba(108,99,255,.45)}
-.gm-tit span{display:block;background:linear-gradient(90deg,#ffd23f,#ff4fd8 50%,#4DD9E0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
-  filter:drop-shadow(0 0 18px rgba(255,79,216,.45))}
-.gm-sub{color:rgba(255,255,255,.82);font-size:clamp(1rem,1.35vw,1.15rem);line-height:1.7;margin:1.4rem auto 0;max-width:44rem}
-/* il cabinato */
-.gm-cab{position:relative;max-width:980px;margin:clamp(2.5rem,5vw,3.5rem) auto 0;padding:14px;border-radius:26px;
-  background:linear-gradient(135deg,#ff4fd8,#6C63FF 45%,#4DD9E0);box-shadow:0 0 0 1px rgba(255,255,255,.15),0 40px 120px -30px rgba(255,79,216,.6),0 0 80px -10px rgba(77,217,224,.45)}
-.gm-cab-in{border-radius:16px;background:#07030f;overflow:hidden}
-.gm-insegna{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.1rem;background:linear-gradient(90deg,#1a0833,#0b0418);
-  font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
-.gm-insegna b{color:#ffd23f;text-shadow:0 0 10px rgba(255,210,63,.7)}
-.gm-insegna em{font-style:normal;color:#4DD9E0}
-.gm-schermo{position:relative;aspect-ratio:16/9;background:#000}
-.gm-schermo img,.gm-schermo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
-.gm-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;cursor:pointer;border:0;padding:0;
-  background:radial-gradient(ellipse at center,rgba(7,3,15,.25),rgba(7,3,15,.72));color:#fff;font:inherit}
-.gm-play-btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.8rem;border-radius:14px;font:800 clamp(1rem,2vw,1.35rem) 'Manrope',sans-serif;letter-spacing:.02em;
-  background:linear-gradient(90deg,#ff4fd8,#6C63FF);box-shadow:0 6px 0 #3b1a7a,0 0 40px rgba(255,79,216,.6);transition:transform .15s}
-.gm-play:hover .gm-play-btn{transform:translateY(-2px) scale(1.03)}
-.gm-play small{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.25em;color:#ffd23f;animation:gmLamp 1.1s steps(2) infinite}
-.gm-ia{position:absolute;right:.7rem;bottom:.7rem;z-index:2;padding:.25rem .6rem;border-radius:100px;background:rgba(8,11,20,.75);border:1px solid rgba(255,255,255,.14);
-  color:#C3CAD8;font-size:.62rem;letter-spacing:.05em;pointer-events:none}
-.gm-pannello{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem 1.1rem;background:linear-gradient(180deg,#140726,#0b0418)}
-.gm-leva{display:flex;align-items:center;gap:.9rem;font-family:'Space Mono',monospace;font-size:.72rem;color:#b9b3d6;letter-spacing:.05em}
-.gm-leva i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8fe8,#ff4fd8 60%,#8a1f79);box-shadow:0 3px 0 #4a0f40}
-.gm-leva i+i{background:radial-gradient(circle at 35% 35%,#9ff6ff,#4DD9E0 60%,#1d6b73);box-shadow:0 3px 0 #0d3a3f}
-.gm-azioni{display:flex;gap:.6rem;flex-wrap:wrap}
-.gm-btn2{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1rem;border-radius:10px;border:1px solid rgba(77,217,224,.55);background:rgba(77,217,224,.08);
-  color:#fff;font:600 .85rem 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
-.gm-btn2:hover{background:rgba(77,217,224,.2)}
-/* i perche' */
-.gm-griglia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:clamp(2.5rem,5vw,3.5rem)}
-.gm-card{position:relative;padding:1.4rem 1.3rem 1.5rem;border-radius:18px;background:rgba(13,6,28,.72);border:1px solid rgba(255,255,255,.1);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .25s,border-color .25s}
-.gm-card:hover{transform:translateY(-4px);border-color:rgba(255,79,216,.5)}
-.gm-card .ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;
-  background:linear-gradient(135deg,rgba(255,79,216,.3),rgba(108,99,255,.3));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.gm-card h3{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:1.12rem;line-height:1.2;margin:1rem 0 0;color:#fff}
-.gm-card p{color:rgba(255,255,255,.72);font-size:.92rem;line-height:1.6;margin:.55rem 0 0}
-.gm-idee{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:2.2rem auto 0;padding:0;list-style:none;max-width:52rem}
-.gm-idee li{padding:.45rem .9rem;border-radius:100px;font-size:.84rem;color:#fff;background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.45)}
-.gm-fine{text-align:center;margin-top:2.4rem}
-.gm-fine p{color:rgba(255,255,255,.6);font-size:.8rem;margin:1rem auto 0;max-width:40rem;line-height:1.5}
-@media (max-width:980px){.gm-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.gm-sole{top:15%;width:92vw}.gm-insegna{white-space:nowrap}.gm-insegna em{display:none}.gm-card{padding:1.1rem 1.1rem 1.2rem}.gm-card h3{margin-top:.7rem}.gm-griglia{grid-template-columns:1fr}.gm-cab{padding:8px;border-radius:18px}.gm-insegna{font-size:.62rem}.gm-leva span{display:none}}
-@media (prefers-reduced-motion:reduce){.gm-pavimento,.gm-tag i,.gm-play small{animation:none}}
-/* ===== il cabinato arcade FUTURE AI ===== */
-.gm{padding-top:clamp(6.5rem,11vw,8.5rem)}
-.gm-torna{display:flex;width:max-content;margin:0 auto 1.4rem;color:#fff;border-color:rgba(255,255,255,.28);background:rgba(11,4,24,.5)}
-.gm-sub b{color:#ffd23f;font-weight:700}
-.cab{position:relative;width:min(760px,100%);margin:clamp(2.5rem,5vw,3.5rem) auto 0;padding:0 clamp(10px,2.4vw,22px);
-  --lato:#1b0b33;--neon1:#ff4fd8;--neon2:#4DD9E0}
-/* i fianchi del mobile, con le strisce al neon */
-.cab::before,.cab::after{content:"";position:absolute;top:44px;bottom:0;width:clamp(10px,2.4vw,22px);border-radius:10px 10px 4px 4px;
-  background:linear-gradient(180deg,var(--neon1),#6C63FF 50%,var(--neon2));box-shadow:0 0 24px rgba(255,79,216,.55)}
-.cab::before{left:0}.cab::after{right:0}
-.cab-marquee{position:relative;margin:0 calc(-1 * clamp(10px,2.4vw,22px));padding:.9rem 1rem 1rem;border-radius:18px 18px 6px 6px;text-align:center;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 0%,#3a1466,#12061f 75%);border:2px solid rgba(255,255,255,.18);
-  box-shadow:0 0 0 3px #0b0418,0 0 50px -6px rgba(255,79,216,.7),inset 0 -12px 30px -12px rgba(255,79,216,.6)}
-.cab-marquee::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);transform:translateX(-120%);animation:cabRiflesso 5s ease-in-out infinite}
-@keyframes cabRiflesso{55%,100%{transform:translateX(120%)}}
-.cab-logo{display:block;font:800 clamp(2rem,6.5vw,3.6rem)/1 'Bricolage Grotesque','Manrope',sans-serif;letter-spacing:.04em;color:#fff;
-  text-shadow:0 0 6px #fff,0 0 18px var(--neon1),0 0 42px var(--neon1);animation:cabNeon 6s infinite}
-.cab-logo i{font-style:normal;margin-left:.18em;color:var(--neon2);text-shadow:0 0 6px #fff,0 0 18px var(--neon2),0 0 42px var(--neon2)}
-@keyframes cabNeon{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
-.cab-sotto{display:block;margin-top:.45rem;font:700 .7rem 'Space Mono',monospace;letter-spacing:.35em;color:#ffd23f;text-shadow:0 0 8px rgba(255,210,63,.7)}
-.cab-cornice{position:relative;padding:clamp(12px,2.6vw,26px);background:linear-gradient(180deg,#140726,#0b0418);border-left:1px solid rgba(255,255,255,.06);border-right:1px solid rgba(255,255,255,.06);
-  box-shadow:inset 0 10px 30px rgba(0,0,0,.6)}
-.cab-crt{border-radius:clamp(10px,2vw,18px);overflow:hidden;box-shadow:0 0 0 3px #05020b,0 0 0 5px rgba(255,255,255,.08),0 0 40px rgba(77,217,224,.35)}
-/* il vetro del tubo: righe, bagliore, vignetta */
-.cab-crt::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.08),transparent 60%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
-.cab-crt.gioca::after{opacity:.35}
-/* in attesa l'anteprima scorre piano, come la demo dei cabinati */
-.cab-crt img{animation:cabDemo 14s ease-in-out infinite alternate;transform-origin:30% 60%}
-@keyframes cabDemo{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.14) translateX(-4%)}}
-.gm-play{background:radial-gradient(ellipse at center,rgba(7,3,15,.1),rgba(7,3,15,.6))}
-.cab-attesa{display:flex;flex-direction:column;align-items:center;gap:.6rem}
-.cab-attesa b{font:700 clamp(1.1rem,3.2vw,2rem) 'Space Mono',monospace;letter-spacing:.2em;color:#ffd23f;text-shadow:0 0 12px rgba(255,210,63,.9),0 3px 0 #7a4b00;animation:gmLamp 1.1s steps(2) infinite}
-.cab-attesa small{font:600 .72rem 'Space Mono',monospace;letter-spacing:.2em;color:#fff;text-transform:uppercase}
-/* la pulsantiera, inclinata verso chi gioca */
-.cab-base{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem clamp(1rem,4vw,2rem) 1.2rem;margin-top:-2px;
-  background:linear-gradient(180deg,#12061f,#0b0418);border-radius:0 0 10px 10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
-.cab-moneta{display:inline-flex;align-items:center;gap:.6rem;font:700 .68rem 'Space Mono',monospace;letter-spacing:.2em;color:#ff4fd8;text-shadow:0 0 8px rgba(255,79,216,.8)}
-.cab-moneta i{width:10px;height:26px;border-radius:3px;background:#05020b;box-shadow:0 0 0 2px #ff4fd8,0 0 12px rgba(255,79,216,.8)}
-@media(max-width:600px){.cab-moneta{font-size:.6rem;letter-spacing:.12em}}
-@media(prefers-reduced-motion:reduce){.cab-marquee::after,.cab-logo,.cab-crt img,.cab-attesa b{animation:none}}
-/* in fondo niente stacco: la chiusura resta nella sala giochi */
-html .pg-cta{background:#0A0E1A;position:relative}
-html .pg-cta h2{color:#fff}html .pg-cta h2 em{color:#ff8fe8}html .pg-cta p{color:rgba(255,255,255,.75)}
-html .pg-cta .btn-secondary,html .pg-cta a:not(.btn-primary){color:#fff;border-color:rgba(255,255,255,.3);background:transparent}
-.cab-attesa{padding:1rem 1.6rem;border-radius:14px;background:rgba(7,3,15,.72);box-shadow:0 0 0 1px rgba(255,210,63,.35),0 0 30px rgba(255,210,63,.25)}
-.cab-attesa b{animation-name:cabLampo}
-@keyframes cabLampo{50%{opacity:.35}}
-/* schermo piu' grande, niente comandi finti: si gioca con la tastiera */
-.cab{width:min(1040px,100%)}
-.cab-cornice{padding:clamp(8px,1.6vw,16px)}
-.cab-legenda{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.6rem;padding:.9rem 1rem 1rem;margin:0 calc(-1 * clamp(10px,2.4vw,22px));
-  background:linear-gradient(180deg,#2a1150,#140726);border-radius:6px 6px 0 0;font:600 .86rem 'DM Sans',sans-serif;color:#d9d3f2}
-.cab-legenda span{display:inline-flex;align-items:center;gap:.35rem}
-.cab-legenda kbd{display:inline-grid;place-items:center;min-width:2rem;height:2rem;padding:0 .45rem;border-radius:7px;font:700 .82rem 'Space Mono',monospace;color:#1a0b33;
-  background:linear-gradient(180deg,#fff,#d8d2ee);box-shadow:0 3px 0 #7d6fb0,0 0 0 1px rgba(255,255,255,.4) inset}
-.cab-legenda kbd.lungo{padding:0 .8rem}
-.cab-base{border-radius:0 0 10px 10px}
-@media(max-width:600px){.cab-legenda{font-size:.78rem}}
-</style>
+<section class="apre gio-a" id="inizio">
+  <div class="brace" aria-hidden="true"></div>
+  <div class="mega pila" aria-hidden="true" style="--una:7.095;--due:4.177"><svg class="m1" viewBox="3.64 0 271.82 100"><defs><linearGradient id="gm0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#8E8E97"/></linearGradient></defs><path fill="url(#gm0)" d="M25.06 100.91Q3.64 100.91 3.64 70.23V27.1Q3.64 -0.91 28.18 -0.91Q38.3 -0.91 43.69 3.15Q49.09 7.22 51.14 15Q53.18 22.78 53.18 33.98H33.64V25.11Q33.64 21.88 32.76 19.69Q31.88 17.5 29.09 17.5Q25.62 17.5 24.52 19.83Q23.41 22.16 23.41 24.94V73.41Q23.41 77.44 24.46 79.97Q25.51 82.5 28.58 82.5Q31.76 82.5 32.81 79.97Q33.86 77.44 33.86 73.3V59.03H28.52V41.76H52.95V100H44.94L41.53 91.59Q36.31 100.91 25.06 100.91ZM59.94 100V0H79.26V100ZM111.08 100.91Q99.09 100.91 92.76 93.66Q86.42 86.42 86.42 72.73V25.23Q86.42 12.39 92.7 5.74Q98.98 -0.91 111.08 -0.91Q123.18 -0.91 129.46 5.74Q135.74 12.39 135.74 25.23V72.73Q135.74 86.42 129.4 93.66Q123.07 100.91 111.08 100.91ZM111.25 82.5Q115.8 82.5 115.8 73.69V24.89Q115.8 17.5 111.36 17.5Q106.36 17.5 106.36 25.06V73.81Q106.36 78.47 107.5 80.48Q108.64 82.5 111.25 82.5ZM167.1 100.91Q156.25 100.91 149.63 94.15Q143.01 87.39 143.01 75.23V29.09Q143.01 14.55 148.78 6.82Q154.55 -0.91 167.56 -0.91Q174.66 -0.91 180.2 1.7Q185.74 4.32 188.92 9.52Q192.1 14.72 192.1 22.61V39.89H172.22V25.11Q172.22 20.62 171.08 19.06Q169.94 17.5 167.56 17.5Q164.77 17.5 163.81 19.52Q162.84 21.53 162.84 24.89V74.94Q162.84 79.09 164.06 80.8Q165.28 82.5 167.56 82.5Q170.11 82.5 171.16 80.4Q172.22 78.3 172.22 74.94V56.93H192.33V75.85Q192.33 89.03 185.68 94.97Q179.03 100.91 167.1 100.91ZM198.98 100V0H218.86V35.74H228.3V0H248.18V100H228.3V54.66H218.86V100ZM256.14 100V0H275.45V100Z"/></svg><svg class="m2" viewBox="1.70 0 417.67 100"><defs><linearGradient id="gm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A3D"/><stop offset=".45" stop-color="#FF6A13"/><stop offset="1" stop-color="#B93A00"/></linearGradient></defs><path fill="url(#gm1)" d="M1.7 100 11.36 0H45.28L54.77 100H35.85L34.43 83.86H22.39L21.14 100ZM23.81 67.9H32.9L28.52 17.05H27.61ZM58.3 100V81.82L81.19 18.41H60.51V0H102.27V17.5L78.98 81.59H101.31V100ZM107.73 100V0H127.05V100ZM135 100V0H175V19.32H155.34V38.81H174.2V57.61H155.34V80.51H176.31V100ZM182.9 100V0H203.47L212.67 47.9V0H231.99V100H212.44L202.44 50V100ZM240.85 100V0H268.35Q279.15 0 284.6 5.99Q290.06 11.99 290.06 23.52V70.34Q290.06 84.55 285.09 92.27Q280.11 100 267.67 100ZM260.97 82.33H264.43Q269.94 82.33 269.94 76.99V25.4Q269.94 20.4 268.61 18.95Q267.27 17.5 263.18 17.5H260.97ZM295.51 100 305.17 0H339.09L348.58 100H329.66L328.24 83.86H316.19L314.94 100ZM317.61 67.9H326.7L322.33 17.05H321.42ZM354.72 100V0H374.72V82.95H395.28V100ZM400.06 100V0H419.38V100Z"/></svg></div>
+  <div class="gio-g"><div><h1>Il tuo marchio diventa un videogioco.</h1><p class="cosa">Un annuncio si salta in tre secondi. Con un gioco la gente ci resta dei minuti, sfida gli amici e si ricorda chi sei.</p><div class="azioni"><button class="vai" type="button" data-gioca>Gioca adesso<span aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></button><a class="sotto" href="#clusone">2.400 ingressi in 48 ore</a></div></div>
+  <div class="fin gio-f" id="gioFin"><button type="button" data-gioca aria-label="Avvia il gioco di FUTURE AI"><img src="/img/anteprima.webp" width="1280" height="720" alt="Il gioco di FUTURE AI: un ragazzo spara ai computer impazziti in una città al neon"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></span></button></div></div>
+  <p class="nota gio-n"><span class="solo-pc">Frecce per muoverti, spazio per saltare, X per sparare.</span> Grafica generata con IA.</p>
+</section>
 
-<section class="gm" id="giochi" aria-labelledby="gmTit">
-  <div class="gm-cielo" aria-hidden="true"></div>
-  <div class="gm-sole" aria-hidden="true"></div>
-  <div class="gm-pavimento" aria-hidden="true"></div>
-  <div class="gm-in">
-    <div class="gm-testa">
-      <a class="pg-torna gm-torna" href="/#menu"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Torna dal robot</a>
-      <div class="gm-tag"><i></i> Giochi aziendali · giocare è la pubblicità</div>
-      <h1 class="gm-tit" id="gmTit">Il tuo marchio<span>diventa un videogioco.</span></h1>
-      <p class="gm-sub">Un annuncio si salta in tre secondi. Un gioco si gioca per minuti, si sfida gli amici e si condivide. Creiamo videogiochi con il tuo marchio, i tuoi prodotti e le tue promozioni: si giocano dal sito e dai social, senza app da scaricare, e ti portano contatti di persone davvero interessate. <b>Prova qui sotto il gioco FUTURE AI</b>: è un livello vero, da 3-4 minuti.</p>
-    </div>
-
-    <div class="cab" id="gmCab">
-      <div class="cab-marquee" aria-hidden="true">
-        <span class="cab-logo">FUTURE<i>AI</i></span>
-        <span class="cab-sotto">ARCADE · LIVELLO 1</span>
-      </div>
-      <div class="cab-cornice">
-        <div class="gm-schermo cab-crt" id="gmSchermo">
-          <img src="gioco/img/anteprima.webp" alt="Il gioco FUTURE AI: il personaggio spara ai computer impazziti in una città al neon" width="1280" height="720" loading="lazy" decoding="async">
-          <button class="gm-play" id="gmPlay" type="button" aria-label="Gioca al gioco FUTURE AI">
-            <span class="cab-attesa"><b id="cabInvito">CLICCA PER GIOCARE</b><small id="cabSotto">si gioca con la tastiera · 3-4 minuti</small></span>
-          </button>
-          <span class="gm-ia">Grafica generata con IA</span>
-        </div>
-      </div>
-      <div class="cab-legenda" id="gmTasti" aria-label="Comandi: frecce destra e sinistra per muoversi, spazio per saltare, X per sparare, P per la pausa">
-        <span><kbd>←</kbd><kbd>→</kbd> muoviti</span>
-        <span><kbd class="lungo">SPAZIO</kbd> salta</span>
-        <span><kbd>X</kbd> spara</span>
-        <span><kbd>P</kbd> pausa</span>
-      </div>
-      <div class="cab-base">
-        <span class="cab-moneta" aria-hidden="true"><i></i>INSERT COIN</span>
-        <a class="gm-btn2" href="gioco/" id="gmPieno">⛶ Schermo intero</a>
-      </div>
-    </div>
-
-    <div class="gm-griglia">
-      <article class="gm-card"><div class="ico" aria-hidden="true">🎯</div><h3>Pubblicità che scelgono di guardare</h3>
-        <p>Nessuno salta un gioco che lo diverte. Il tuo marchio resta davanti al cliente per minuti, non per secondi, e se lo ricorda.</p></article>
-      <article class="gm-card"><div class="ico" aria-hidden="true">🚀</div><h3>Si condivide da solo</h3>
-        <p>Classifiche e sfide tra amici su WhatsApp, Instagram e TikTok: ogni partita porta nuove persone a conoscerti, senza pagare ogni clic.</p></article>
-      <article class="gm-card"><div class="ico" aria-hidden="true">📥</div><h3>Raccoglie contatti veri</h3>
-        <p>Per entrare in classifica o ritirare un premio si lascia email o telefono, con il consenso privacy. Contatti di persone già coinvolte dal tuo marchio.</p></article>
-      <article class="gm-card"><div class="ico" aria-hidden="true">🎨</div><h3>Tutto a tua immagine</h3>
-        <p>Personaggi, nemici, colori e premi raccontano la tua azienda e i tuoi prodotti. Funziona su telefono e computer, anche in verticale.</p></article>
-    </div>
-
-    <ul class="gm-idee" aria-label="Idee per usarlo">
-      <li>Lancio di un prodotto</li><li>Campagne social</li><li>Fiere ed eventi</li><li>Premi e codici sconto</li><li>Fidelizzazione clienti</li><li>Formazione del personale</li>
-    </ul>
-
-    <div class="gm-fine">
-      <a href="/contatti/" class="btn-primary">Voglio il gioco della mia azienda
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <p>Abbiamo già creato giochi per brand e community. Per concorsi a premi ti diciamo quali regole seguire; classifiche e raccolta contatti sono sempre in regola con il GDPR.</p>
+<section class="liv" id="clusone" aria-labelledby="t1"><div class="liv-st" id="lvSt">
+  <div class="liv-t" id="lvT" aria-hidden="true"><img src="/img/giochi/piazza-orologio.webp" alt=""><img src="/img/giochi/danza-macabra.webp" alt="" loading="lazy"><img src="/img/giochi/parrocchia.webp" alt="" loading="lazy"><img src="/img/giochi/pineta.webp" alt="" loading="lazy"><div class="cartello"><b>Il tuo marchio, qui</b></div></div>
+  <canvas id="lvNeve" aria-hidden="true"></canvas>
+  <i class="lui" id="lvLui" aria-hidden="true"></i>
+  <div class="liv-d">
+    <div class="liv-n" id="lvN"><p><span id="lvC">0</span></p><span>ingressi in <b id="lvO">0</b> ore</span></div>
+    <div class="liv-f" id="lvF">
+      <div class="on"><h2 id="t1">Clusone Snow Adventure.</h2><p>Un gioco di Natale nelle piazze di Clusone. L’ho costruito io e l’ho messo online.</p></div>
+      <div><h2>Circa 2.400 ingressi in due giorni.</h2><p>Un gioco di paese, aperto dal telefono, senza scaricare niente.</p></div>
+      <div><h2>Adesso immaginalo con il tuo marchio.</h2><p>Quanta pubblicità può farti, ogni giorno, un gioco che la gente riapre da sola?</p></div>
+      <div><h2>Provalo, poi pensa al tuo.</h2><p><a class="vai" href="https://giococlusone.futureai.it" target="_blank" rel="noopener">Gioca a Clusone Snow<span aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></p></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<script>
-(function(){
-  var play=document.getElementById('gmPlay'),schermo=document.getElementById('gmSchermo'),pieno=document.getElementById('gmPieno');
-  if(!play)return;
-  var tocco=('ontouchstart' in window)||navigator.maxTouchPoints>0;
-  if(tocco){document.getElementById('gmTasti').innerHTML='<span>Da telefono i comandi compaiono sullo schermo del gioco</span>';
-    document.getElementById('cabInvito').textContent='TOCCA PER GIOCARE';document.getElementById('cabSotto').textContent='comandi sullo schermo · 3-4 minuti';}
-  function carica(){
-    var f=document.createElement('iframe');f.src='gioco/';f.title='Gioco FUTURE AI';f.allow='autoplay; fullscreen';f.setAttribute('allowfullscreen','');
-    schermo.appendChild(f);play.remove();schermo.classList.add('gioca');f.addEventListener('load',function(){try{f.focus();}catch(e){}});
-    // la musica del sito si mette in pausa mentre si gioca
-    var m=document.getElementById('bgMusic');if(m&&!m.paused)m.pause();
-  }
-  play.addEventListener('click',function(){
-    // su telefono in verticale il gioco rende meglio a tutto schermo
-    if(tocco&&innerHeight>innerWidth){(window.vaiPagina||function(u){location.href=u;})('/gioco/');return;}
-    carica();
-  });
-  pieno.addEventListener('click',function(e){
-    var f=schermo.querySelector('iframe');
-    if(f&&schermo.requestFullscreen){e.preventDefault();schermo.requestFullscreen().catch(function(){(window.vaiPagina||function(u){location.href=u;})('/gioco/');});}
-  });
-})();
-</script>
+<section class="sez" aria-labelledby="t2"><h2 id="t2">La pubblicità che la gente sceglie di guardare.</h2>
+  <dl class="voci">
+    <div><dt>Resta davanti agli occhi</dt><dd>Nessuno salta un gioco che lo diverte. Il tuo marchio si vede per minuti.</dd></div>
+    <div><dt>Gira da solo</dt><dd>Classifiche e sfide passano da un amico all’altro su WhatsApp e Instagram, senza pagare ogni clic.</dd></div>
+    <div><dt>Porta contatti veri</dt><dd>Per entrare in classifica si lascia email o Instagram, col consenso privacy.</dd></div>
+    <div><dt>Parla solo di te</dt><dd>Personaggi, nemici, colori e premi raccontano la tua azienda e quello che vendi.</dd></div>
+  </dl></section>
 
-<section class="pg-cta">
-  <h2>Ti piace? <em>Parliamone.</em></h2>
-  <p>La prima consulenza è gratuita: raccontaci cosa ti serve, ti diciamo come lo costruiremmo.</p>
-  <div class="azioni"><a href="/contatti/" class="btn-primary hero-btn"><span class="rotola"><span data-t="Richiedi un preventivo">Richiedi un preventivo</span></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/#menu" class="btn-secondary hero-btn"><span class="rotola"><span data-t="Torna dal robot">Torna dal robot</span></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</section>
+<section class="usi" aria-labelledby="t3"><h2 id="t3">Quando serve un gioco?</h2><ul><li>Lanci un prodotto</li><li>Hai una fiera</li><li>Vuoi movimento sui social</li><li>Regali sconti e premi</li><li>Vuoi far tornare i clienti</li><li>Formi il personale</li></ul></section>
+
+<section class="sez" aria-labelledby="t4"><h2 id="t4">Dietro due minuti di gioco c’è uno studio.</h2>
+  <ol class="passi" id="passi"><i class="filo" aria-hidden="true"></i>
+    <li><h3>L’idea</h3><p>Chi sono i tuoi clienti, cosa li diverte, cosa devono ricordarsi di te.</p></li>
+    <li><h3>Il mondo</h3><p>Luoghi veri, personaggi e musica disegnati sulla tua azienda.</p></li>
+    <li><h3>La difficoltà</h3><p>Troppo facile annoia, troppo difficile fa uscire. La provo e la regolo livello per livello.</p></li>
+    <li><h3>I numeri</h3><p>Guardo quanti entrano e dove si fermano, poi aggiorno il gioco mentre è online.</p></li>
+  </ol></section>
+
+<section class="sez faq" aria-labelledby="t6"><h2 id="t6">Prima di premere start.</h2><div>
+  <details><summary>Bisogna scaricare un’app?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="2"/></svg></summary><p>No. Si apre da un link o da un QR, dal telefono e dal computer. Chi vuole può anche aggiungerlo alla schermata del telefono.</p></details>
+  <details><summary>Posso mettere dei premi?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="2"/></svg></summary><p>Sì. Se diventa un concorso a premi ci sono regole precise da rispettare: ti dico prima quali.</p></details>
+  <details><summary>I contatti raccolti sono in regola?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="2"/></svg></summary><p>Sì: si chiede il consenso, si spiega a cosa serve e chi gioca può farsi cancellare quando vuole.</p></details>
+  <details><summary>Si può fare per un evento o una festa di paese?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="2"/></svg></summary><p>È il caso migliore: un luogo che la gente riconosce e una data che crea attesa. Clusone Snow è nato così.</p></details>
+</div></section>
+<section class="chiude"><h2>Che gioco sarebbe la tua azienda?</h2><div><p>Raccontami cosa fai: ti rispondo con un’idea di gioco, gratis.</p><div class="azioni"><a class="vai" href="/contatti/">Scrivimi<span aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a><a class="sotto" href="/report-gratuito/">Prima voglio il report gratuito</a></div></div></section>
+
 </main>
-
-<!-- FOOTER -->
-<footer class="ft">
-  <div class="ft-griglia">
-    <div class="ft-marchio">
-      <a href="/" class="ft-logo"><img src="/img/logo-intro.webp" alt="" width="40" height="40"><span>FUTURE<b>AI</b></span></a>
-      <p>Costruiamo con l'intelligenza artificiale siti, app, automazioni e giochi su misura per le aziende italiane. Quello che hai visto qui, lo facciamo per te.</p>
-    </div>
-    <div class="ft-col" role="navigation" aria-label="Link utili">
-      <h3>Link utili</h3>
-      <ul>
-        <li><a href="/#menu">Il robot dei servizi</a></li>
-        <li><a href="/siti-web/">Siti Web</a></li>
-        <li><a href="/giochi/">Giochi aziendali</a></li>
-        <li><a href="/lavori/">I nostri lavori</a></li>
-        <li><a href="/report-gratuito/">Report gratuito</a></li>
-        <li><a href="/contatti/">Contatti</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-      </ul>
-    </div>
-    <div class="ft-col">
-      <h3>Seguici</h3>
-      <ul>
-        <li><a href="https://www.instagram.com/future_ai_automazioni/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span>Instagram</span></a></li>
-        <li><a href="mailto:info@futureai.it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><span>info@futureai.it</span></a></li>
-        <li><a href="https://wa.me/393272727775?text=Ciao%20Manuel%2C%20ho%20visto%20il%20sito%20di%20FUTURE%20AI%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.6 2 2.16 6.43 2.16 11.88c0 1.75.46 3.45 1.32 4.95L2.08 22l5.3-1.39a9.86 9.86 0 0 0 4.66 1.18c5.44 0 9.88-4.43 9.88-9.88a9.8 9.8 0 0 0-2.88-7zm-7 15.22a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.14.83.84-3.06-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.53 3.69-8.22 8.23-8.22a8.2 8.2 0 0 1 8.22 8.23c0 4.53-3.69 8.22-8.21 8.24zm4.51-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg><span>WhatsApp · 327 272 7775</span></a></li>
-      </ul>
-    </div>
-    <div class="ft-col ft-richiamo">
-      <h3>Ti richiamiamo noi</h3>
-      <p>Lascia la tua email: ti scriviamo entro 24 ore lavorative.</p>
-      <form id="ftForm" novalidate>
-        <div class="ft-campo">
-          <input type="email" name="email" id="ftEmail" placeholder="La tua email" required aria-label="La tua email" autocomplete="email">
-          <button type="submit" id="ftBtn">Invia</button>
-        </div>
-        <label class="ft-presa"><input type="checkbox" id="ftOk" required> <span>Ho letto l'<a href="/privacy/">informativa</a>: la mia email serve solo a ricontattarmi.</span></label>
-        <div class="ft-esito" id="ftEsito" role="status" aria-live="polite"></div>
-      </form>
-    </div>
+<footer class="pd">
+  <div class="pd-griglia">
+    <div class="pd-marchio"><a href="/"><img src="/img/logo-intro.webp" alt="" width="44" height="44"><b>FUTURE AI</b></a><p>Siti, gestionali, assistenti e videogiochi costruiti con l’intelligenza artificiale per le aziende italiane.</p></div>
+    <nav aria-label="Link utili"><h3>Link utili</h3><ul><li><a href="/siti-web/">Siti web</a></li><li><a href="/app/">App su misura</a></li><li><a href="/intelligenza-artificiale/">Mondo AI</a></li><li><a href="/giochi/">Giochi aziendali</a></li><li><a href="/lavori/">I nostri lavori</a></li><li><a href="/report-gratuito/">Report gratuito</a></li></ul></nav>
+    <div><h3>Seguimi</h3><ul>
+      <li><a href="https://www.instagram.com/future_ai_automazioni/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8a4 4 0 0 1 3.4 3.4zM17.5 6.5h.01"/></svg>Instagram</a></li>
+      <li><a href="mailto:info@futureai.it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>info@futureai.it</a></li>
+      <li><a href="https://wa.me/393272727775" target="_blank" rel="noopener"><svg class="pieno" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.6 2 2.16 6.43 2.16 11.88c0 1.75.46 3.45 1.32 4.95L2.08 22l5.3-1.39a9.86 9.86 0 0 0 4.66 1.18c5.44 0 9.88-4.43 9.88-9.88a9.8 9.8 0 0 0-2.88-7zm-7 15.22a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.14.83.84-3.06-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.53 3.69-8.22 8.23-8.22a8.2 8.2 0 0 1 8.22 8.23c0 4.53-3.69 8.22-8.21 8.24zm4.51-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg>327 272 7775</a></li></ul></div>
+    <div><h3>Ti scrivo io</h3><p>Lascia la tua email, ti scrivo entro 24 ore lavorative.</p>
+      <form id="pdForm" novalidate><div class="pd-campo"><input type="email" placeholder="La tua email" aria-label="La tua email" autocomplete="email" required><button type="submit">Invia</button><p class="pd-esito" role="status" aria-live="polite"></p></div>
+      <label class="presa"><input type="checkbox" required><span>Ho letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>.</span></label></form></div>
   </div>
-  <div class="ft-firma-riga">
-    <a class="fai-firma" href="https://www.futureai.it" aria-label="Sito realizzato da FUTURE AI">
-      <span class="fai-firma__occhiello">Sito realizzato da</span>
-      <svg class="fai-firma__segno" viewBox="-10.6 -48.0 394.1 156.0" aria-hidden="true" focusable="false"><path fill="currentColor" d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09ZM13.4 0V3H4.43V0Z"/></svg>
-    </a>
-  </div>
-  <div class="ft-legale">
-    <p>© 2026 FUTURE AI di Sidoni Manuel · P.IVA 04923480166 · Via Piave 5E, Rovetta (BG) · <a href="/privacy/">Privacy</a> · <a href="#" id="apriCookie">Cookie</a></p>
-    <p class="footer-trasparenza">
-    <strong>Trasparenza IA</strong> — Sono generati con intelligenza artificiale:
-    il video d'ingresso, il video nella sezione iniziale, il video della pagina App su misura, la clip di «Prenotazioni online»,
-    il video dell'hamburger nella sezione Siti Web, la grafica del gioco FUTURE AI, il robot e la città del menu e la musica di sottofondo.
-    FUTURE AI progetta e fornisce sistemi di intelligenza artificiale nel rispetto del
-    Regolamento UE 2024/1689 (AI Act).
-    </p>
-  </div>
+  <a class="pd-firma" href="https://www.futureai.it" aria-label="Sito realizzato da FUTURE AI"><span>Sito realizzato da</span><svg class="fai-firma__segno" viewBox="-10.6 -48.0 394.1 156.0" aria-hidden="true" focusable="false"><path fill="currentColor" d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09ZM13.4 0V3H4.43V0Z"/></svg></a>
+  <div class="pd-legale"><p>© 2026 FUTURE AI di Sidoni Manuel · P.IVA 04923480166 · Via Piave 5E, Rovetta (BG) · <a href="/privacy/">Privacy</a> · <a href="#cookie" id="apriCookie">Cookie</a></p>
+  <p>Trasparenza IA: sono generati con intelligenza artificiale i video dell’hamburger e della città nella pagina Siti web, le voci della telefonata nella pagina Mondo AI e la grafica del gioco FUTURE AI. FUTURE AI lavora nel rispetto del Regolamento UE 2024/1689 (AI Act).</p></div>
 </footer>
+<dialog class="mn" id="menu" aria-label="Menu">
+  <div class="mn-velo" data-chiudi></div>
+  <div class="mn-pan">
+    <i class="mn-strato s1"></i><i class="mn-strato s2"></i><i class="mn-strato s3"></i>
+    <div class="mn-forme" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><circle cx="80" cy="120" r="40"/><circle cx="300" cy="80" r="60"/><circle cx="200" cy="300" r="80"/><circle cx="350" cy="280" r="30"/></svg>
+      <svg viewBox="0 0 400 400"><path class="l" style="stroke-width:60" d="M0 200Q100 100 200 200T400 200"/><path class="l" style="stroke-width:40" d="M0 280Q100 180 200 280T400 280"/></svg>
+      <svg viewBox="0 0 400 400"><circle cx="50" cy="50" r="8"/><circle cx="150" cy="50" r="8"/><circle cx="250" cy="50" r="8"/><circle cx="350" cy="50" r="8"/><circle cx="100" cy="150" r="12"/><circle cx="200" cy="150" r="12"/><circle cx="300" cy="150" r="12"/><circle cx="50" cy="250" r="10"/><circle cx="150" cy="250" r="10"/><circle cx="250" cy="250" r="10"/><circle cx="350" cy="250" r="10"/><circle cx="100" cy="350" r="6"/><circle cx="200" cy="350" r="6"/><circle cx="300" cy="350" r="6"/></svg>
+      <svg viewBox="0 0 400 400"><path d="M100 100Q150 50 200 100Q250 150 200 200Q150 250 100 200Q50 150 100 100"/><path d="M250 200Q300 150 350 200Q400 250 350 300Q300 350 250 300Q200 250 250 200"/></svg>
+      <svg viewBox="0 0 400 400"><path class="l" style="stroke-width:30" d="M0 100L300 400"/><path class="l" style="stroke-width:25" d="M100 0L400 300"/><path class="l" style="stroke-width:20" d="M200 0L400 200"/></svg>
+      <svg viewBox="0 0 400 400"><circle class="l" style="stroke-width:14" cx="200" cy="200" r="60"/><circle class="l" style="stroke-width:14" cx="200" cy="200" r="115"/><circle class="l" style="stroke-width:14" cx="200" cy="200" r="170"/></svg>
+    </div>
+    <div class="mn-testa"><button class="mn-tasto" id="chiudiMenu" aria-label="Chiudi il menu"><span class="mn-parola" aria-hidden="true"><b>Menu</b><b>Chiudi</b></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+    <ul class="mn-voci">
+      <li><a href="/siti-web/"><span>Siti web</span></a></li>
+      <li><a href="/app/"><span>App su misura</span></a></li>
+      <li><a href="/intelligenza-artificiale/"><span>Mondo AI</span></a></li>
+      <li><a href="#inizio" aria-current="page"><span>Giochi aziendali</span></a></li>
+      <li><a href="/lavori/"><span>I nostri lavori</span></a></li>
+      <li><a href="/contatti/" data-chiudi-poi><span>Contatti</span></a></li>
+    </ul>
+    <p class="mn-sotto"><a href="mailto:info@futureai.it">info@futureai.it</a><a href="https://wa.me/393272727775" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/future_ai_automazioni/" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
+</dialog>
 <script>
-/* «Ti richiamiamo noi»: la richiesta arriva via email come il modulo contatti (EmailJS).
-   Anti-spam a tempo, casella dell'informativa obbligatoria, nei log niente email. */
-(function(){
-  var f=document.getElementById('ftForm');if(!f)return;var t0=Date.now(),es=document.getElementById('ftEsito'),bt=document.getElementById('ftBtn');
-  function dici(t,ok){es.textContent=t;es.className='ft-esito '+(ok?'ok':'no');}
-  f.addEventListener('submit',function(e){e.preventDefault();
-    var em=document.getElementById('ftEmail').value.trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){dici("Controlla l'email.",false);return;}
-    if(!document.getElementById('ftOk').checked){dici("Spunta la casella dell'informativa.",false);return;}
-    if(Date.now()-t0<3000){dici('Fatto! Ti scriviamo presto.',true);f.reset();return;}
-    if(typeof emailjs==='undefined'){dici('Scrivici a info@futureai.it',false);return;}
-    bt.disabled=true;bt.textContent='Invio…';
-    emailjs.send('service_gemvayq','template_t3abbma',{name:'Richiesta dal piè di pagina',azienda:'',email:em,servizio:'Ti richiamiamo noi',message:'Richiesta di essere ricontattati dal piè di pagina del sito.'},{publicKey:'OwJnmLJDM9NW0S1rk'})
-      .then(function(){dici('Fatto! Ti scriviamo entro 24 ore lavorative.',true);f.reset();})
-      .catch(function(err){console.error('Invio non riuscito:',err&&err.status);dici('Non è partita: scrivici a info@futureai.it',false);})
-      .then(function(){bt.disabled=false;bt.textContent='Invia';});
-  });
+var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,e){return (e||document).querySelector(s)}
+function $$(s,e){return [].slice.call((e||document).querySelectorAll(s))}
+function c01(v){return v<0?0:v>1?1:v}
+function seg(p,a,b){return c01((p-a)/(b-a))}
+function io3(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function mix(a,b,t){return a+(b-a)*t}
+function px(v){return v.toFixed(2)+'px'}
+if(calmo)document.documentElement.classList.add('calmo-p');
+document.documentElement.classList.add('entra');
+/* scorrimento: una funzione per ogni scena, addolcita, e si ferma quando non serve */
+var SCENE=[],_r=0,_u=0;
+function scena(el,fisso,f,tau){var s={el:el,fisso:fisso,f:f,p:-1,t:tau||90};SCENE.push(s);sveglia();return s}
+function _meta(s){var r=s.el.getBoundingClientRect(),c=r.height-(s.fisso?s.fisso.offsetHeight:0);return s.fisso?(c>0?c01(-r.top/c):0):c01((innerHeight-r.top)/(innerHeight+r.height))}
+function _giro(o){_r=0;var dt=Math.min(64,o-_u),vivo=false;_u=o;SCENE.forEach(function(s){var m=_meta(s);if(s.p<0||calmo)s.p=m;else{s.p+=(m-s.p)*(1-Math.exp(-dt/s.t));if(Math.abs(m-s.p)<.0002)s.p=m;else vivo=true}if(s.p!==s.v||s.forza){s.v=s.p;s.forza=0;s.f(s.p)}});if(vivo)sveglia()}
+function sveglia(){if(!_r)_r=requestAnimationFrame(_giro)}
+addEventListener('scroll',sveglia,{passive:true});
+addEventListener('resize',function(){SCENE.forEach(function(s){s.forza=1});sveglia()});
+/* video: si caricano vicino allo schermo e vanno solo quando si vedono */
+function filmati(v){var o=new IntersectionObserver(function(e){e.forEach(function(x){var a=x.target;if(x.isIntersecting&&!calmo&&!a.dataset.fermo){if(!a.src)a.src=a.dataset.src;var g=a.play();if(g)g.catch(function(){})}else a.pause()})},{rootMargin:'10% 0px'});v.forEach(function(a){o.observe(a)});return o}
+/* menu a strati */
+(function(){var m=$('#menu'),V=$$('.mn-voci a'),F=$$('.mn-forme svg'),t=0;
+V.forEach(function(a,i){a.style.setProperty('--i',i);
+  function su(){F.forEach(function(f,k){f.classList.toggle('on',k===i)})}
+  a.addEventListener('pointerenter',su);a.addEventListener('focus',function(){if(a.matches(':focus-visible'))su()});
+  a.addEventListener('pointerleave',function(){F[i].classList.remove('on')})});
+function apri(){clearTimeout(t);if(!m.open)m.showModal();document.documentElement.style.overflow='hidden';m.offsetWidth;m.classList.add('su');if(!matchMedia('(hover:hover)').matches)F[5].classList.add('on')}
+function chiudi(poi){m.classList.remove('su');F.forEach(function(f){f.classList.remove('on')});document.documentElement.style.overflow='';clearTimeout(t);t=setTimeout(function(){m.close();if(poi)poi()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:700)}
+$('#apriMenu').onclick=apri;$('#chiudiMenu').onclick=function(){chiudi()};$('.mn-velo').onclick=function(){chiudi()};
+m.addEventListener('cancel',function(e){e.preventDefault();chiudi()});
+m.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var q=document.getElementById((a.getAttribute('href').split('#')[1])||' ');if(q){e.preventDefault();chiudi(function(){q.scrollIntoView({behavior:'smooth'})})}});
 })();
-</script>
-
-
-<script>
-// Il vecchio hamburger non esiste piu': lo sostituisce il menu a tutto
-// schermo piu' in basso. closeMenu resta perche' e' ancora chiamata
-// dagli onclick di alcuni link, e senza darebbe ReferenceError.
-function closeMenu(){}
-
-// Custom cursor (desktop only)
-if (window.matchMedia('(hover: hover)').matches) {
-  const cur = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove', e => {
-    mx=e.clientX; my=e.clientY;
-    cur.style.cssText += `;left:${mx-5}px;top:${my-5}px`;
-  });
-  (function anim(){
-    rx+=(mx-rx-16)*0.12; ry+=(my-ry-16)*0.12;
-    ring.style.cssText += `;left:${rx}px;top:${ry}px`;
-    requestAnimationFrame(anim);
-  })();
-  document.querySelectorAll('a,button,.service-card').forEach(el => {
-    el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.2)';ring.style.transform='scale(1.5)';});
-    el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.transform='scale(1)';});
-  });
-}
-
-// Scroll fade in
-const isMobile = window.innerWidth <= 768;
-if(isMobile){
-  document.querySelectorAll('.fade-in').forEach(el=>el.classList.add('visible'));
-} else {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach((e,i) => {
-      if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*60);
-    });
-  }, {threshold:0.05, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
-}
-
-// EmailJS init
-emailjs.init('OwJnmLJDM9NW0S1rk');
-
-// Form submit
-// Anti-spam a tempo: un modulo compilato in meno di 3 secondi e' un bot.
-// Niente honeypot nascosti: l'autofill del browser li compila e blocca le richieste vere.
-const formT0 = Date.now();
-(document.getElementById('contactForm')||{addEventListener:function(){}}).addEventListener('submit', function(e) {
-  e.preventDefault();
-  if (Date.now() - formT0 < 3000) {
-    document.getElementById('successMsg').style.display = 'block';
-    this.reset();
-    return;
-  }
-  const btn = this.querySelector('.btn-submit');
-  const successMsg = document.getElementById('successMsg');
-  const errorMsg = document.getElementById('errorMsg');
-  
-  btn.textContent = 'Invio in corso...';
-  btn.disabled = true;
-  successMsg.style.display = 'none';
-  errorMsg.style.display = 'none';
-
-  emailjs.sendForm('service_gemvayq', 'template_t3abbma', this)
-    .then(() => {
-      successMsg.style.display = 'block';
-      btn.textContent = 'Invia Richiesta Gratuita →';
-      btn.disabled = false;
-      this.reset();
-      successMsg.scrollIntoView({behavior:'smooth', block:'nearest'});
-    })
-    .catch((err) => {
-      console.error('Invio modulo non riuscito:', err && err.status);
-      errorMsg.style.display = 'block';
-      btn.textContent = 'Invia Richiesta Gratuita →';
-      btn.disabled = false;
-      errorMsg.scrollIntoView({behavior:'smooth', block:'nearest'});
-    });
-});
-
-// Smooth scroll + close menu on nav links
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
-  });
-});
-
-
-
-// === HERO NEURO CANVAS ===
-(function(){const c=document.getElementById('heroNeuro');if(!c)return;const gl=c.getContext('webgl')||c.getContext('experimental-webgl');if(!gl)return;const vs='precision mediump float;attribute vec2 a_position;varying vec2 vUv;void main(){vUv=.5*(a_position+1.);gl_Position=vec4(a_position,0.0,1.0);}';const fs='precision mediump float;varying vec2 vUv;uniform float u_time;uniform float u_ratio;uniform vec2 u_pointer_position;uniform float u_scroll_progress;vec2 rotate(vec2 uv,float th){return mat2(cos(th),sin(th),-sin(th),cos(th))*uv;}float neuro_shape(vec2 uv,float t,float p){vec2 sine_acc=vec2(0.);vec2 res=vec2(0.);float scale=8.;for(int j=0;j<15;j++){uv=rotate(uv,1.);sine_acc=rotate(sine_acc,1.);vec2 layer=uv*scale+float(j)+sine_acc-t;sine_acc+=sin(layer)+2.4*p;res+=(.5+.5*cos(layer))/scale;scale*=(1.2);}return res.x+res.y;}void main(){vec2 uv=.5*vUv;uv.x*=u_ratio;vec2 pointer=vUv-u_pointer_position;pointer.x*=u_ratio;float p=clamp(length(pointer),0.,1.);p=.5*pow(1.-p,2.);float t=.001*u_time;float noise=neuro_shape(uv,t,p);noise=1.2*pow(noise,3.);noise+=pow(noise,10.);noise=max(.0,noise-.5);noise*=(1.-length(vUv-.5));vec3 color=vec3(0.5,0.15,0.65);color=mix(color,vec3(0.02,0.7,0.9),0.32+0.16*sin(2.0*u_scroll_progress+1.2));color+=vec3(0.15,0.0,0.6)*sin(2.0*u_scroll_progress+1.5);color=color*noise;gl_FragColor=vec4(color,noise);}';function mk(src,type){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}const prog=gl.createProgram();gl.attachShader(prog,mk(vs,gl.VERTEX_SHADER));gl.attachShader(prog,mk(fs,gl.FRAGMENT_SHADER));gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(prog,'a_position');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);const uT=gl.getUniformLocation(prog,'u_time'),uR=gl.getUniformLocation(prog,'u_ratio'),uP=gl.getUniformLocation(prog,'u_pointer_position'),uS=gl.getUniformLocation(prog,'u_scroll_progress');const ptr={x:.5,y:.5,tX:.5,tY:.5};function resize(){const dpr=Math.min(window.devicePixelRatio,2),rect=c.parentElement.getBoundingClientRect();c.width=rect.width*dpr;c.height=rect.height*dpr;gl.viewport(0,0,c.width,c.height);gl.uniform1f(uR,c.width/c.height);}resize();window.addEventListener('resize',resize);function render(){if(document.documentElement.classList.contains('fai-leggero')){raf=0;return;}ptr.x+=(ptr.tX-ptr.x)*0.2;ptr.y+=(ptr.tY-ptr.y)*0.2;gl.uniform1f(uT,performance.now());gl.uniform2f(uP,ptr.x,1-ptr.y);gl.uniform1f(uS,window.pageYOffset/(2*window.innerHeight));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);raf=requestAnimationFrame(render);}let raf=0;new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!raf){raf=requestAnimationFrame(render);}else if(!on&&raf){cancelAnimationFrame(raf);raf=0;}}).observe(c);window.addEventListener('pointermove',function(e){const r=c.parentElement.getBoundingClientRect();ptr.tX=(e.clientX-r.left)/r.width;ptr.tY=(e.clientY-r.top)/r.height;});})();
-</script>
-
-<!-- MUSICA DI SOTTOFONDO -->
-<audio id="bgMusic" loop preload="none">
-  <source src="bg-music.mp3" type="audio/mpeg">
-</audio>
-<button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Attiva la musica di sottofondo">
-  <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="music-label">Musica</span>
-</button>
-
-<script src="/musica.js"></script>
-
-<!-- ===== MENU A TUTTO SCHERMO =====
-     GSAP 3.12.5 e' gia' caricato. Il plugin CustomEase no, e non lo aggiungo
-     per una curva sola: l'ease "0.65, 0.01, 0.05, 0.99" e' una cubic-bezier,
-     e GSAP accetta una funzione come ease — quindi la risolvo a mano con
-     Newton-Raphson invece di scaricare un altro script da CDN. -->
-<script>
+/* i messaggi partono via email con EmailJS; la libreria si carica solo quando si invia */
+var NATO=Date.now();
+function spedisci(d){
+  if(Date.now()-NATO<3000)return Promise.resolve(); /* piu' veloce di una persona: programma automatico */
+  return new Promise(function(si,no){if(window.emailjs)return si();var s=document.createElement('script');s.src='/vendor/email.min.js';s.onload=si;s.onerror=function(){no({status:'libreria'})};document.head.appendChild(s)})
+  .then(function(){return emailjs.send('service_gemvayq','template_t3abbma',d,{publicKey:'OwJnmLJDM9NW0S1rk'})})}
+function controlla(f){var ok=true,primo;[].forEach.call(f.querySelectorAll('[required]'),function(c){var b=c.checkValidity();c.setAttribute('aria-invalid',!b);if(!b&&!primo)primo=c;ok=ok&&b});if(primo)primo.focus();return ok&&true||primo}
+(function(){var f=$('#pdForm');if(!f)return;var e=f.querySelector('.pd-esito');
+f.onsubmit=function(x){x.preventDefault();var c=controlla(f),b=f.querySelector('button');function dici(t,m){e.textContent=t;e.classList.add('on');clearTimeout(f._t);if(m)f._t=setTimeout(function(){e.classList.remove('on')},m)}
+if(c!==true)return dici(c.type==='checkbox'?'Manca la spunta sulla privacy.':'Controlla l’indirizzo email.',2600);
+b.disabled=true;dici('Invio…');spedisci({name:'Richiesta dal piè di pagina',azienda:'',email:f.querySelector('[type=email]').value.trim(),servizio:'Ti richiamiamo noi',message:'Richiesta di essere ricontattati dal piè di pagina del sito.'})
+.then(function(){dici('Fatto. Ti scrivo entro 24 ore lavorative.',6000);f.reset()}).catch(function(r){console.error('Invio non riuscito:',r&&r.status);dici('Non è partita: scrivimi a info@futureai.it',8000)}).then(function(){b.disabled=false})}})();
+/* ---------- tubi di luce in tutto il sito: seguono il mouse; sul telefono accompagnano lo scorrimento ---------- */
 (function(){
-  var bottone = document.getElementById('menuBtn');
-  var schermo = document.getElementById('menuSchermo');
-  if(!bottone || !schermo || typeof gsap === 'undefined') return;
-
-  function bezier(x1,y1,x2,y2){
-    function ascissa(t){ return 3*(1-t)*(1-t)*t*x1 + 3*(1-t)*t*t*x2 + t*t*t; }
-    function ordinata(t){ return 3*(1-t)*(1-t)*t*y1 + 3*(1-t)*t*t*y2 + t*t*t; }
-    function derivata(t){
-      return 3*(1-t)*(1-t)*x1 + 6*(1-t)*t*(x2-x1) + 3*t*t*(1-x2);
-    }
-    return function(p){
-      if(p <= 0) return 0;
-      if(p >= 1) return 1;
-      var t = p;
-      for(var i=0;i<6;i++){
-        var d = derivata(t);
-        if(Math.abs(d) < 1e-6) break;
-        var scarto = ascissa(t) - p;
-        if(Math.abs(scarto) < 1e-6) break;
-        t -= scarto / d;
-      }
-      return ordinata(Math.max(0, Math.min(1, t)));
-    };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.createElement('canvas');c.className='tubi-l';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  var x=c.getContext('2d'),g1=document.createElement('canvas'),g2=document.createElement('canvas'),a1=g1.getContext('2d'),a2=g2.getContext('2d');
+  var dito=!matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* solo i colori di FUTURE AI: arancio, ambra, rosso caldo, bianco caldo */
+  var TINTE=[[[255,106,19],[255,190,96],[226,40,0]],[[255,232,205],[255,120,30],[255,70,10]],[[255,150,40],[255,64,16],[255,214,140]]],ti=0,da=TINTE[0],verso=TINTE[0],passa=1;
+  var N=dito?9:17,L=dito?40:58,F=[],W=0,H=0,D=1,t=0,tx=0,ty=0,hx=0,hy=0,raf=0,prima=0,ult=-99,forza=0,meta=0,chiaro=false,guarda=0,nato=false,sy=scrollY;
+  for(var i=0;i<N;i++)F.push({p:new Float32Array((L+1)*2),a:i/N*6.283,r:.3+((i*7)%N)/N*.95,v:.5+((i*5)%N)/N*.6,k:(dito?.36:.47)+((i*3)%N)/N*.15,s:1.2+((i*11)%N)/N*2.3});
+  function misura(){W=innerWidth;H=innerHeight;D=dito?1:Math.min(devicePixelRatio||1,1.25);c.width=Math.round(W*D);c.height=Math.round(H*D);g1.width=Math.ceil(W/6);g1.height=Math.ceil(H/6);g2.width=Math.ceil(W/24);g2.height=Math.ceil(H/24)}
+  function nasci(a,b){nato=true;hx=tx=a;hy=ty=b;F.forEach(function(f){for(var i=0;i<=L;i++){f.p[i*2]=a;f.p[i*2+1]=b}})}
+  /* sui fondi chiari la luce si spegne: i testi scuri devono restare leggibili */
+  function fondo(){
+    var e=document.elementFromPoint(Math.max(1,Math.min(W-2,hx)),Math.max(1,Math.min(H-2,hy)));chiaro=false;
+    while(e&&e!==document.documentElement){if(e.classList.contains('acceso')||e.classList.contains('fnt')){chiaro=true;return}if(e.classList.contains('studio'))return;
+      var m=/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(getComputedStyle(e).backgroundColor);
+      if(m&&(m[4]===undefined||+m[4]>.6)){chiaro=(.21*m[1]+.72*m[2]+.07*m[3])>118;return}e=e.parentElement}
   }
-  var curva = bezier(0.65, 0.01, 0.05, 0.99);
-
-  var velo    = schermo.querySelector('.menu-velo');
-  var strati  = schermo.querySelectorAll('.menu-strato');
-  var link    = schermo.querySelectorAll('.menu-link-testo');
-  var piede   = schermo.querySelectorAll('[data-menu-fade]');
-  var parole  = bottone.querySelectorAll('.menu-btn-testo span');
-  var righe   = bottone.querySelectorAll('.menu-btn-icona i');
-  var divisori= schermo.querySelectorAll('.menu-riga');
-  var voci    = schermo.querySelectorAll('.menu-voce[data-forma]');
-  var forme   = schermo.querySelector('.menu-forme');
-
-  var aperto = false, linea = null;
-
-  function apri(){
-    if(linea) linea.kill();
-    aperto = true;
-    schermo.setAttribute('data-nav','open');
-    schermo.setAttribute('aria-hidden','false');
-    bottone.setAttribute('aria-expanded','true');
-    document.body.style.overflow = 'hidden';
-
-    // il display va acceso PRIMA di costruire la timeline: xPercent si
-    // misura sulla larghezza dell'elemento, e con display:none il pannello
-    // non ha layout — GSAP finirebbe per calcolare il 101% sulla finestra
-    // intera invece che sui 560px del pannello.
-    schermo.style.display = 'block';
-    void schermo.offsetWidth;
-
-    linea = gsap.timeline({defaults:{ease:curva, duration:0.7}});
-    linea.fromTo(parole,{yPercent:0},{yPercent:-100, stagger:0.12},0)
-      .to(righe[0],{y:6.2,rotate:45,duration:0.45},0)
-      .to(righe[1],{autoAlpha:0,duration:0.25},0)
-      .to(righe[2],{y:-6.2,rotate:-45,duration:0.45},0)
-      .fromTo(velo,{autoAlpha:0},{autoAlpha:1},0)
-      .fromTo(strati,{xPercent:101},{xPercent:0, stagger:0.11, duration:0.58},0)
-      .fromTo(link,{yPercent:140,rotate:8},{yPercent:0,rotate:0,stagger:0.05},0.34)
-      .fromTo(divisori,{scaleX:0},{scaleX:1,stagger:0.06,duration:0.5},0.46)
-      .fromTo(piede,{autoAlpha:0,yPercent:50},{autoAlpha:1,yPercent:0,stagger:0.04,clearProps:'all'},0.55);
+  function passo(){
+    t+=1/60;var fermo=t-ult;
+    /* sul telefono corre lungo i bordi, dove non ci sono testi */
+    if(dito){var b=t*1.5-1,co=Math.cos(b),si=Math.sin(b);tx=W*(.5+Math.sign(co)*Math.pow(Math.abs(co),.3)*.53);ty=H*(.5+Math.sign(si)*Math.pow(Math.abs(si),.8)*.49)}
+    var qx=tx,qy=ty;if(!dito&&fermo>.35){var z=Math.min(1,(fermo-.35)*1.6);qx+=Math.cos(t*2.1)*74*z;qy+=Math.sin(t*2.7)*52*z}
+    var q=dito?.16:.24;hx+=(qx-hx)*q;hy+=(qy-hy)*q;if(passa<1)passa=Math.min(1,passa+1/50);
+    meta=chiaro?0:fermo>(dito?2.6:3.4)?0:dito?.66:.92;forza+=(meta-forza)*(meta>forza?.07:chiaro?.12:.035);
+    var R=dito?13:30;for(var n=0;n<N;n++){var f=F[n],p=f.p,b2=f.a+t*f.v*2.3;p[0]=hx+Math.cos(b2)*R*f.r;p[1]=hy+Math.sin(b2*1.15)*R*f.r;for(var i=2;i<=L*2;i+=2){p[i]+=(p[i-2]-p[i])*f.k;p[i+1]+=(p[i-1]-p[i+1])*f.k}}
   }
-
-  function chiudi(){
-    if(linea) linea.kill();
-    aperto = false;
-    schermo.setAttribute('data-nav','closed');
-    schermo.setAttribute('aria-hidden','true');
-    bottone.setAttribute('aria-expanded','false');
-    document.body.style.overflow = '';
-
-    linea = gsap.timeline({defaults:{ease:curva, duration:0.55}});
-    linea.to(velo,{autoAlpha:0},0)
-      .to(strati,{xPercent:110, stagger:0.05},0)
-      .to(parole,{yPercent:0},0)
-      .to(righe,{y:0,rotate:0,autoAlpha:1,duration:0.35},0)
-      .to(divisori,{scaleX:0,duration:0.3},0)
-      .call(function(){ schermo.style.display = 'none'; });
+  function tinta(u){u=((u%1)+1)%1*3;var i=Math.floor(u),f=u-i,o=[];for(var k=0;k<3;k++){var a=da[i][k]+(da[(i+1)%3][k]-da[i][k])*f,b=verso[i][k]+(verso[(i+1)%3][k]-verso[i][k])*f;o.push(Math.round(a+(b-a)*passa))}return o.join()}
+  function disegna(){
+    x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,c.width,c.height);x.setTransform(D,0,0,D,0,0);x.globalCompositeOperation='lighter';x.lineCap='butt';
+    for(var n=0;n<N;n++){var f=F[n],p=f.p;for(var i=1;i<L-1;i+=3){var u=i/L,z=Math.sin(Math.min(1,u*6)*1.5708)*Math.pow(1-u,.62),j=i*2;
+      x.strokeStyle='rgba('+tinta(u*.9+n/N*.45-t*.12)+','+(.66*z*forza).toFixed(3)+')';x.lineWidth=f.s*(.5+z);x.beginPath();x.moveTo((p[j-2]+p[j])/2,(p[j-1]+p[j+1])/2);
+      for(var k=0;k<3&&i+k<L;k++){var q=(i+k)*2;x.quadraticCurveTo(p[q],p[q+1],(p[q]+p[q+2])/2,(p[q+1]+p[q+3])/2)}x.stroke()}}
+    a1.clearRect(0,0,g1.width,g1.height);a1.drawImage(c,0,0,g1.width,g1.height);a2.clearRect(0,0,g2.width,g2.height);a2.drawImage(g1,0,0,g2.width,g2.height);
+    x.globalAlpha=.8;x.drawImage(g1,0,0,W,H);x.globalAlpha=.85;x.drawImage(g2,0,0,W,H);
   }
-
-  bottone.addEventListener('click', function(){ aperto ? chiudi() : apri(); });
-  velo.addEventListener('click', chiudi);
-  schermo.querySelectorAll('.menu-link').forEach(function(a){
-    a.addEventListener('click', chiudi);   // e' un'ancora interna: il pannello deve sparire
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && aperto) chiudi();
-  });
-
-  // le forme dietro le voci: una alla volta, quella della voce puntata
-  voci.forEach(function(voce){
-    var forma = forme ? forme.querySelector('.forma-' + voce.getAttribute('data-forma')) : null;
-    if(!forma) return;
-    var pezzi = forma.querySelectorAll('.forma-el');
-    voce.addEventListener('mouseenter', function(){
-      forme.querySelectorAll('.forma').forEach(function(f){ f.classList.remove('attiva'); });
-      forma.classList.add('attiva');
-      gsap.fromTo(forma,{autoAlpha:0},{autoAlpha:1,duration:0.3,overwrite:'auto'});
-      gsap.fromTo(pezzi,
-        {scale:0.5,opacity:0,rotate:-10,transformOrigin:'50% 50%'},
-        {scale:1,opacity:1,rotate:0,duration:0.6,stagger:0.08,ease:'back.out(1.7)',overwrite:'auto'});
-    });
-    voce.addEventListener('mouseleave', function(){
-      gsap.to(pezzi,{scale:0.8,opacity:0,duration:0.3,ease:'power2.in',overwrite:'auto',
-        onComplete:function(){ forma.classList.remove('attiva'); }});
-    });
-  });
+  var resto=0;
+  function ciclo(o){
+    raf=0;var d=prima?Math.min(50,o-prima):16;prima=o;resto+=d;var n=0;while(resto>=15.6&&n<3){passo();resto-=16.667;n++}if(resto>17)resto=0;
+    if(o-guarda>140){guarda=o;fondo()}
+    if(n)disegna();
+    if(forza<.012&&meta===0&&!(chiaro&&t-ult<3)){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);prima=0;forza=0;c.style.display='none';return}
+    raf=requestAnimationFrame(ciclo)}
+  function sveglia(){ult=t;if(!raf&&!document.hidden){c.style.display='block';guarda=0;raf=requestAnimationFrame(ciclo)}}
+  if(dito){addEventListener('scroll',function(){if(Math.abs(scrollY-sy)<3)return;sy=scrollY;if(!nato)nasci(W*.9,H*.3);sveglia()},{passive:true});setTimeout(function(){if(!nato)nasci(W*.98,H*.2);sveglia()},1200)}
+  else{addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;if(!nato||forza<.02)nasci(e.clientX,e.clientY);tx=e.clientX;ty=e.clientY;sveglia()},{passive:true});
+    addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input,textarea,select,label'))return;da=verso;verso=TINTE[ti=(ti+1)%TINTE.length];passa=0},{passive:true})}
+  addEventListener('resize',misura);misura();
 })();
-</script>
+/* il gioco vero parte nella finestra; dal telefono in verticale si apre a pagina intera */
+(function(){var f=$('#gioFin');function via(){if(matchMedia('(max-width:759px) and (orientation:portrait)').matches){location.href='/gioco/';return}
+  f.innerHTML='<iframe src="/gioco/" title="Il gioco di FUTURE AI" allow="autoplay; fullscreen"></iframe>';var i=$('iframe',f);i.onload=function(){i.focus()};var r=f.getBoundingClientRect();if(r.bottom>innerHeight||r.top<60)scrollTo({top:scrollY+r.top-90,behavior:calmo?'auto':'smooth'})}
+$$('[data-gioca]').forEach(function(b){b.onclick=via})})();
+/* il livello di Clusone: lui corre quando scorri, il contatore sale */
+(function(){var S=$('#lvSt'),T=$('#lvT'),lui=$('#lvLui'),C=$('#lvC'),O=$('#lvO'),N=$('#lvN'),F=$$('#lvF>div'),k=-1,largo=0,W=0,ultimo=0,ferma;
+function misura(){W=S.clientWidth;largo=T.scrollWidth-W}
+function disegna(p){if(calmo)p=.5;var x=p*largo,c=io3(seg(p,.01,.4)),n=p<.15?0:p<.48?1:p<.8?2:3;T.style.transform='translate3d('+px(-x)+',0,0)';
+  C.textContent=Math.round(2400*c/10)*10>=1000?(Math.round(2400*c/10)*10).toLocaleString('it-IT',{useGrouping:'always'}):Math.round(2400*c/10)*10;O.textContent=Math.round(48*c);
+  var d=Math.abs(x-ultimo);if(d>.4){lui.classList.remove('fermo');lui.style.backgroundPositionX=(Math.floor(x/58)%3)*50+'%';lui.style.transform='translateY('+px(-Math.abs(Math.sin(x/58*Math.PI/1.5))*9)+')';clearTimeout(ferma);ferma=setTimeout(function(){lui.classList.add('fermo');lui.style.backgroundPositionX='0%';lui.style.transform=''},140)}ultimo=x;
+  if(n!==k){k=n;F.forEach(function(f,i){f.classList.toggle('on',i===n)})}}
+lui.classList.add('fermo');var s=scena($('.liv'),S,disegna,120);function rifai(){misura();s.forza=1;sveglia()}$$('img',T).forEach(function(i){i.onload=rifai});new ResizeObserver(rifai).observe(S);
+/* neve */
+if(calmo)return;var cv=$('#lvNeve'),g=cv.getContext('2d'),P=[],vivo=false,w,h;function taglia(){w=cv.width=S.clientWidth;h=cv.height=S.clientHeight}taglia();addEventListener('resize',taglia);
+for(var i=0;i<90;i++)P.push([Math.random(),Math.random(),.8+Math.random()*2.2,.04+Math.random()*.07]);
+var pr=0;function neve(t){if(!vivo)return;var dt=Math.min(50,t-pr)/1000;pr=t;g.clearRect(0,0,w,h);g.fillStyle='#fff';P.forEach(function(q){q[1]+=q[3]*dt;if(q[1]>1)q[1]=0;var x=((q[0]*w+Math.sin(t/1400+q[2]*9)*14-ultimo*q[2]*.22)%w+w)%w;g.globalAlpha=.35+q[2]*.18;g.beginPath();g.arc(x,q[1]*h,q[2],0,7);g.fill()});requestAnimationFrame(neve)}
+new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vivo){vivo=true;pr=performance.now();requestAnimationFrame(neve)}else if(!v)vivo=false}).observe(S)})();
+(function(){var P=$('#passi'),L=$$('li',P);scena(P,null,function(p){var k=calmo?1:seg(p,.18,.62);P.style.setProperty('--k',k.toFixed(3));L.forEach(function(l,i){l.classList.toggle('su',k>i/4+.02)})})})();
 
-<!-- Sfondi video decorativi (hero e sezione del globo).
-     Il src non e' nel markup ma in data-src: sotto i 901px il file non
-     parte proprio, cosi' la connessione mobile non paga megabyte di
-     decoro. In pausa fuori schermo e a scheda nascosta. -->
+</script>
 <script>
-(function(){
-  var video = Array.prototype.slice.call(document.querySelectorAll('video[data-src]'));
-  if(!video.length) return;
-
-  var mqGrande = window.matchMedia('(min-width:901px)');
-  var mqMoto   = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var hero     = document.querySelector('.hero');
-
-  // il video della hero (i droni che montano il logo) va una volta sola e resta sul logo:
-  // rientrando nello schermo non deve ripartire da capo
-  function parti(v){ if(v.hasAttribute('data-una-volta') && v.ended) return; var p = v.play(); if(p && p.catch) p.catch(function(){}); }
-
-  // niente remove(): l'elemento resta e il video si aggancia solo quando
-  // serve, cosi' chi ruota il tablet in orizzontale lo ottiene lo stesso.
-  // Finche' il src non viene messo, non parte nessuna richiesta di rete.
-  function valuta(){
-    var attivo = mqGrande.matches && !mqMoto.matches;
-    video.forEach(function(v){
-      if(!attivo){ v.pause(); v.style.display='none'; return; }
-      v.style.display='';
-      if(!v.getAttribute('src')) v.setAttribute('src', v.getAttribute('data-src'));
-      parti(v);
-    });
-    // il canvas neurale si spegne solo quando il video della hero c'e' davvero
-    if(hero) hero.classList.toggle('con-video', attivo && !!document.querySelector('.hero-bg'));
-  }
-  valuta();
-  (mqGrande.addEventListener ? mqGrande.addEventListener('change',valuta) : mqGrande.addListener(valuta));
-  (mqMoto.addEventListener   ? mqMoto.addEventListener('change',valuta)   : mqMoto.addListener(valuta));
-
-  if(typeof IntersectionObserver !== 'undefined'){
-    var io = new IntersectionObserver(function(voci){
-      voci.forEach(function(x){
-        if(x.target.style.display === 'none') return;
-        x.isIntersecting ? parti(x.target) : x.target.pause();
-      });
-    },{threshold:0.05});
-    video.forEach(function(v){ io.observe(v); });
-  }
-  document.addEventListener('visibilitychange',function(){
-    video.forEach(function(v){
-      if(v.style.display === 'none') return;
-      document.hidden ? v.pause() : parti(v);
-    });
-  });
-})();
+/* statistiche di Vercel: partono solo dopo «Accetto» (le avvia AICOOKIE, lo script qui sotto) */
+window.avviaStatistiche=function(){if(window.__statsAvviate)return;window.__statsAvviate=true;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.body.appendChild(s)};
 </script>
-
-<!-- ============================================================
-     COOKIE E PRIVACY — gestiti da AICOOKIE (aicookie.vercel.app).
-     Il riquadro, il blocco delle statistiche fino ad "Accetto" e i link
-     arrivano dallo script in fondo. Le statistiche di Vercel partono
-     solo quando AICOOKIE chiama window.avviaStatistiche().
-     ============================================================ -->
-<style>
-/* piè di pagina legale e casella del modulo */
-.footer-legale{font-size:.78rem}
-.footer-legale a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.form-presa{display:flex;gap:.6rem;align-items:flex-start;margin:.2rem 0 1rem;font-size:.82rem;line-height:1.45;color:var(--ink-muted,#8C97AD);cursor:pointer}
-.form-presa input{margin-top:.15rem;width:1.05rem;height:1.05rem;flex:none;accent-color:#7B5CF5}
-.form-presa a{color:#C4B5FD}
-</style>
-
-
-<script>
-/* Vercel Web Analytics (versione per siti statici): lo script arriva
-   dall'endpoint di Vercel e funziona solo sul dominio pubblicato
-   (in locale da' 404, e' atteso). Parte solo dopo il consenso. */
-window.avviaStatistiche=function(){ if(window.__statsAvviate)return; window.__statsAvviate=true;
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  var s=document.createElement('script'); s.defer=true; s.src='/_vercel/insights/script.js'; document.body.appendChild(s);
-};
-</script>
-
-<script src="/assistente.js" defer></script>
 <script src="https://aicookie.vercel.app/e/futureai.js" defer></script>
-<script src="/whatsapp.js" defer></script>
 <script src="/visita.js" defer></script>
-<script src="/report-popup.js" defer></script>
 </body>
 </html>

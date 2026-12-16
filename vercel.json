@@ -15,6 +15,46 @@
       "source": "/report",
       "destination": "/report-gratuito/?da=volantino",
       "permanent": false
+    },
+    {
+      "source": "/prenotazioni",
+      "destination": "/intelligenza-artificiale/#prenotazioni",
+      "permanent": false
+    },
+    {
+      "source": "/prenotazioni/",
+      "destination": "/intelligenza-artificiale/#prenotazioni",
+      "permanent": false
+    },
+    {
+      "source": "/consulente-ai",
+      "destination": "/intelligenza-artificiale/",
+      "permanent": false
+    },
+    {
+      "source": "/consulente-ai/",
+      "destination": "/intelligenza-artificiale/",
+      "permanent": false
+    },
+    {
+      "source": "/automazioni",
+      "destination": "/intelligenza-artificiale/#automazioni",
+      "permanent": false
+    },
+    {
+      "source": "/automazioni/",
+      "destination": "/intelligenza-artificiale/#automazioni",
+      "permanent": false
+    },
+    {
+      "source": "/chiamate-ai",
+      "destination": "/intelligenza-artificiale/#telefono",
+      "permanent": false
+    },
+    {
+      "source": "/chiamate-ai/",
+      "destination": "/intelligenza-artificiale/#telefono",
+      "permanent": false
     }
   ],
   "rewrites": [
