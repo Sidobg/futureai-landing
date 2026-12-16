@@ -179,6 +179,17 @@ select.campo{appearance:none;background:#1C1C20 url("data:image/svg+xml,%3Csvg x
 .pd-firma span{color:#A6A6AE}.pd-firma svg{width:118px;height:auto;margin-top:-13px}
 .pd-legale{border-top:1px solid #2A2A2F;padding-top:22px;display:grid;gap:8px}
 .pd-legale p{font-size:14px;color:#9A9AA3;max-width:86em}.pd-legale a{color:#C6C6CC;text-underline-offset:3px}
+/* ================= firma gigante in fondo: vetro liquido dentro le lettere ================= */
+.fg{position:relative;display:grid;grid-template-columns:318.5fr 60.45fr;column-gap:2.9%;align-items:end;margin:clamp(30px,4vw,56px) calc(-1*var(--g)) -34px;padding:clamp(34px,5vw,80px) var(--g) clamp(44px,5vw,84px);overflow:hidden;background:linear-gradient(#111113,#0A0A0B 30%);-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.fg svg{display:block;width:100%;height:auto;overflow:visible;transition:opacity .5s}
+.fg svg path{fill:rgb(255 122 43/.05);stroke:#7A4A2C;stroke-width:1.4px;vector-effect:non-scaling-stroke}
+.fg-a{position:relative;bottom:-.1%}
+.fg.vivo svg{opacity:0}
+.fg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:759px){
+.fg{display:block;margin-top:34px;padding:30px var(--g) 46px}
+.fg-a{width:56%!important;margin:6% 0 0 auto}
+}
 @media(min-width:700px){.pd-griglia{grid-template-columns:1fr 1fr}}
 @media(min-width:1100px){.pd-griglia{grid-template-columns:1.25fr .8fr .9fr 1.25fr;gap:56px}}
 
@@ -336,6 +347,7 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
   <a class="pd-firma" href="https://www.futureai.it" aria-label="Sito realizzato da FUTURE AI"><span>Sito realizzato da</span><svg class="fai-firma__segno" viewBox="-10.6 -48.0 394.1 156.0" aria-hidden="true" focusable="false"><path fill="currentColor" d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09ZM13.4 0V3H4.43V0Z"/></svg></a>
   <div class="pd-legale"><p>© 2026 FUTURE AI di Sidoni Manuel · P.IVA 04923480166 · Via Piave 5E, Rovetta (BG) · <a href="/privacy/">Privacy</a> · <a href="#cookie" id="apriCookie">Cookie</a></p>
   <p>Trasparenza IA: sono generati con intelligenza artificiale i video dell’hamburger e della città nella pagina Siti web, le voci della telefonata nella pagina Mondo AI e la grafica del gioco FUTURE AI. FUTURE AI lavora nel rispetto del Regolamento UE 2024/1689 (AI Act).</p></div>
+  <div class="fg" id="fg" aria-hidden="true"><svg class="fg-f" viewBox="-8.6 -46 318.5 147"><path d="M211.9 100V0H242.58Q250.25 0 254.18 3.49Q258.1 6.99 259.43 13.27Q260.77 19.55 260.77 28.01Q260.77 36.19 258.69 41.08Q256.62 45.97 250.88 47.84Q255.6 48.81 257.5 52.53Q259.4 56.25 259.4 62.16V100H239.69V60.85Q239.69 56.48 237.9 55.43Q236.11 54.38 232.13 54.38V100ZM75.18 100.91Q62.68 100.91 56.77 93.89Q50.86 86.88 50.86 73.24V0H70.29V72.44Q70.29 74.94 70.58 77.24Q70.86 79.55 71.88 81.02Q72.9 82.5 75.18 82.5Q77.51 82.5 78.53 81.05Q79.55 79.6 79.81 77.27Q80.06 74.94 80.06 72.44V0H99.5V73.24Q99.5 86.88 93.59 93.89Q87.68 100.91 75.18 100.91ZM178.71 100.91Q166.21 100.91 160.3 93.89Q154.4 86.88 154.4 73.24V0H173.83V72.44Q173.83 74.94 174.11 77.24Q174.4 79.55 175.42 81.02Q176.44 82.5 178.71 82.5Q181.04 82.5 182.07 81.05Q183.09 79.6 183.34 77.27Q183.6 74.94 183.6 72.44V0H203.03V73.24Q203.03 86.88 197.12 93.89Q191.21 100.91 178.71 100.91ZM268.56 100V0H308.56V19.32H288.9V38.81H307.76V57.61H288.9V80.51H309.86V100ZM4.43 100V27H12.4V19H4.43V14H15.4V4H23.4V0H44.43V19.49H24.55V35.4H43.41V54.66H24.55V100ZM116.95 100V19.2H105.07V0H148.82V19.2H136.95V100ZM232.24 37.05H237.07Q241.22 37.05 241.22 28.01Q241.22 22.16 240.31 20.34Q239.4 18.52 236.9 18.52H232.24ZM6.4 -17H18.4V-5H6.4ZM25.4 -31H34.4V-22H25.4ZM-8.6 -9H-1.6V-2H-8.6ZM38.4 -46H44.4V-40H38.4ZM13.4 0V3H4.43V0Z"/></svg><svg class="fg-a" viewBox="321.02 58 60.45 48"><path d="M326.02 58H376.47C379.23 58 381.47 60.24 381.47 63V101C381.47 103.76 379.23 106 376.47 106H326.02C323.26 106 321.02 103.76 321.02 101V63C321.02 60.24 323.26 58 326.02 58ZM334.6 100H341.21L341.63 94.51H345.73L346.21 100H352.65L349.42 66H337.89ZM361.9 100H368.47V66H361.9ZM342.12 89.09 343.41 71.8H343.72L345.21 89.09Z"/></svg></div>
 </footer>
 <dialog class="mn" id="menu" aria-label="Menu">
   <div class="mn-testa"><img src="/img/logo-intro.webp" alt="" width="40" height="40"><button class="mn-tasto" id="chiudiMenu">Chiudi<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 2.500l11 11M13.500 2.500l-11 11" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
@@ -412,6 +424,9 @@ f.onsubmit=function(x){x.preventDefault();var c=controlla(f),b=f.querySelector('
 if(c!==true)return dici(c.type==='checkbox'?'Manca la spunta sulla privacy.':'Controlla l’indirizzo email.',2600);
 b.disabled=true;dici('Invio…');spedisci({name:'Richiesta dal piè di pagina',azienda:'',email:f.querySelector('[type=email]').value.trim(),servizio:'Ti richiamiamo noi',message:'Richiesta di essere ricontattati dal piè di pagina del sito.'})
 .then(function(){dici('Fatto. Ti scrivo entro 24 ore lavorative.',6000);f.reset()}).catch(function(r){console.error('Invio non riuscito:',r&&r.status);dici('Non è partita: scrivimi a info@futureai.it',8000)}).then(function(){b.disabled=false})}})();
+/* firma gigante in fondo: il suo programma si scarica solo quando ci si avvicina */
+(function(){var z=$('#fg');if(!z||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();var s=document.createElement('script');s.src='/fondo.js?v=fe00bb9b';document.head.appendChild(s)},{rootMargin:'700px 0px'}).observe(z)})();
 /* ---------- tubi di luce in tutto il sito: seguono il mouse; sul telefono seguono il dito e, quando si alza, corrono sui bordi ---------- */
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -427,7 +442,7 @@ b.disabled=true;dici('Invio…');spedisci({name:'Richiesta dal piè di pagina',a
   /* sui fondi chiari la luce si spegne: i testi scuri devono restare leggibili */
   function fondo(){
     var e=document.elementFromPoint(Math.max(1,Math.min(W-2,hx)),Math.max(1,Math.min(H-2,hy)));chiaro=false;
-    while(e&&e!==document.documentElement){if(e.classList.contains('acceso')||e.classList.contains('fnt')){chiaro=true;return}if(e.classList.contains('studio'))return;
+    while(e&&e!==document.documentElement){if(e.classList.contains('acceso')||e.classList.contains('fnt')||e.classList.contains('fg')){chiaro=true;return}if(e.classList.contains('studio'))return;
       var m=/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(getComputedStyle(e).backgroundColor);
       if(m&&(m[4]===undefined||+m[4]>.6)){chiaro=(.21*m[1]+.72*m[2]+.07*m[3])>118;return}e=e.parentElement}
   }
