@@ -1998,7 +1998,7 @@ f.addEventListener('load',function(){try{[].forEach.call(f.contentDocument.query
   var x=c.getContext('2d'),im=new Image(),R=document.documentElement,calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
   /* tutto in misure della foto (1056 x 1268): tela, ritaglio del robot, testa */
   var TX=1056*.08,TY=-1268*.1,TW=1056*.75,TH=1268*.74,RX=272,RW=416,RH=672,CX=476,CY=270,LR=mouse?138:150;
-  var W=0,H=0,larg=0,resta=0,s=1,raf=0,prima=0,lx=CX,ly=CY,tx=CX,ty=CY,g=0,v=0,su=false,giro=-1,toccato=false,pronta=false;
+  var W=0,H=0,larg=0,resta=0,s=1,raf=0,prima=0,lx=CX,ly=CY,tx=CX,ty=CY,g=0,v=0,su=false,pronta=false;
   function misura(){var r=c.getBoundingClientRect();if(!r.width||Math.abs(r.width-larg)<1)return;larg=r.width;var d=Math.min(devicePixelRatio||1,2);W=c.width=Math.round(r.width*d);H=c.height=Math.round(r.height*d);s=W/TW}
   function cerchio(r){x.beginPath();x.arc(lx,ly,r,0,6.2832)}
   function robot(z){x.drawImage(im,lx+(RX-lx)*z,ly-ly*z,RW*z,RH*z)}
@@ -2018,24 +2018,22 @@ f.addEventListener('load',function(){try{[].forEach.call(f.contentDocument.query
     x.strokeStyle='rgba(10,5,2,.55)';x.lineWidth=2;cerchio(r-4.5);x.stroke();x.globalAlpha=1}
   function ciclo(o){
     raf=0;var d=prima?Math.min(40,o-prima):16;prima=o;misura();
-    if(giro>=0){giro+=d/4200;if(giro>=1)giro=-1;else{var u=giro*6.2832;tx=CX-Math.sin(u*1.5)*92;ty=165+giro*300+Math.sin(u*2)*18}}
-    var vivo=su||(giro>=0&&giro<.9);
+    var vivo=su;
     if(g<.03&&vivo){lx=tx;ly=ty}
-    var f=calmo?1:1-Math.exp(-d/(giro>=0?110:62));lx+=(tx-lx)*f;ly+=(ty-ly)*f;
+    var f=calmo?1:1-Math.exp(-d/62);lx+=(tx-lx)*f;ly+=(ty-ly)*f;
     /* si apre con una molla, si chiude svelta */
     if(calmo)g=vivo?1:0;else if(vivo){for(var i=0;i<2;i++){v+=((1-g)*260-v*21)*d/2000;g+=v*d/2000}}else{v=0;g=Math.max(0,g-d/190)}
-    disegna();if(vivo||giro>=0||g>0)raf=requestAnimationFrame(ciclo);else prima=0}
+    disegna();if(vivo||g>0)raf=requestAnimationFrame(ciclo);else prima=0}
   function via(){if(pronta&&!raf&&!document.hidden)raf=requestAnimationFrame(ciclo)}
   function segno(){R.classList.toggle('lente-su',su)}
   function punta(a,b,dito){if(!pronta)return;var r=c.getBoundingClientRect(),X=TX+(a-r.left)/r.width*TW,Y=TY+(b-r.top)/r.height*TH;
     /* col dito la lente sta un po' sopra, altrimenti la mano la copre */
     var ex=(X-CX)/250,ey=(Y-285)/(dito?390:330),dentro=ex*ex+ey*ey<1;
-    clearTimeout(resta);if(dentro){tx=X;ty=dito?Math.max(120,Y-LR*.9):Y;toccato=true;giro=-1}if(dentro||su){su=dentro;segno();via()}}
+    clearTimeout(resta);if(dentro){tx=X;ty=dito?Math.max(120,Y-LR*.9):Y}if(dentro||su){su=dentro;segno();via()}}
   function lascia(){su=false;segno()}
-  /* si fa vedere da sola: una volta sul computer, ogni tanto sul telefono */
-  function mostra(){if(!su&&giro<0&&!document.hidden&&scrollY<innerHeight*.35&&!document.querySelector('dialog[open],.inv.su')&&c.getBoundingClientRect().width){giro=0;via()}}
+  /* non parte mai da sola (Manuel, 17/12/2026): solo col mouse sopra la faccia, o col dito sul telefono */
   function parti(){
-    pronta=true;misura();if(!calmo){setTimeout(function(){if(!toccato)mostra()},1400);if(!mouse)setInterval(mostra,11000)}
+    pronta=true;misura();
     addEventListener('pointermove',function(e){if(e.pointerType!=='touch')punta(e.clientX,e.clientY)},{passive:true});R.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')lascia()});
     ['touchstart','touchmove'].forEach(function(t){addEventListener(t,function(e){var a=e.touches[0];punta(a.clientX,a.clientY,true)},{passive:true})});['touchend','touchcancel'].forEach(function(t){addEventListener(t,function(){if(su){clearTimeout(resta);resta=setTimeout(lascia,1400)}},{passive:true})});
     addEventListener('scroll',function(){if(su&&mouse)lascia()},{passive:true})}
