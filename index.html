@@ -1151,6 +1151,85 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
 @media(min-width:760px){body .fai-ck{left:auto;right:1.5rem}}
 @media(max-width:759px){body .fai-ck{padding:.9rem 1rem 1rem;left:.6rem;right:.6rem;bottom:.6rem}body .fai-ck .fai-ck__testo{font-size:.82rem;line-height:1.4}body .fai-ck .fai-ck__az{margin-top:.7rem;flex-wrap:nowrap}}
 </style>
+<style>
+/* ---- casella «che voto prende il tuo sito?» in apertura ---- */
+.pv{max-width:560px}
+.pv label{display:block;margin-bottom:9px;font-size:19px;font-weight:750;line-height:1.2;color:#fff}
+.pv-c{display:flex;gap:6px;padding:6px;border-radius:16px;background:#fff;transition:box-shadow .25s}
+.pv-c:focus-within{box-shadow:0 0 0 4px rgb(255 106 19/.55)}
+.pv-c input{flex:1;min-width:0;height:50px;padding:0 8px 0 12px;border:0;border-radius:10px;background:none;color:#0A0A0B;font:600 18px/1 'Archivo',system-ui,sans-serif;outline:0}
+.pv-c input::placeholder{color:#6B6B74;opacity:1;font-weight:500}
+.pv-c button{flex:none;height:50px;padding:0 20px;border-radius:11px;background:#FF6A13;color:#170800;font:750 17px/1 'Archivo',system-ui,sans-serif;transition:background-color .25s,transform .16s}
+.pv-c button:active{transform:scale(.97)}
+.pv .pv-e{margin:9px 0 0;font-size:16px;font-weight:650;line-height:1.35;color:#FFB27A}.pv .pv-e:empty{display:none}
+.pv .pv-n{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:3px 0 0;font-size:15px;color:#D6D6DB}
+.pv-n button{min-height:44px;padding:0;color:#FFB27A;font:650 15px/1.2 'Archivo',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){.pv-c button:hover{background:#FF8A3D}}
+@media(max-width:759px){.elica .testo .cosa{margin-bottom:13px}.elica .testo{padding-bottom:6px}.pv label{margin-bottom:8px;font-size:18px}}
+@media(max-width:759px) and (max-height:640px){.pv-c input,.pv-c button{height:46px}}
+/* schermi bassi: «Non ho un sito» sale accanto alla domanda, così la casella resta tutta dentro */
+@media(max-width:759px) and (max-height:610px),(min-width:760px) and (max-height:860px){
+  .pv{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}.pv-c,.pv .pv-e{grid-column:1/-1}.pv-c{order:2}.pv .pv-e{order:3}
+  .pv label{margin:0}.pv .pv-n{margin:0;justify-content:flex-end}.pv-n span{display:none}
+}
+@media(max-width:759px) and (max-height:610px){.pv label{font-size:16px}.pv-n button{font-size:14px}.elica .testo .cosa{margin-bottom:2px}.elica .testo{padding-bottom:12px}}
+@media(min-width:1000px) and (max-height:860px){.elica .testo .cosa{margin-bottom:1svh}}
+@media(min-width:1000px) and (max-height:700px){.elica .testo{top:calc(var(--sotto,240px) + 100svh*.045)}.elica .testo h1{margin-bottom:1.2svh}}
+
+/* ---- la finestra del risultato ---- */
+.pr{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#0A0A0B;color:#fff;font-family:'Archivo',system-ui,sans-serif;overflow:hidden}
+.pr[open]{display:flex;flex-direction:column;animation:prsu .4s cubic-bezier(.16,1,.3,1)}@keyframes prsu{from{opacity:0;transform:translateY(3%)}}
+.pr::backdrop{background:rgb(0 0 0/.8)}
+.pr-su{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:8px 12px 8px 20px}
+.pr-su p{min-width:0;overflow:hidden;font-size:18px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.pr-su button{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:12px;background:#222226;color:#fff}.pr-su svg{width:17px}
+.pr-corpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px max(28px,env(safe-area-inset-bottom))}
+.pr-n{position:relative;height:214px;margin:0 -20px}.pr-voto canvas{display:block;width:100%;height:100%}
+.pr-n span{position:absolute;bottom:24px;color:#C6C6CC;font-size:20px;font-weight:650;transition:opacity .5s .9s}.pr.cerca .pr-n span{opacity:0;transition:none}
+.pr h2{margin:10px 0 0;font-size:clamp(30px,8.4vw,42px);font-weight:850;font-stretch:78%;line-height:1;letter-spacing:-.022em;text-wrap:balance;outline:0}
+.pr-voti{display:grid;gap:13px;margin:20px 0 0;padding:0;list-style:none}
+.pr-voti li{display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:baseline;font-size:17px;font-weight:600}
+.pr-voti b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.pr-voti i{grid-column:1/-1;height:8px;border-radius:2px;background:#2A2A30;overflow:hidden}
+.pr-voti i::before{content:'';display:block;height:100%;width:100%;background:#FF6A13;transform-origin:0 50%;transform:scaleX(var(--v,0));transition:transform 1s cubic-bezier(.16,1,.3,1) var(--r,0s)}
+.pr.cerca .pr-voti i::before{width:26%;transform:none;transition:none;animation:prcerca 1.1s var(--r,0s) cubic-bezier(.6,0,.4,1) infinite alternate}@keyframes prcerca{to{transform:translateX(285%)}}
+.pr.cerca .pr-voti b{color:#8E8E97}
+.pr.cerca .pr-dx,.pr.senza .pr-voti,.pr.senza .pr-n,.pr.senza .pr-cose,.pr.fatto .pr-cose{display:none}
+.pr-dx{margin-top:34px}
+.pr:not(.cerca) .pr-dx{animation:prdx .6s .5s cubic-bezier(.16,1,.3,1) backwards}@keyframes prdx{from{opacity:0;transform:translateY(22px)}}
+.pr h3{font-size:24px;font-weight:800;font-stretch:84%;line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
+.pr-cose ol{display:grid;gap:20px;margin:18px 0 0;padding:0;list-style:none}
+.pr-cose li b{display:block;font-size:19px;font-weight:750;line-height:1.25;text-wrap:balance}
+.pr-cose li p{margin-top:5px;color:#D0D0D6;font-size:17px;line-height:1.45;text-wrap:pretty}
+.pr-cose>p{margin-top:18px;font-size:17px;font-weight:650;color:#FFB27A}
+.pr-f{margin-top:30px;padding:24px 20px 20px;border-radius:20px;background:#FF6A13;color:#170800}
+.pr-f>p{margin-top:9px;font-size:17px;line-height:1.42;text-wrap:pretty}
+.pr-campi{display:grid;gap:8px;margin-top:17px}
+.pr-f input{width:100%;min-width:0;height:54px;padding:0 15px;border:0;border-radius:12px;background:#fff;color:#0A0A0B;font:600 17px/1 'Archivo',system-ui,sans-serif}
+.pr-f input::placeholder{color:#6B6B74;opacity:1;font-weight:500}
+.pr-f input:focus-visible{outline:3px solid #170800;outline-offset:2px}
+.pr-f input[aria-invalid]{box-shadow:inset 0 0 0 3px #170800}
+.pr-f button{height:56px;padding:0 22px;border-radius:12px;background:#170800;color:#fff;font:750 17px/1.1 'Archivo',system-ui,sans-serif;transition:background-color .25s,transform .16s}
+.pr-f button:active{transform:scale(.98)}.pr-f button:disabled{opacity:.75;cursor:default}
+.pr-f .pr-e{font-weight:750}.pr-f .pr-e:empty{display:none}
+.pr-f small{display:block;margin-top:12px;font-size:15px;line-height:1.4}.pr-f a{color:inherit}
+.pr-giu{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:58px;border-radius:14px;background:#fff;color:#0A0A0B;font:750 18px/1 'Archivo',system-ui,sans-serif;box-shadow:0 14px 44px 8px #0A0A0B;transition:transform .4s cubic-bezier(.16,1,.3,1),visibility .4s}
+.pr-giu.via,.pr.cerca .pr-giu,.pr.senza .pr-giu,.pr.fatto .pr-giu{transform:translateY(150%);visibility:hidden}
+.pr :focus-visible{outline-color:#fff}
+@media(hover:hover){.pr-su button:hover{background:#3A3A42}.pr-f button:hover{background:#3A1600}}
+@media(min-width:900px){
+  .pr{inset:0;width:min(1120px,calc(100% - 64px));height:min(760px,calc(100dvh - 48px));margin:auto;border-radius:26px}
+  .pr-su{min-height:76px;padding:12px 16px 8px 40px}.pr-su p{font-size:20px}
+  .pr-corpo{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:56px;padding:0 40px 40px}
+  .pr-voto{position:sticky;top:0;align-self:start}
+  .pr-n{height:250px;margin:0 0 0 -40px}.pr-n span{bottom:28px;font-size:22px}
+  .pr.cerca .pr-corpo{grid-template-columns:minmax(0,1fr)}.pr.cerca .pr-n{margin-right:-40px}.pr.cerca h2{font-size:52px}
+  .pr h2{font-size:40px;margin-top:12px}.pr-dx{margin-top:6px}.pr-giu{display:none}
+  .pr.senza .pr-corpo,.pr.fatto.solo .pr-corpo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center}
+  .pr.senza h2{font-size:58px}.pr.senza .pr-voto{position:static;align-self:center}.pr.senza .pr-dx{margin:0}.pr.senza .pr-f{margin:0}
+}
+@media(prefers-reduced-motion:reduce){.pr[open],.pr:not(.cerca) .pr-dx,.pr.cerca .pr-voti i::before{animation:none}.pr-voti i::before,.pr-giu{transition:none}}
+</style>
 </head>
 <body>
 <header class="barra">
@@ -1166,7 +1245,12 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
     <div class="testo" id="testo">
       <h1>Sono Manuel, esperto di <span class="fa" data-t="intelligenza artificiale."><span class="fa-t">intelligenza artificiale.</span><i class="fa-l" aria-hidden="true"></i></span></h1>
       <p class="cosa">Costruisco gestionali completi, CRM, siti, videogiochi e tutto ciò che riguarda l’AI.</p>
-      <a class="vai" href="/report-gratuito/">Ricevi il report gratuito<span aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a>
+      <form class="pv" id="prova" novalidate>
+        <label for="pvS">Che voto prende il tuo sito?</label>
+        <div class="pv-c"><input id="pvS" name="sito" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="iltuosito.it" aria-describedby="pvE"><button type="submit">Scoprilo</button></div>
+        <p class="pv-e" id="pvE" role="status"></p>
+        <p class="pv-n"><span>Gratis, in pochi secondi.</span> <button type="button" id="pvNo">Non ho un sito</button></p>
+      </form>
     </div>
     <div class="griglia" id="griglia">
       <div class="anta a-siti"><a class="apri" href="/siti-web/"><span class="foto"><span class="fnt"><i class="fnt-b"></i><video data-src="/img/siti/v/linda-d.mp4" data-m="/img/m/linda-s.mp4" poster="/img/siti/v/linda-d.webp" width="1280" height="760" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span></span><span class="vert" aria-hidden="true">Siti web</span><span class="fr"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span><span class="sr">Siti web</span></a><div class="dentro"><b>Siti web</b><p>Chi ti cerca decide in pochi secondi se chiamare te o un altro. <span class="piu">Ti disegno un sito da zero, veloce dal telefono, che spiega bene cosa fai e porta la gente a scriverti.</span></p><div class="fai"><a class="vedi" href="/siti-web/">Guarda i siti<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><a class="scrivi" href="https://wa.me/393272727775?text=Ciao%20Manuel%2C%20vorrei%20parlarti%20di%20un%20sito%20web." target="_blank" rel="noopener">Scrivimi</a></div></div></div>
@@ -1881,7 +1965,7 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
 })();
 /* ---------- invito al report gratuito: dopo 10 secondi sul sito, al primo scorrimento, la finestra si costruisce a tessere ---------- */
 (function(){
-  var CHIAVE='futureai-invito',ATTESA=10000,GIORNI=7,M={s:0,q:0,v:0},via=/report-gratuito|contatti|privacy/.test(location.pathname)||!!document.getElementById('rgForm');
+  var CHIAVE='futureai-invito',ATTESA=8000,GIORNI=7,M={s:0,q:0,v:0},via=/report-gratuito|contatti|privacy/.test(location.pathname)||!!document.getElementById('rgForm');
   try{M=JSON.parse(localStorage.getItem(CHIAVE))||M}catch(e){}
   if(Date.now()-M.v>GIORNI*864e5)M.v=0;
   if(Date.now()-M.q>18e5)M.s=0; /* visita nuova dopo mezz'ora */
@@ -1892,7 +1976,7 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
   function secondi(){return M.s+(dal?Date.now()-dal:0)}
   function salva(){if(!stato){M.s=secondi();dal=document.hidden?0:Date.now();scrivi()}}
   document.addEventListener('visibilitychange',function(){if(document.hidden)salva();else dal=Date.now()});addEventListener('pagehide',salva);
-  function occupato(){var a=document.activeElement,c=document.getElementById('ctCard'),r=c&&c.getBoundingClientRect();return document.querySelector('dialog[open]')||(a&&/INPUT|TEXTAREA|SELECT|IFRAME/.test(a.tagName))||(r&&r.top<innerHeight&&r.bottom>0)}
+  function occupato(){var s=document.getElementById('pvS'),a=document.activeElement,c=document.getElementById('ctCard'),r=c&&c.getBoundingClientRect();return document.querySelector('dialog[open]')||(s&&s.value)||(a&&/INPUT|TEXTAREA|SELECT|IFRAME/.test(a.tagName))||(r&&r.top<innerHeight&&r.bottom>0)}
   function crea(){
     box=document.createElement('div');box.className='inv';box.innerHTML='<div class="inv-velo"></div><canvas aria-hidden="true"></canvas><div class="inv-f" role="dialog" aria-labelledby="invT"><div class="inv-fondo"></div>'+
       '<div class="inv-t"><h2 id="invT"><span data-da="-60,40,-9">Come</span> <span data-da="30,-50,7">ti</span> <span data-da="70,30,-6">vede</span> <span class="ar" data-da="-40,60,8">chi</span> <span class="ar" data-da="20,70,-8">ti</span> <span class="ar" data-da="80,-20,9">cerca?</span></h2>'+
@@ -1922,7 +2006,7 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
       da=da.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,30)||'finestra';er.textContent='';bt.disabled=true;bt.textContent='Invio…';
       fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sito:senza?'':v('sito'),senza_sito:senza,attivita:senza?v('attivita'):'',citta:senza?v('citta'):'',obiettivo:senza?'Non ha un sito. Lavoro: '+v('lavoro')+'.':'',nome:'',whatsapp:'',email:v('email'),privacy:true,da:da,ms:ATTESA+Date.now()-nata})})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.errore||'')})})
-      .then(function(){var k=document.createElement('div');k.className='inv-ok';k.tabIndex=-1;k.innerHTML='<h2>Arrivata. <span class="ar">Ci penso io.</span></h2><p></p><button class="inv-si" type="button">Torna al sito</button>';
+      .then(function(){var k=document.createElement('div');k.className='inv-ok';if(window.futureaiPasso)futureaiPasso('ha chiesto il report');k.tabIndex=-1;k.innerHTML='<h2>Arrivata. <span class="ar">Ci penso io.</span></h2><p></p><button class="inv-si" type="button">Torna al sito</button>';
         k.querySelector('p').textContent='Guardo '+(senza?v('attivita'):v('sito').replace(/^https?:\/\/(www\.)?|^www\./i,'').split('/')[0])+' di persona e ti mando il report a '+v('email')+'.';k.querySelector('button').onclick=chiudi;
         var a=box.querySelector('.inv-t');a.textContent='';a.appendChild(k);misura();disegna();k.focus()})
       .catch(function(r){er.textContent=r.message&&!/fetch|network|load/i.test(r.message)?r.message:'Non è partita: riprova, o scrivimi a info@futureai.it';bt.disabled=false;bt.textContent='Invia'})};
@@ -1967,13 +2051,11 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
     if(stato===4&&p<=0){stato=5;box.remove();document.documentElement.classList.remove('inv-copre');return}
     raf=requestAnimationFrame(giro);
   }
-  function apri(){stato=2;M.v=Date.now();scrivi();box.classList.add('su');misura();fermo=ult=performance.now();raf=requestAnimationFrame(giro)}
+  function apri(){stato=2;M.v=Date.now();scrivi();box.classList.add('su');misura();g=1;fermo=ult=performance.now();raf=requestAnimationFrame(giro)}
   function chiudi(){if(stato!==3)return;stato=4;box.classList.remove('fatta');ult=0;if(F.contains(document.activeElement))document.activeElement.blur();raf=requestAnimationFrame(giro)}
   /* le immagini si caricano poco prima, cosi' non pesano sull'apertura del sito */
-  var pronta=setInterval(function(){if(document.hidden||secondi()<ATTESA-2500)return;if(!box)crea();if(secondi()>=ATTESA){stato=1;sy=scrollY;M.s=ATTESA;clearInterval(pronta)}},400);
-  addEventListener('scroll',function(){
-    var dy=Math.abs(scrollY-sy);sy=scrollY;if(stato===1){if(dy>1&&dy<H*3+3000&&!occupato())apri();else return}
-    if(stato===2){g=Math.min(1,g+dy/620);fermo=performance.now()}},{passive:true});
+  /* esce da sola dopo 8 secondi, anche a chi sta fermo; se sta scrivendo, ha il menu aperto o ha gia' provato il sito, non disturba */
+  var pronta=setInterval(function(){if(stato||window.futureaiProvato)return clearInterval(pronta);if(document.hidden||secondi()<ATTESA-2500)return;if(!box)crea();if(secondi()>=ATTESA&&!occupato())apri()},400);
   addEventListener('resize',function(){if(stato===2||stato===3){misura();disegna()}});
 })();
 })();
@@ -2048,5 +2130,106 @@ window.avviaStatistiche=function(){if(window.__statsAvviate)return;window.__stat
 </script>
 <script src="https://aicookie.vercel.app/e/futureai.js" defer></script>
 <script src="/visita.js" defer></script>
+<dialog class="pr" id="esito" aria-labelledby="prT">
+  <div class="pr-su"><p id="prSito"></p><button type="button" id="prX" aria-label="Chiudi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div class="pr-corpo" id="prCorpo">
+    <div class="pr-voto">
+      <div class="pr-n" aria-hidden="true"><canvas id="prQ"></canvas><span id="prSu">su 100</span></div>
+      <h2 id="prT" tabindex="-1"></h2>
+      <ul class="pr-voti" id="prVoti"></ul>
+    </div>
+    <div class="pr-dx">
+      <section class="pr-cose" id="prCose"></section>
+      <form class="pr-f" id="prF" novalidate></form>
+    </div>
+  </div>
+  <button type="button" class="pr-giu" id="prGiu">Voglio il report completo</button>
+</dialog>
+<script>
+/* «Che voto prende il tuo sito?»: chiede a /api/prova-sito, mostra il voto fatto di quadratini (quelli della F del logo),
+   e solo dopo propone il report completo scritto da Manuel (stessa richiesta di prima: /api/report). */
+(function(){
+  var $=function(i){return document.getElementById(i)},fo=$('prova'),d=$('esito');if(!fo||!d||!d.showModal)return;
+  var campo=$('pvS'),er=$('pvE'),cv=$('prQ'),x=cv.getContext('2d'),corpo=$('prCorpo'),F=$('prF'),giu=$('prGiu'),T=$('prT'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var AREE=['Velocità','Dal telefono','Su Google','Per le IA'],giro=0,nata=Date.now(),sito='';
+  /* visita.js: segna il passaggio nella visita (solo il fatto, mai quale sito) */
+  function passo(n){if(window.futureaiPasso)futureaiPasso(n)}
+  function el(n,t,c){var e=document.createElement(n);if(t!=null)e.textContent=t;if(c)e.className=c;return e}
+
+  /* ---- quadratini ---- */
+  var W=0,H=0,D=1,q=8,cols=0,righe=0,P=[],raf=0,ult=0,t0=0,modo='cerca',num='';
+  function misura(){var r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;q=W<520?8:9;cols=Math.ceil(W/q);righe=Math.floor(H/q)}
+  function caso(i){var a=Math.sin(i*127.1)*43758.5;return a-Math.floor(a)}
+  function forma(t){ /* dove vanno i quadratini per scrivere il voto */
+    var c=document.createElement('canvas'),k=c.getContext('2d',{willReadFrequently:true});c.width=cols;c.height=righe;k.font='850 '+Math.round(righe*1.14)+'px Archivo, Arial Narrow, sans-serif';try{k.fontStretch='condensed'}catch(e){}
+    k.textBaseline='alphabetic';var m=k.measureText(t),a=m.actualBoundingBoxAscent;k.fillText(t,5,Math.round((righe+a)/2));
+    var z=k.getImageData(0,0,cols,righe).data,o=[];for(var y=0;y<righe;y++)for(var i=0;i<cols;i++)if(z[(y*cols+i)*4+3]>120)o.push([i*q,y*q]);
+    var s=1e9,u=0;o.forEach(function(m){s=Math.min(s,m[0]);u=Math.max(u,m[0])});o.forEach(function(m){m[0]+=(innerWidth<900?20:40)-s});$('prSu').style.left=(u-s+q+(innerWidth<900?20:40)+12)+'px';return o}
+  function semina(){P=[];for(var i=0;i<150;i++)P.push({x:Math.floor(caso(i)*cols)*q,y:Math.floor(caso(i+500)*righe)*q,f:caso(i+900),k:i%7===0?'#fff':i%3===0?'#FF9A3D':'#FF6A13'})}
+  function componi(t){var o=forma(t),v=P;P=o.map(function(m,i){var s=v[i%v.length]||{x:W/2,y:H/2};return {sx:s.x,sy:s.y,x:m[0],y:m[1],r:m[0]/W*.45+caso(i)*.35,k:caso(i+77)<.05?'#FFB27A':'#FF6A13'}});modo='voto';t0=performance.now()}
+  function disegna(o){
+    raf=0;if(!d.open)return;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);var s=(o-t0)/1000,g=q-1.4,vivo=true;
+    if(modo==='cerca'){
+      /* una colonna di luce passa e accende i quadratini che incontra */
+      var lx=((s*.62)%1.25-.12)*W;for(var i=0;i<P.length;i++){var p=P[i],dist=lx-p.x,l=dist<0?0:Math.max(0,1-dist/(W*.42));x.globalAlpha=.13+.87*l;x.fillStyle=p.k;x.fillRect(p.x,p.y,g,g)}
+      if(!calmo)for(var y=0;y<righe;y++){x.globalAlpha=.5+.5*caso(y+Math.floor(s*14));x.fillStyle='#FFE2C6';x.fillRect(Math.floor(lx/q)*q,y*q,g,g)}
+    }else{vivo=false;for(var j=0;j<P.length;j++){var b=P[j],u=calmo?1:Math.max(0,Math.min(1,(s-b.r)/.75)),e=1-Math.pow(1-u,4);if(u<1)vivo=true;x.globalAlpha=Math.min(1,.2+u);x.fillStyle=b.k;x.fillRect(b.sx+(b.x-b.sx)*e,b.sy+(b.y-b.sy)*e,g,g)}}
+    x.globalAlpha=1;if(vivo&&!(calmo&&modo==='cerca'))raf=requestAnimationFrame(disegna)}
+  function via(){if(!raf)raf=requestAnimationFrame(disegna)}
+  addEventListener('resize',function(){if(!d.open||d.classList.contains('senza'))return;misura();if(modo==='voto'&&num){P=[];componi(num);t0=-1e6}else semina();via()});
+
+  /* ---- finestra ---- */
+  function voti(l){var u=$('prVoti');u.textContent='';AREE.forEach(function(n,i){var v=l&&l[i],li=el('li');li.append(el('span',v?v.nome:n),el('b',v?v.voto:'…'));var b=el('i');b.style.setProperty('--r',(i*.12)+'s');li.append(b);u.append(li);if(v){b.offsetWidth;requestAnimationFrame(function(){b.style.setProperty('--v',v.voto/100)})}})}
+  function apri(classe){window.futureaiProvato=true;try{var m=JSON.parse(localStorage.getItem('futureai-invito'))||{s:0,q:0};m.v=Date.now();localStorage.setItem('futureai-invito',JSON.stringify(m))}catch(e){}
+    d.className='pr '+classe;if(!d.open)d.showModal();corpo.scrollTop=0;document.documentElement.style.overflow='hidden';nata=Date.now()}
+  function chiudi(){d.close()}
+  $('prX').onclick=chiudi;d.addEventListener('click',function(e){if(e.target===d)chiudi()});
+  d.addEventListener('close',function(){giro++;document.documentElement.style.overflow='';cancelAnimationFrame(raf);raf=0});
+  function frase(v){return v>=85?'È messo bene. Si può rifinire.':v>=70?'Buona base, qualcosa da sistemare.':v>=50?'C’è margine per farlo rendere di più.':'Può rendere molto più di così.'}
+
+  function modulo(senza,testa,testo){
+    F.textContent='';F.append(el('h3',testa),el('p',testo));var c=el('div',null,'pr-campi');
+    function campoDi(n,p,t,a,m){var i=el('input');i.name=n;i.type=t;i.placeholder=p;i.setAttribute('aria-label',p);i.autocomplete=a;i.maxLength=m;c.append(i)}
+    if(senza){campoDi('lavoro','Che lavoro fai?','text','organization-title',80);campoDi('attivita','Nome dell’attività','text','organization',60);campoDi('citta','Paese o città','text','address-level2',40)}
+    campoDi('email','La tua email','email','email',160);var b=el('button','Mandami il report gratis');b.type='submit';c.append(b);
+    var e=el('p',null,'pr-e');e.setAttribute('role','status');var s=el('small','Lo scrivo io e non ti chiamo per vendere. Inviando confermi di aver letto l’'),a=el('a','informativa privacy');a.href='/privacy/';a.target='_blank';a.rel='noopener';s.append(a,'.');F.append(c,e,s);F.dataset.senza=senza?'1':''}
+
+  function risultato(r){
+    sito=r.sito;$('prSito').textContent=r.sito;d.classList.remove('cerca');misura();num=String(r.voto);componi(num);via();voti(r.voti);
+    T.textContent=frase(r.voto);T.setAttribute('aria-label','Voto '+r.voto+' su 100. '+frase(r.voto));
+    var s=$('prCose');s.textContent='';
+    if(r.cose.length){s.append(el('h3',r.cose.length>1?'Da dove partirei':'L’unica cosa che ho trovato'));var o=el('ol');r.cose.forEach(function(k){var li=el('li');li.append(el('b',k.t),el('p',k.d));o.append(li)});s.append(o);if(r.altre)s.append(el('p',r.altre===1?'E c’è un’altra cosa da vedere.':'E ci sono altre '+r.altre+' cose da vedere.'))}
+    else s.append(el('h3','Qui non ho trovato niente da sistemare.'));
+    modulo(false,'Il resto lo guardo io, di persona.','Questo l’ha visto un programma in pochi secondi. Nel report completo trovi anche Google Maps, le recensioni, chi esce prima di te in zona e cosa fare per primo.');
+    corpo.scrollTop=0;T.focus({preventScroll:true});controllaGiu()}
+  function aMano(m){sito=campo.value.trim();d.className='pr senza';T.textContent='Questo lo guardo io.';$('prSito').textContent=sito;modulo(false,m,'Lasciami l’email: lo apro di persona e ti mando il report completo, gratis.');T.focus({preventScroll:true})}
+
+  function no(m){er.textContent=m;campo.setAttribute('aria-invalid','true');campo.focus()}
+  campo.oninput=function(){er.textContent='';campo.removeAttribute('aria-invalid')};
+  fo.onsubmit=function(e){e.preventDefault();var v=campo.value.trim();
+    if(!v)return no('Scrivi l’indirizzo del tuo sito, per esempio fornorossi.it');
+    if(/@/.test(v)||!/^\S+\.\S{2,}$/.test(v))return no('Controlla l’indirizzo, per esempio fornorossi.it');
+    passo('ha provato il sito');campo.blur();var mio=++giro,inizio=Date.now();$('prSito').textContent=v.replace(/^https?:\/\/(www\.)?|^www\./i,'').split('/')[0];T.textContent='Lo sto aprendo.';T.removeAttribute('aria-label');num='';voti();apri('cerca');modo='cerca';t0=performance.now();misura();semina();via();
+    var fasi=['Guardo com’è dal telefono.','Leggo quello che vede Google.','Provo a leggerlo come farebbe un’IA.'],n=0,ti=setInterval(function(){if(mio!==giro||n>=fasi.length)return clearInterval(ti);T.textContent=fasi[n++]},1300);
+    fetch('/api/prova-sito',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sito:v})}).then(function(r){return r.json()}).catch(function(){return {errore:'Non c’è collegamento: riprova fra poco.'}})
+    .then(function(r){setTimeout(function(){clearInterval(ti);if(mio!==giro)return;if(r.ok)return risultato(r);if(r.amano)return aMano(r.errore);chiudi();no(r.errore||'Non sono riuscito ad aprirlo. Riprova.')},Math.max(0,2300-(Date.now()-inizio)))})};
+  $('pvNo').onclick=function(){sito='';$('prSito').textContent='';T.textContent='Anche senza sito, c’è chi ti cerca.';T.removeAttribute('aria-label');modulo(true,'Guardo come ti trovano.','La scheda su Google, le recensioni, chi esce prima di te in zona e cosa rispondono le IA. Poi te lo scrivo.');apri('senza');if(matchMedia('(hover:hover)').matches)F.elements.lavoro.focus();else T.focus({preventScroll:true})};
+
+  F.oninput=function(e){var m=F.querySelector('.pr-e');if(m)m.textContent='';e.target.removeAttribute('aria-invalid')};
+  F.onsubmit=function(e){e.preventDefault();var C=F.elements,m=F.querySelector('.pr-e'),senza=!!F.dataset.senza,b=F.querySelector('button');if(!C.email||b.disabled)return;
+    function v(n){return C[n]?C[n].value.trim():''}function male(n,t){m.textContent=t;C[n].setAttribute('aria-invalid','true');C[n].focus()}
+    if(senza&&!v('lavoro'))return male('lavoro','Scrivi che lavoro fai, per esempio: parrucchiere.');if(senza&&!v('attivita'))return male('attivita','Scrivi il nome, così ti trovo su Google.');if(senza&&!v('citta'))return male('citta','Scrivi in che paese sei.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return male('email','Controlla l’email: è lì che ti mando il report.');
+    b.disabled=true;b.textContent='Invio…';
+    fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sito:senza?'':sito,senza_sito:senza,attivita:v('attivita'),citta:v('citta'),obiettivo:senza?'Non ha un sito. Lavoro: '+v('lavoro')+'.':num?'Ha provato il sito in home: voto '+num+'.':'',nome:'',whatsapp:'',email:v('email'),privacy:true,da:'prova-sito',ms:Date.now()-nata})})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.errore||'')})})
+    .then(function(){passo('ha chiesto il report');var a=v('email');F.textContent='';var h=el('h3','Arrivata. Ci penso io.');h.tabIndex=-1;h.style.outline=0;var k=el('button','Torna al sito');k.type='button';k.style.cssText='width:100%;margin-top:17px';k.onclick=chiudi;F.append(h,el('p','Ti mando il report a '+a+'. Di solito bastano poche ore.'),k);d.classList.add('fatto');h.focus({preventScroll:true});F.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'})})
+    .catch(function(r){m.textContent=r.message&&!/fetch|network|load/i.test(r.message)?r.message:'Non è partita: riprova, o scrivimi a info@futureai.it';b.disabled=false;b.textContent='Mandami il report gratis'})};
+
+  function controllaGiu(){var r=F.getBoundingClientRect();giu.classList.toggle('via',r.top<innerHeight-120)}
+  corpo.addEventListener('scroll',controllaGiu,{passive:true});
+  giu.onclick=function(){F.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'});setTimeout(function(){F.elements.email&&F.elements.email.focus({preventScroll:true})},calmo?0:500)};
+})();
+</script>
 </body>
 </html>

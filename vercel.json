@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/prova-sito.js": { "regions": ["fra1"], "maxDuration": 20 }
+  },
   "redirects": [
     {
       "source": "/(.*)",

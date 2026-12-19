@@ -3,7 +3,7 @@
    Conta solo le PERSONE: la visita parte quando qualcuno scorre, tocca, muove il mouse o usa la tastiera
    (oppure resta 20 secondi con la pagina davanti). I programmi che aprono la pagina e basta non contano.
    Manda a /api/visita (funzione del sito, api/visita.js) solo: pagina, sito di provenienza, «da» del QR/volantino,
-   se arriva da un'altra pagina del sito, quanti secondi resta e fin dove scende nella pagina.
+   se arriva da un'altra pagina del sito, se ha provato il sito o chiesto il report, quanti secondi resta e fin dove scende nella pagina.
    Niente cookie, niente identificativi salvati sul dispositivo (solo la provenienza, per la scheda aperta).
    Sui dispositivi di Manuel non parte: basta aprire una volta futureai.it/?sono-io=1 (?sono-io=0 per riattivarlo).
    ============================================================ */
@@ -48,6 +48,8 @@
     misuraScroll();
     manda('vista');
   }
+  /* un passaggio importante (ha provato il sito, ha chiesto il report): finisce nella visita come una pagina. Mai cosa ha scritto. */
+  window.futureaiPasso = function (nome) { if (!persona) { persona = true; misuraScroll(); manda('vista'); } setTimeout(function () { manda('vista', { p: nome }); }, 400); };
   /* un gesto vero (non simulato) dopo almeno un secondo e mezzo sulla pagina */
   function gesto(ev) {
     if (ev && ev.isTrusted === false) return;
