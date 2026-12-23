@@ -753,6 +753,7 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
 @media(min-width:760px){body .fai-ck{left:auto;right:1.5rem}}
 @media(max-width:759px){body .fai-ck{padding:.9rem 1rem 1rem;left:.6rem;right:.6rem;bottom:.6rem}body .fai-ck .fai-ck__testo{font-size:.82rem;line-height:1.4}body .fai-ck .fai-ck__az{margin-top:.7rem;flex-wrap:nowrap}}
 </style>
+<style>.inv-n .inv-pat{color:#fff;font-weight:650}</style>
 </head>
 <body>
 <main>
@@ -1325,12 +1326,12 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
   function occupato(){var s=document.getElementById('pvS'),a=document.activeElement,c=document.getElementById('ctCard'),r=c&&c.getBoundingClientRect();return document.querySelector('dialog[open]')||(s&&s.value)||(a&&/INPUT|TEXTAREA|SELECT|IFRAME/.test(a.tagName))||(r&&r.top<innerHeight&&r.bottom>0)}
   function crea(){
     box=document.createElement('div');box.className='inv';box.innerHTML='<div class="inv-velo"></div><canvas aria-hidden="true"></canvas><div class="inv-f" role="dialog" aria-labelledby="invT"><div class="inv-fondo"></div>'+
-      '<div class="inv-t"><h2 id="invT"><span data-da="-60,40,-9">Come</span> <span data-da="30,-50,7">ti</span> <span data-da="70,30,-6">vede</span> <span class="ar" data-da="-40,60,8">chi</span> <span class="ar" data-da="20,70,-8">ti</span> <span class="ar" data-da="80,-20,9">cerca?</span></h2>'+
-      '<p data-da="0,40,0">Te lo scrivo in un report gratuito: Google, il sito visto dal telefono e le intelligenze artificiali. Con un voto e le prime cose da sistemare.</p>'+
+      '<div class="inv-t"><h2 id="invT"><span data-da="-60,40,-9">Tu</span> <span data-da="30,-50,7">e</span> <span data-da="50,-30,5">i</span> <span data-da="70,30,-6">tuoi</span> <span data-da="60,40,6">concorrenti,</span> <span class="ar" data-da="-40,60,8">a</span> <span class="ar" data-da="80,-20,9">confronto.</span></h2>'+
+      '<p data-da="0,40,0">Ti mando un report gratuito: come ti trovano i clienti su Google, chi esce prima di te in zona e cosa sistemare per primo.</p>'+
       '<form data-da="0,50,0" novalidate><div class="inv-c" data-con><input name="sito" type="text" inputmode="url" autocomplete="url" maxlength="120" placeholder="Il tuo sito internet" aria-label="Il tuo sito internet"></div>'+
       '<div class="inv-c" data-nosito hidden><input name="lavoro" type="text" autocomplete="organization-title" maxlength="80" placeholder="Che lavoro fai?" aria-label="Che lavoro fai?"><input name="attivita" type="text" autocomplete="organization" maxlength="60" placeholder="Nome attività" aria-label="Nome dell’attività"><input name="citta" type="text" autocomplete="address-level2" maxlength="40" placeholder="Paese" aria-label="Paese"></div>'+
       '<div class="inv-c"><input name="email" type="email" autocomplete="email" maxlength="160" placeholder="La tua email" aria-label="La tua email"><button class="inv-si" type="submit">Invia</button></div></form><p class="inv-e" role="status"></p>'+
-      '<div class="inv-n" data-da="0,30,0"><button type="button" data-senza>Non ho un sito</button><span>Gratis, e non ti chiamo per vendere. Inviando confermi di aver letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>.</span></div></div>'+
+      '<div class="inv-n" data-da="0,30,0"><button type="button" data-senza>Non ho un sito</button><span><b class="inv-pat">Ti arriva solo il report: niente pubblicità, niente telefonate.</b> Inviando confermi di aver letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>.</span></div></div>'+
       '<div class="inv-a" aria-hidden="true"><img data-da="190,-120,34" data-fin="30,2,9" src="/img/report/pagina-3.webp" alt=""><img data-da="60,220,-20" data-fin="4,-5,2" src="/img/report/pagina-2.webp" alt=""><img data-da="-170,160,-38" data-fin="-24,3,-7" src="/img/report/pagina-1.webp" alt=""></div>'+
       '<button class="inv-x" type="button" aria-label="Chiudi l’invito" data-da="20,-20,90"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>';
     document.body.appendChild(box);cv=box.querySelector('canvas');x=cv.getContext('2d');F=box.querySelector('.inv-f');

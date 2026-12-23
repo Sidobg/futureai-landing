@@ -1169,8 +1169,7 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
 @media(max-width:759px) and (max-height:640px){.pv-c input,.pv-c button{height:46px}}
 /* schermi bassi: «Non ho un sito» sale accanto alla domanda, così la casella resta tutta dentro */
 @media(max-width:759px) and (max-height:610px),(min-width:760px) and (max-height:860px){
-  .pv{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}.pv-c,.pv .pv-e{grid-column:1/-1}.pv-c{order:2}.pv .pv-e{order:3}
-  .pv label{margin:0}.pv .pv-n{margin:0;justify-content:flex-end}.pv-n span{display:none}
+  .pv label{margin-bottom:6px}.pv .pv-n{margin:0}
 }
 @media(max-width:759px) and (max-height:610px){.pv label{font-size:16px}.pv-n button{font-size:14px}.elica .testo .cosa{margin-bottom:2px}.elica .testo{padding-bottom:12px}}
 @media(min-width:1000px) and (max-height:860px){.elica .testo .cosa{margin-bottom:1svh}}
@@ -1230,6 +1229,8 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
 }
 @media(prefers-reduced-motion:reduce){.pr[open],.pr:not(.cerca) .pr-dx,.pr.cerca .pr-voti i::before{animation:none}.pr-voti i::before,.pr-giu{transition:none}}
 </style>
+<style>.inv-n .inv-pat{color:#fff;font-weight:650}.pv label{text-wrap:balance}@media(max-width:759px){.pv .pv-n{justify-content:space-between;gap:0 10px;font-size:14px}.pv-n button{font-size:14px}}html.ck-dopo body .fai-ck{visibility:hidden!important}</style>
+<script>(function(){if(innerWidth>=900||scrollY>innerHeight*.8)return;var h=document.documentElement;h.classList.add('ck-dopo');function via(){if(scrollY<innerHeight*.8)return;h.classList.remove('ck-dopo');removeEventListener('scroll',via)}addEventListener('scroll',via,{passive:true})})()</script>
 </head>
 <body>
 <header class="barra">
@@ -1246,10 +1247,10 @@ body .fai-ck .fai-ck__btn:focus-visible{outline:3px solid #FF9A55;outline-offset
       <h1>Sono Manuel, esperto di <span class="fa" data-t="intelligenza artificiale."><span class="fa-t">intelligenza artificiale.</span><i class="fa-l" aria-hidden="true"></i></span></h1>
       <p class="cosa">Costruisco gestionali completi, CRM, siti, videogiochi e tutto ciò che riguarda l’AI.</p>
       <form class="pv" id="prova" novalidate>
-        <label for="pvS">Che voto prende il tuo sito?</label>
-        <div class="pv-c"><input id="pvS" name="sito" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="iltuosito.it" aria-describedby="pvE"><button type="submit">Scoprilo</button></div>
+        <label for="pvS">Ricevi un report gratuito <span>su di te e sui tuoi concorrenti.</span></label>
+        <div class="pv-c"><input id="pvS" name="sito" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="iltuosito.it" aria-describedby="pvE pvP"><button type="submit">Lo voglio</button></div>
         <p class="pv-e" id="pvE" role="status"></p>
-        <p class="pv-n"><span>Gratis, in pochi secondi.</span> <button type="button" id="pvNo">Non ho un sito</button></p>
+        <p class="pv-n"><span id="pvP">Niente pubblicità, niente telefonate.</span> <button type="button" id="pvNo">Non ho un sito</button></p>
       </form>
     </div>
     <div class="griglia" id="griglia">
@@ -1979,12 +1980,12 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
   function occupato(){var s=document.getElementById('pvS'),a=document.activeElement,c=document.getElementById('ctCard'),r=c&&c.getBoundingClientRect();return document.querySelector('dialog[open]')||(s&&s.value)||(a&&/INPUT|TEXTAREA|SELECT|IFRAME/.test(a.tagName))||(r&&r.top<innerHeight&&r.bottom>0)}
   function crea(){
     box=document.createElement('div');box.className='inv';box.innerHTML='<div class="inv-velo"></div><canvas aria-hidden="true"></canvas><div class="inv-f" role="dialog" aria-labelledby="invT"><div class="inv-fondo"></div>'+
-      '<div class="inv-t"><h2 id="invT"><span data-da="-60,40,-9">Come</span> <span data-da="30,-50,7">ti</span> <span data-da="70,30,-6">vede</span> <span class="ar" data-da="-40,60,8">chi</span> <span class="ar" data-da="20,70,-8">ti</span> <span class="ar" data-da="80,-20,9">cerca?</span></h2>'+
-      '<p data-da="0,40,0">Te lo scrivo in un report gratuito: Google, il sito visto dal telefono e le intelligenze artificiali. Con un voto e le prime cose da sistemare.</p>'+
+      '<div class="inv-t"><h2 id="invT"><span data-da="-60,40,-9">Tu</span> <span data-da="30,-50,7">e</span> <span data-da="50,-30,5">i</span> <span data-da="70,30,-6">tuoi</span> <span data-da="60,40,6">concorrenti,</span> <span class="ar" data-da="-40,60,8">a</span> <span class="ar" data-da="80,-20,9">confronto.</span></h2>'+
+      '<p data-da="0,40,0">Ti mando un report gratuito: come ti trovano i clienti su Google, chi esce prima di te in zona e cosa sistemare per primo.</p>'+
       '<form data-da="0,50,0" novalidate><div class="inv-c" data-con><input name="sito" type="text" inputmode="url" autocomplete="url" maxlength="120" placeholder="Il tuo sito internet" aria-label="Il tuo sito internet"></div>'+
       '<div class="inv-c" data-nosito hidden><input name="lavoro" type="text" autocomplete="organization-title" maxlength="80" placeholder="Che lavoro fai?" aria-label="Che lavoro fai?"><input name="attivita" type="text" autocomplete="organization" maxlength="60" placeholder="Nome attività" aria-label="Nome dell’attività"><input name="citta" type="text" autocomplete="address-level2" maxlength="40" placeholder="Paese" aria-label="Paese"></div>'+
       '<div class="inv-c"><input name="email" type="email" autocomplete="email" maxlength="160" placeholder="La tua email" aria-label="La tua email"><button class="inv-si" type="submit">Invia</button></div></form><p class="inv-e" role="status"></p>'+
-      '<div class="inv-n" data-da="0,30,0"><button type="button" data-senza>Non ho un sito</button><span>Gratis, e non ti chiamo per vendere. Inviando confermi di aver letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>.</span></div></div>'+
+      '<div class="inv-n" data-da="0,30,0"><button type="button" data-senza>Non ho un sito</button><span><b class="inv-pat">Ti arriva solo il report: niente pubblicità, niente telefonate.</b> Inviando confermi di aver letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>.</span></div></div>'+
       '<div class="inv-a" aria-hidden="true"><img data-da="190,-120,34" data-fin="30,2,9" src="/img/report/pagina-3.webp" alt=""><img data-da="60,220,-20" data-fin="4,-5,2" src="/img/report/pagina-2.webp" alt=""><img data-da="-170,160,-38" data-fin="-24,3,-7" src="/img/report/pagina-1.webp" alt=""></div>'+
       '<button class="inv-x" type="button" aria-label="Chiudi l’invito" data-da="20,-20,90"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>';
     document.body.appendChild(box);cv=box.querySelector('canvas');x=cv.getContext('2d');F=box.querySelector('.inv-f');
@@ -2143,7 +2144,7 @@ window.avviaStatistiche=function(){if(window.__statsAvviate)return;window.__stat
       <form class="pr-f" id="prF" novalidate></form>
     </div>
   </div>
-  <button type="button" class="pr-giu" id="prGiu">Voglio il report completo</button>
+  <button type="button" class="pr-giu" id="prGiu">Dimmi dove mandarti il report</button>
 </dialog>
 <script>
 /* «Che voto prende il tuo sito?»: chiede a /api/prova-sito, mostra il voto fatto di quadratini (quelli della F del logo),
@@ -2191,8 +2192,8 @@ window.avviaStatistiche=function(){if(window.__statsAvviate)return;window.__stat
     F.textContent='';F.append(el('h3',testa),el('p',testo));var c=el('div',null,'pr-campi');
     function campoDi(n,p,t,a,m){var i=el('input');i.name=n;i.type=t;i.placeholder=p;i.setAttribute('aria-label',p);i.autocomplete=a;i.maxLength=m;c.append(i)}
     if(senza){campoDi('lavoro','Che lavoro fai?','text','organization-title',80);campoDi('attivita','Nome dell’attività','text','organization',60);campoDi('citta','Paese o città','text','address-level2',40)}
-    campoDi('email','La tua email','email','email',160);var b=el('button','Mandami il report gratis');b.type='submit';c.append(b);
-    var e=el('p',null,'pr-e');e.setAttribute('role','status');var s=el('small','Lo scrivo io e non ti chiamo per vendere. Inviando confermi di aver letto l’'),a=el('a','informativa privacy');a.href='/privacy/';a.target='_blank';a.rel='noopener';s.append(a,'.');F.append(c,e,s);F.dataset.senza=senza?'1':''}
+    campoDi('email','La tua email','email','email',160);var b=el('button','Mandami il report');b.type='submit';c.append(b);
+    var e=el('p',null,'pr-e');e.setAttribute('role','status');var s=el('small','Ti arriva solo il report: niente pubblicità, niente telefonate. Inviando confermi di aver letto l’'),a=el('a','informativa privacy');a.href='/privacy/';a.target='_blank';a.rel='noopener';s.append(a,'.');F.append(c,e,s);F.dataset.senza=senza?'1':''}
 
   function risultato(r){
     sito=r.sito;$('prSito').textContent=r.sito;d.classList.remove('cerca');misura();num=String(r.voto);componi(num);via();voti(r.voti);
@@ -2200,7 +2201,7 @@ window.avviaStatistiche=function(){if(window.__statsAvviate)return;window.__stat
     var s=$('prCose');s.textContent='';
     if(r.cose.length){s.append(el('h3',r.cose.length>1?'Da dove partirei':'L’unica cosa che ho trovato'));var o=el('ol');r.cose.forEach(function(k){var li=el('li');li.append(el('b',k.t),el('p',k.d));o.append(li)});s.append(o);if(r.altre)s.append(el('p',r.altre===1?'E c’è un’altra cosa da vedere.':'E ci sono altre '+r.altre+' cose da vedere.'))}
     else s.append(el('h3','Qui non ho trovato niente da sistemare.'));
-    modulo(false,'Il resto lo guardo io, di persona.','Questo l’ha visto un programma in pochi secondi. Nel report completo trovi anche Google Maps, le recensioni, chi esce prima di te in zona e cosa fare per primo.');
+    modulo(false,'Dove ti mando il report?','Questa è solo la prima occhiata. Nel report trovi i tuoi concorrenti in zona, Google Maps, le recensioni e cosa fare per primo. Lo scrivo io, di persona.');
     corpo.scrollTop=0;T.focus({preventScroll:true});controllaGiu()}
   function aMano(m){sito=campo.value.trim();d.className='pr senza';T.textContent='Questo lo guardo io.';$('prSito').textContent=sito;modulo(false,m,'Lasciami l’email: lo apro di persona e ti mando il report completo, gratis.');T.focus({preventScroll:true})}
 
@@ -2224,7 +2225,7 @@ window.avviaStatistiche=function(){if(window.__statsAvviate)return;window.__stat
     fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sito:senza?'':sito,senza_sito:senza,attivita:v('attivita'),citta:v('citta'),obiettivo:senza?'Non ha un sito. Lavoro: '+v('lavoro')+'.':num?'Ha provato il sito in home: voto '+num+'.':'',nome:'',whatsapp:'',email:v('email'),privacy:true,da:'prova-sito',ms:Date.now()-nata})})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.errore||'')})})
     .then(function(){passo('ha chiesto il report');var a=v('email');F.textContent='';var h=el('h3','Arrivata. Ci penso io.');h.tabIndex=-1;h.style.outline=0;var k=el('button','Torna al sito');k.type='button';k.style.cssText='width:100%;margin-top:17px';k.onclick=chiudi;F.append(h,el('p','Ti mando il report a '+a+'. Di solito bastano poche ore.'),k);d.classList.add('fatto');h.focus({preventScroll:true});F.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'})})
-    .catch(function(r){m.textContent=r.message&&!/fetch|network|load/i.test(r.message)?r.message:'Non è partita: riprova, o scrivimi a info@futureai.it';b.disabled=false;b.textContent='Mandami il report gratis'})};
+    .catch(function(r){m.textContent=r.message&&!/fetch|network|load/i.test(r.message)?r.message:'Non è partita: riprova, o scrivimi a info@futureai.it';b.disabled=false;b.textContent='Mandami il report'})};
 
   function controllaGiu(){var r=F.getBoundingClientRect();giu.classList.toggle('via',r.top<innerHeight-120)}
   corpo.addEventListener('scroll',controllaGiu,{passive:true});
